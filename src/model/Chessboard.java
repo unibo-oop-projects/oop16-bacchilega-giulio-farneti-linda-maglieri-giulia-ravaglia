@@ -8,10 +8,6 @@ public class Chessboard {
         
     }
     
-    public void first(){
-        System.out.println("Ciao");
-    }
-    
     public static Chessboard getLog(){
         return chessboard;
     }
