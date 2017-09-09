@@ -7,7 +7,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-//import utilities.CoordinateOperations;
+import utilities.CoordinateOperations;
 import utilities.Directions;
 import utilities.Pair;
 
@@ -66,12 +66,12 @@ public class Movement implements MovementLogic{
     }
     
     private Optional<Pair<Integer,Integer>> getNextCoordinate (final Directions dir, final Pair<Integer,Integer> actual){
-       /* Pair<Integer,Integer> next = CoordinateOperations.getLog().getNext(dir, actual);
+        Pair<Integer,Integer> next = CoordinateOperations.getLog().getNext(dir, actual);
         if (this.isAccessible(next)){
             if (next != actual){
                 return Optional.of(next);
             }
-        }*/
+        }
         return Optional.empty();
     }
     
