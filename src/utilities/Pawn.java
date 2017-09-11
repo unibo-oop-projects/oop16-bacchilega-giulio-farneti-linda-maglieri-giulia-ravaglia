@@ -3,7 +3,7 @@ package utilities;
 import java.util.Set;
 
 
-public abstract class Pawn {
+public abstract class Pawn implements PawnInterface{
     private PawnTypes name;
     private Players player;
    // private ImageIcon icon;
