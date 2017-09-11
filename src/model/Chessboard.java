@@ -8,15 +8,15 @@ import utilities.Pair;
 import utilities.Pawn;
 import utilities.Players;
 
-public class Chessboard implements ChessboardModel {
+public final class Chessboard implements ChessboardModel {
     private final static Chessboard chessboard = new Chessboard();
     private final static int LIMIT = 7;
-    
-    private Chessboard(){
         
+    private Chessboard(){
+            
     }
-    
-    public static Chessboard getLog(){
+        
+    public static Chessboard getLog() {
         return chessboard;
     }
 
