@@ -18,7 +18,7 @@ public class Movement implements MovementLogic{
     private Movement(){}
     
     @Override
-    public Set<Pair<Integer, Integer>> getMoves(List<Directions> dir, Pair<Integer, Integer> actual,Optional<Integer> distance) {
+    public Set<Pair<Integer, Integer>> getMoves(List<Directions> dir,Optional<Integer> distance, Pair<Integer, Integer> actual) {
         Set<Pair<Integer,Integer>> set = new HashSet<>();
         if (dir.contains(Directions.knight_moves)){
             return this.getKnightPossibleMoves(actual);

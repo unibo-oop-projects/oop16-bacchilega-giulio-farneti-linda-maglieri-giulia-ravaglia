@@ -12,7 +12,7 @@ public interface MovementLogic {
     /*
      * return the possible movements obtained by all directions contained in dir, from the actual position, of a given distance
      */
-    public Set<Pair<Integer,Integer>> getMoves(List<Directions> dir, Pair<Integer,Integer> actual, Optional<Integer> distance);
+    public Set<Pair<Integer,Integer>> getMoves(List<Directions> dir, Optional<Integer> distance, Pair<Integer,Integer> actual);
     
     /*
      * return a single path of movement, specifying the direction, the actual position and the distance
