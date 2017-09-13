@@ -5,8 +5,8 @@ package utilities;
  * @param <Y> the type of the second element of the pair
  */
 public class Pair <X, Y> {
-    private X first;
-    private Y second;
+    private final X first;
+    private final Y second;
     /**
      * 
      * @param first the first given element
@@ -48,7 +48,7 @@ public class Pair <X, Y> {
                 return false;
         }
         @SuppressWarnings("rawtypes")
-        Pair other = (Pair) obj;
+        final Pair other = (Pair) obj;
         if (first == null) {
                 if (other.first != null) {
                         return false;

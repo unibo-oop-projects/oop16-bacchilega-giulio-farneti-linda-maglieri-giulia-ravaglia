@@ -12,7 +12,7 @@ import model.Movement;
  */
 public class Knight extends Pawn {
 
-    private List<Directions> directions = new ArrayList<>(Arrays.asList(Directions.knight_moves));
+    private final List<Directions> directions = new ArrayList<>(Arrays.asList(Directions.knight_moves));
 
      /**
       * @param type the type of this pawn

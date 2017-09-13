@@ -5,8 +5,9 @@ package utilities;
  */
 public final class CoordinateOperations {
 
-    private CoordinateOperations() { }
     private static final CoordinateOperations CO = new CoordinateOperations();
+
+    private CoordinateOperations() { }
 
     /**
      * @param d the given direction

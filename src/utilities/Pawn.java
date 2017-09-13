@@ -7,12 +7,12 @@ import java.util.Set;
  */
 
 public abstract class Pawn implements PawnInterface {
-    private PawnTypes name;
-    private Players player;
+    private final PawnTypes name;
+    private final Players player;
    // private ImageIcon icon;
     private Pair<Integer, Integer> actualPosition;
    // private final static String PATH = "/home/giulio/Scrivania/Immagini/pedine_2/";
-    private boolean moved = false;
+    private boolean moved;
 
     /**
      * Contructor of this class.
@@ -24,6 +24,7 @@ public abstract class Pawn implements PawnInterface {
         this.name = type;
         this.player = p;
         this.actualPosition = actualPosition;
+        this.moved = false;
     }
 
     /*public void setImage(){
