@@ -2,25 +2,64 @@ package utilities;
 
 import java.util.Set;
 
+/**
+ *
+ */
 public interface PawnInterface {
 
-    public void setNewPosition(final Pair<Integer,Integer> next);
-    
-    public PawnTypes getType();
-    
-    public Players getPlayer();
-    
-    public Pair<Integer, Integer> getActualPosition();
-    
-    public void resetMove();
-    
-    public void setMoved();
-    
-    public boolean isMoved();
-    
-    public abstract Set<Pair<Integer, Integer>> getPossibleMoves();
-    
-    public abstract void setAfterCreation();
-    
-    public String toString();
+    /**
+     * Change the actual position of this pawn.
+     * @param next the next coordinate of this pawn
+     */
+    void setNewPosition(final Pair<Integer, Integer> next);
+
+    /**
+     * Return the type of this pawn.
+     * @return PawnType
+     */
+    PawnTypes getType();
+
+    /**
+     * Return the player owner of this pawn.
+     * @return Players
+     */
+    Players getPlayer();
+
+    /**
+     * Return the current position of this pawn.
+     * @return Pair<Integer,Integer>
+     */
+    Pair<Integer, Integer> getActualPosition();
+
+    /**
+     * set the state of the variable 'isMoved' false.
+     */
+    void resetMove();
+
+    /**
+     * set the state if the variable 'isMoved' true.
+     */
+    void setMoved();
+
+    /**
+     * Return the actual value of the variable 'isMoved'.
+     * @return Boolean
+     */
+    boolean isMoved();
+
+    /**
+     * Return the set containing the possible moves of this pawn.
+     * @return Set<Pair<Integer,Integer>>
+     */
+    Set<Pair<Integer, Integer>> getPossibleMoves();
+
+    /**
+     * 
+     */
+    void setAfterCreation();
+
+    /**
+     * @return String
+     */
+    String toString();
 }

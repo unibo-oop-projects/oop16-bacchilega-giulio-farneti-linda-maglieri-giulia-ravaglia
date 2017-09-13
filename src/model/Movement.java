@@ -1,6 +1,7 @@
 package model;
 
 import java.util.Arrays;
+
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
@@ -11,43 +12,46 @@ import utilities.CoordinateOperations;
 import utilities.Directions;
 import utilities.Pair;
 
-public class Movement implements MovementLogic{
+/**
+ * 
+ */
+public final class Movement implements MovementLogic {
 
-    private final static Movement M = new Movement();
+    private static final Movement M = new Movement();
     private boolean last = false;
-    private Movement(){}
-    
+    private Movement() { }
+
     @Override
-    public Set<Pair<Integer, Integer>> getMoves(List<Directions> dir,Optional<Integer> distance, Pair<Integer, Integer> actual) {
-        Set<Pair<Integer,Integer>> set = new HashSet<>();
-        if (dir.contains(Directions.knight_moves)){
+    public Set<Pair<Integer, Integer>> getMoves(final List<Directions> dir, final Optional<Integer> distance, final Pair<Integer, Integer> actual) {
+        Set<Pair<Integer, Integer>> set = new HashSet<>();
+        if (dir.contains(Directions.knight_moves)) {
             return this.getKnightPossibleMoves(actual);
-        }else{
+        } else {
             dir.stream().forEach(x-> Directions.get(x).stream().forEach(y-> set.addAll(this.getPath(y, distance, actual))));
         }
         return set;
     }
 
     @Override
-    public Set<Pair<Integer, Integer>> getPath(Directions singleD, Optional<Integer> distance, Pair<Integer, Integer> actual) {
-        Set<Pair<Integer,Integer>> set = new HashSet<>();
+    public Set<Pair<Integer, Integer>> getPath(final Directions singleD, final Optional<Integer> distance, final Pair<Integer, Integer> actual) {
+        Set<Pair<Integer, Integer>> set = new HashSet<>();
         int range;
-        Optional<Pair<Integer,Integer>> temp;
+        Optional<Pair<Integer, Integer>> temp;
         this.last = false;
         temp = Optional.of(actual);
-        if (distance.isPresent()){
+        if (distance.isPresent()) {
             range = distance.get();
-            while (range > 0){
+            while (range > 0) {
                 temp = this.getNextCoordinate(singleD, temp.get());
-                if (temp.isPresent()){
+                if (temp.isPresent()) {
                     set.add(temp.get());
                 }
                 range--;
             }
-        }else{
-            while (temp.isPresent()){
+        } else {
+            while (temp.isPresent()) {
                 temp = this.getNextCoordinate(singleD, temp.get());
-                if (temp.isPresent()){
+                if (temp.isPresent()) {
                     set.add(temp.get());
                 }
             }
@@ -55,38 +59,41 @@ public class Movement implements MovementLogic{
         return set;
     }
 
-    private Set<Pair<Integer,Integer>> getKnightPossibleMoves(final Pair<Integer,Integer> actual){
-        Set<Pair<Integer,Integer>> moves = new HashSet<>();
+    private Set<Pair<Integer, Integer>> getKnightPossibleMoves(final Pair<Integer, Integer> actual) {
+        Set<Pair<Integer, Integer>> moves = new HashSet<>();
         int x = actual.getX();
         int y = actual.getY();
-        moves.addAll(Arrays.asList(new Pair<>(x-2,y+1), new Pair<>(x-1, y+2), new Pair<>(x+1,y+2), new Pair<>(x+2,y+1),
-                                   new Pair<>(x-2, y-1),new Pair<>(x-1, y-2), new Pair<>(x+1, y-2), new Pair<>(x+2,y-1)));
+        moves.addAll(Arrays.asList(new Pair<>(x - 2, y + 1), new Pair<>(x - 1, y + 2), new Pair<>(x + 1, y + 2), new Pair<>(x + 2, y + 1),
+                                   new Pair<>(x - 2, y - 1), new Pair<>(x - 1, y - 2), new Pair<>(x + 1, y - 2), new Pair<>(x + 2, y - 1)));
         moves = moves.stream().filter(e-> Chessboard.getLog().isIncluded(e)).collect(Collectors.toSet());
         return moves;
     }
-    
-    private Optional<Pair<Integer,Integer>> getNextCoordinate (final Directions dir, final Pair<Integer,Integer> actual){
-        Pair<Integer,Integer> next = CoordinateOperations.getLog().getNext(dir, actual);
-        if (this.isAccessible(next)){
-            if (next != actual){
+
+    private Optional<Pair<Integer, Integer>> getNextCoordinate(final Directions dir, final Pair<Integer, Integer> actual) {
+        Pair<Integer, Integer> next = CoordinateOperations.getLog().getNext(dir, actual);
+        if (this.isAccessible(next)) {
+            if (next != actual) {
                 return Optional.of(next);
             }
         }
         return Optional.empty();
     }
-    
+
     @Override
-    public boolean isAccessible(Pair<Integer, Integer> pair) {
-        if (Chessboard.getLog().isIncluded(pair)){
-            if (!Chessboard.getLog().isEmpty(pair) && !this.last){
-                return (this.last = true);
+    public boolean isAccessible(final Pair<Integer, Integer> pair) {
+        if (Chessboard.getLog().isIncluded(pair)) {
+            if (!Chessboard.getLog().isEmpty(pair) && !this.last) {
+                this.last = true;
+                return (this.last);
             }
             return !this.last;
         }
         return false;
     }
-
-    public static Movement getLog(){
+    /**
+     * @return the singleton of this class
+     */
+    public static Movement getLog() {
         return M;
     }
 }

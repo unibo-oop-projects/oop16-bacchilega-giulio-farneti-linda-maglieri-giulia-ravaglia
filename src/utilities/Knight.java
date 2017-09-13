@@ -7,13 +7,20 @@ import java.util.Optional;
 import java.util.Set;
 
 import model.Movement;
+/**
+ * 
+ */
+public class Knight extends Pawn {
 
-public class Knight extends Pawn{
+    private List<Directions> directions = new ArrayList<>(Arrays.asList(Directions.knight_moves));
 
- List<Directions> directions = new ArrayList<>(Arrays.asList(Directions.knight_moves));
-    
-    public Knight(PawnTypes type, Players p, Pair<Integer,Integer> actualPosition){
-        super(type,p,actualPosition);
+     /**
+      * @param type the type of this pawn
+      * @param p the player owner of this pawn
+      * @param actualPosition the starting position of this pawn
+      */
+    public Knight(final PawnTypes type, final Players p, final Pair<Integer, Integer> actualPosition) {
+        super(type, p, actualPosition);
     }
 
     @Override
@@ -22,6 +29,6 @@ public class Knight extends Pawn{
     }
 
     @Override
-    public void setAfterCreation() {}
+    public void setAfterCreation() { }
 
 }

@@ -3,18 +3,28 @@ package utilities;
 import java.lang.reflect.Constructor;
 import java.util.Optional;
 
+/**
+ * 
+ */
 public class PawnBuilder {
 
-    public Pawn build(final PawnTypes name, final Players player, final Pair<Integer, Integer> actualPosition){
+    /**
+     * Contructor of this class.
+     * @param name the type of this pawn
+     * @param player the player owner of this pawn
+     * @param actualPosition the current position of this pawn
+     * @return Pawn
+     */
+    public Pawn build(final PawnTypes name, final Players player, final Pair<Integer, Integer> actualPosition) {
         Optional<Pawn> pawn = Optional.empty();
         try {
-            Constructor<?> c = Class.forName("utilities."+name.toString()).getConstructor(PawnTypes.class, Players.class, Pair.class);
-            pawn = Optional.of((Pawn)c.newInstance(name,player,actualPosition));
+            Constructor<?> c = Class.forName("utilities." + name.toString()).getConstructor(PawnTypes.class, Players.class, Pair.class);
+            pawn = Optional.of((Pawn) c.newInstance(name, player, actualPosition));
         } catch (Exception e) {
             e.printStackTrace();
         } 
-        
-        if (pawn.isPresent()){
+
+        if (pawn.isPresent()) {
             pawn.get().setAfterCreation();
         }
         return pawn.get();

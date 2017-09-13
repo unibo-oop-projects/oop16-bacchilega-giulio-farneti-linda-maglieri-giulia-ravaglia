@@ -6,34 +6,55 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+/**
+ * 
+ */
 public enum Directions {
 
+    /**
+     * Possible directions.
+     */
     SOUTH, NORTH, EAST, WEST, SE, SW, NE, NW, knight_moves, VERTICAL, HORIZONTAL, DIAGONAL_1, DIAGONAL_2;
-    
-    private final static Map<Directions, List<Directions>> map = new HashMap<Directions, List<Directions>>(){
+
+    private static final Map<Directions, List<Directions>> MAP = new HashMap<Directions, List<Directions>>() {
         private static final long serialVersionUID = 1L;
         {
-            put (VERTICAL, Arrays.asList(NORTH,SOUTH));
-            put (HORIZONTAL, Arrays.asList(WEST,EAST));
-            put (DIAGONAL_1, Arrays.asList(NE,SW));
-            put (DIAGONAL_2, Arrays.asList(NW,SE));
+            put(VERTICAL, Arrays.asList(NORTH, SOUTH));
+            put(HORIZONTAL, Arrays.asList(WEST, EAST));
+            put(DIAGONAL_1, Arrays.asList(NE, SW));
+            put(DIAGONAL_2, Arrays.asList(NW, SE));
         }
     };
-    
-    public static List<Directions> get(final Directions dir){
-        if (!map.containsKey(dir)){
+
+    /**
+     * Given a direction line, return the single direction which it's made by.
+     * @param dir the given line
+     * @return List<Directions>
+     */
+    public static List<Directions> get(final Directions dir) {
+        if (!MAP.containsKey(dir)) {
             return Arrays.asList(dir);
         }
-        return map.get(dir);
+        return MAP.get(dir);
     }
-    
-    public static Directions getLineBySingleDirections(Directions d){
-        return map.keySet().stream().filter(x-> map.get(x).contains(d)).findFirst().get();
+
+    /**
+     * Return the line that contain this single direction.
+     * @param d the given single direction
+     * @return Directions 
+     */
+    public static Directions getLineBySingleDirections(final Directions d) {
+        return MAP.keySet().stream().filter(x-> MAP.get(x).contains(d)).findFirst().get();
     }
-    
-    public static Directions getOpposite(Directions dir){
+
+    /**
+     * Given a single direction, return the opposite one.
+     * @param dir the given single direction
+     * @return Directions
+     */
+    public static Directions getOpposite(final Directions dir) {
         Optional<Directions> row = Optional.empty();
-        row = map.keySet().stream().filter(x-> map.get(x).contains(dir)).findFirst();
-        return map.get(row.get()).stream().filter(x-> !x.equals(dir)).findFirst().get();
+        row = MAP.keySet().stream().filter(x-> MAP.get(x).contains(dir)).findFirst();
+        return MAP.get(row.get()).stream().filter(x-> !x.equals(dir)).findFirst().get();
     }
 }

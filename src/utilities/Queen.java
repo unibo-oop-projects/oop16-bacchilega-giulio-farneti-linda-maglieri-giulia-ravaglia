@@ -9,21 +9,31 @@ import java.util.Set;
 
 import model.Movement;
 
-public class Queen extends Pawn{
+/**
+ * Class Queen.
+ */
+public class Queen extends Pawn {
 
     private List<Directions> directions = new ArrayList<>(Arrays.asList(Directions.VERTICAL, Directions.HORIZONTAL, Directions.DIAGONAL_1, Directions.DIAGONAL_2));
-    public Queen(PawnTypes type, Players p, Pair<Integer,Integer> actualPosition){
-        super(type,p,actualPosition);
+
+    /**
+     * Contructor of this class.
+     * @param type the type of this pawn
+     * @param p the player owner of this pawn
+     * @param actualPosition the current position of this pawn
+     */
+    public Queen(final PawnTypes type, final Players p, final Pair<Integer, Integer> actualPosition) {
+        super(type, p, actualPosition);
     }
 
     @Override
     public Set<Pair<Integer, Integer>> getPossibleMoves() {
-        Set<Pair<Integer,Integer>> moves = new HashSet<>();
-        moves.addAll(Movement.getLog().getMoves(directions, Optional.empty(),this.getActualPosition()));
+        Set<Pair<Integer, Integer>> moves = new HashSet<>();
+        moves.addAll(Movement.getLog().getMoves(directions, Optional.empty(), this.getActualPosition()));
         return moves;
     }
 
     @Override
-    public void setAfterCreation() {}
+    public void setAfterCreation() { }
 
 }

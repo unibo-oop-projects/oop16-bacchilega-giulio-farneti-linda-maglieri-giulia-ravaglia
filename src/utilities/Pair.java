@@ -1,44 +1,71 @@
 package utilities;
 
-public class Pair<X,Y>{
+/**
+ * @param <X> the type of the first element of the pair
+ * @param <Y> the type of the second element of the pair
+ */
+public class Pair <X, Y> {
     private X first;
     private Y second;
-    
-    public Pair(final X first, final Y second){
+    /**
+     * 
+     * @param first the first given element
+     * @param second the second given element
+     */
+    public Pair(final X first, final Y second) {
         this.first = first;
         this.second = second;
     }
-    
-    public X getX(){
+
+    /**
+     * Return the first element of this pair.
+     * @return <X>
+     */
+    public X getX() {
         return this.first;
     }
-    
-    public Y getY(){
+
+    /**
+     * Return the second element of this pair.
+     * @return <Y>
+     */
+    public Y getY() {
         return this.second;
     }
-    
-    public boolean equals(Object obj) {
-        if (this == obj)
+
+    /**
+     * @param obj the given object
+     * @return Boolean
+     */
+    public boolean equals(final Object obj) {
+        if (this == obj) {
                 return true;
-        if (obj == null)
+        }
+        if (obj == null) {
                 return false;
-        if (getClass() != obj.getClass())
+        }
+        if (getClass() != obj.getClass()) {
                 return false;
+        }
         @SuppressWarnings("rawtypes")
         Pair other = (Pair) obj;
         if (first == null) {
-                if (other.first != null)
+                if (other.first != null) {
                         return false;
-        } else if (!first.equals(other.first))
+                }
+        } else if (!first.equals(other.first)) {
                 return false;
+        }
         if (second == null) {
-                if (other.second!= null)
+                if (other.second != null) {
                         return false;
-        } else if (!second.equals(other.second))
+                }
+        } else if (!second.equals(other.second)) {
                 return false;
+        }
         return true;
     }
-    
+
     @Override
     public int hashCode() {
             final int prime = 31;
@@ -47,8 +74,12 @@ public class Pair<X,Y>{
             result = prime * result + ((this.second == null) ? 0 : this.second.hashCode());
             return result;
     }
-    
-    public String toString(){
-        return "("+this.first+","+this.second+")";
+
+    /**
+     * Print this object.
+     * @return String
+     */
+    public String toString() {
+        return "(" + this.first + "," + this.second + ")";
     }
 }

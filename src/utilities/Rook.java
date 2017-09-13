@@ -9,16 +9,25 @@ import java.util.Set;
 
 import model.Movement;
 
-public class Rook extends Pawn{
+/**
+ * Class Rook.
+ */
+public class Rook extends Pawn {
 
-    List<Directions> directions = new ArrayList<>(Arrays.asList(Directions.VERTICAL, Directions.HORIZONTAL));
-    public Rook(PawnTypes type, Players p, Pair<Integer,Integer> actualPosition){
-        super(type,p,actualPosition);
+    private List<Directions> directions = new ArrayList<>(Arrays.asList(Directions.VERTICAL, Directions.HORIZONTAL));
+    /**
+     * Contructor of this class.
+     * @param type the type of this pawn
+     * @param p the player owner of this pawn
+     * @param actualPosition the current position of this pawn
+     */
+    public Rook(final PawnTypes type, final Players p, final Pair<Integer, Integer> actualPosition) {
+        super(type, p, actualPosition);
     }
 
     @Override
     public Set<Pair<Integer, Integer>> getPossibleMoves() {
-        Set<Pair<Integer,Integer>> moves = new HashSet<>();
+        Set<Pair<Integer, Integer>> moves = new HashSet<>();
         moves.addAll(Movement.getLog().getMoves(directions, Optional.empty(), this.getActualPosition()));
         return moves;
     }
@@ -26,6 +35,5 @@ public class Rook extends Pawn{
     @Override
     public void setAfterCreation() {
         // TODO Auto-generated method stub
-        
     }
 }
