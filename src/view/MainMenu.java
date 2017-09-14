@@ -25,7 +25,7 @@ public class MainMenu extends Application {
 		
 		
 		Text scenetitle = new Text("Welcome on CheckMate!");
-		scenetitle.setId("welcome-text");
+		scenetitle.setId("title-text");
 		border.setTop(scenetitle);
 		
 		
@@ -56,7 +56,7 @@ public class MainMenu extends Application {
 		Scene scene = new Scene(grid, 900, 550);
 		primaryStage.setScene(scene);
 		
-		scene.getStylesheets().add(MainMenu.class.getResource("MainMenu.css").toExternalForm());
+		scene.getStylesheets().add(MainMenu.class.getResource("InitialMenu.css").toExternalForm());
 		
 		
 		
