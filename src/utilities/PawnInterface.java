@@ -59,6 +59,14 @@ public interface PawnInterface {
     void setAfterCreation();
 
     /**
+     * Return true if the invocation of the relative getter method return true, comparing matching parameters.
+     * @param toCompare the parameter to compare.
+     * @param <X> the type of the given parameter
+     * @return Boolean
+     */
+    <X> boolean toCompare(X toCompare);
+
+    /**
      * @return String
      */
     String toString();

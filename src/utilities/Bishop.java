@@ -33,4 +33,9 @@ private List<Directions> directions = new ArrayList<>(Arrays.asList(Directions.D
 
     @Override
     public void setAfterCreation() { }
+
+    @Override
+    public <X> boolean toCompare(final X toCompare) {
+        return super.compare(toCompare);
+    }
 }

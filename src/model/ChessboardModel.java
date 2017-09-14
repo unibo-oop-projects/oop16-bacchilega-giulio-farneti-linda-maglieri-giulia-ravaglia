@@ -50,9 +50,9 @@ public interface ChessboardModel {
 
     /**
      * @param p the given player
-     * @return the coordinate that contains the king of player p
+     * @return the king of player p
      */
-    Pair<Integer, Integer> getPlayerKingPosition(Players p);
+    Pawn getPlayerKingPosition(Players p);
 
     /**
      * @return a set that contains the positions of all pawns in the chessboard

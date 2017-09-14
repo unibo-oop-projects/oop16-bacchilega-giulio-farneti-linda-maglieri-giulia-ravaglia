@@ -1,5 +1,6 @@
 package utilities;
 
+import java.lang.reflect.Method;
 import java.util.Set;
 
 /**
@@ -80,5 +81,16 @@ public abstract class Pawn implements PawnInterface {
 
     public String toString() {
         return "(" + this.getType() + "->" + this.getActualPosition() + ")";
+    }
+
+    public <X> boolean compare(final X toCompare) {
+        for (Method m : Pawn.class.getDeclaredMethods()) {
+            if (m.getReturnType().equals(toCompare.getClass())) {
+                try {
+                    return m.invoke(this).equals(toCompare);
+                } catch (Exception e) { }
+            }
+        }
+        return false;
     }
 }

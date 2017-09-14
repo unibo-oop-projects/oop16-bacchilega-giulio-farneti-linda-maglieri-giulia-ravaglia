@@ -2,15 +2,19 @@ package model;
 
 import java.util.ArrayList;
 
+
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+
 import utilities.Pair;
 import utilities.Pawn;
 import utilities.PawnBuilder;
 import utilities.PawnTypes;
 import utilities.Players;
+import utilities.SimplePawn;
 import utilities.StartingCoordinate;
 
 /**
@@ -63,74 +67,84 @@ public final class Chessboard implements ChessboardModel {
         this.playersMap.values().forEach(x-> x.stream().forEach(y-> this.pawnsMap.put(y.getActualPosition(), y)));
     }
 
-    /**
-       @return the singleton of this class 
-     */
-    public static Chessboard getLog() {
-        return CHESSBOARD;
-    }
-
     @Override
     public Map<Players, List<Pawn>> getSetOfPlayers() {
-        // TODO Auto-generated method stub
-        return null;
+        return this.playersMap;
     }
 
     @Override
     public Pawn getPawnByCoordinate(final Pair<Integer, Integer> pair) {
-        // TODO Auto-generated method stub
-        return null;
+        return this.pawnsMap.get(pair);
     }
 
     @Override
     public boolean isEmpty(final Pair<Integer, Integer> pair) {
-        // TODO Auto-generated method stub
-        return false;
+        return !this.pawnsMap.containsKey(pair);
     }
 
     @Override
     public boolean isIncluded(final Pair<Integer, Integer> pair) {
-        // TODO Auto-generated method stub
-        return false;
+        return (pair.getX() <= LIMIT && pair.getX() >= 0 && pair.getY() >= 0 && pair.getY() <= LIMIT);
     }
 
     @Override
     public Set<Pair<Integer, Integer>> threatenedCoordinates(final Players p) {
-        // TODO Auto-generated method stub
-        return null;
+        Set<Pair<Integer, Integer>> set =  new HashSet<>();
+        for (Pawn pawn : this.playersMap.get(p)) {
+            if (pawn.compare(PawnTypes.SimplePawn)) {
+                SimplePawn t = (SimplePawn) pawn;
+                set.addAll(t.getDirectionsToEat());
+            } else {
+                set.addAll(pawn.getPossibleMoves());
+            }
+        }
+        return set;
     }
 
     @Override
     public Set<Pair<Integer, Integer>> threatenedPawnsInCoordinates(final Set<Pair<Integer, Integer>> set) {
-        // TODO Auto-generated method stub
-        return null;
+        /*return set.stream()
+                .filter(x-> !this.isEmpty(x))
+                .filter(y-> this.getPawnByCoordinate(y).compare(GameLogic.getLog().getActualPlayer()))
+                .collect(Collectors.toSet());*/
+        return new HashSet<>();
     }
 
     @Override
-    public Pair<Integer, Integer> getPlayerKingPosition(final Players p) {
-        // TODO Auto-generated method stub
-        return null;
+    public Pawn getPlayerKingPosition(final Players p) {
+        return this.playersMap.get(p).stream()
+                .filter(x-> x.compare(PawnTypes.King))
+                .findFirst().get();
     }
 
     @Override
     public Set<Pair<Integer, Integer>> getPlayersCoordinates() {
-        // TODO Auto-generated method stub
-        return null;
+        return this.pawnsMap.keySet();
     }
 
     @Override
     public void setMove(final Pawn pawn, final Pair<Integer, Integer> next) {
-        // TODO Auto-generated method stub
-
+        this.pawnsMap.remove(pawn.getActualPosition());
+        this.pawnsMap.put(next, pawn);
+        pawn.setNewPosition(next);
     }
 
     @Override
     public void putPawn(final Pawn pawn, final Pair<Integer, Integer> position, final Players p) {
-        // TODO Auto-generated method stub
+        this.pawnsMap.put(position, pawn);
+        this.playersMap.get(p).add(pawn);
     }
 
     @Override
     public void removePawn(final Pair<Integer, Integer> pair, final Players p) {
-        // TODO Auto-generated method stub
+        this.playersMap.get(p).remove(this.getPawnByCoordinate(pair));
+        this.pawnsMap.remove(pair);
+    }
+
+    /**
+    @return the singleton of this class 
+    */
+    public static Chessboard getLog() {
+        return CHESSBOARD;
     }
 }
