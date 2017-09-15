@@ -64,7 +64,7 @@ public interface PawnInterface {
      * @param <X> the type of the given parameter
      * @return Boolean
      */
-    <X> boolean toCompare(X toCompare);
+    <X> boolean compare(X toCompare);
 
     /**
      * @return String

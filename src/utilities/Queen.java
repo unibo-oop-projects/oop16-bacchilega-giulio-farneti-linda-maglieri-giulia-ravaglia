@@ -35,9 +35,4 @@ public class Queen extends Pawn {
 
     @Override
     public void setAfterCreation() { }
-
-    @Override
-    public <X> boolean toCompare(final X toCompare) {
-        return super.compare(toCompare);
-    }
 }

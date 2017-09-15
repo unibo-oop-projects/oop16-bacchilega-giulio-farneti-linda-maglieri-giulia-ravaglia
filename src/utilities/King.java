@@ -36,9 +36,4 @@ public class King extends Pawn {
     public void setAfterCreation() {
         // TODO Auto-generated method stub
     }
-
-    @Override
-    public <X> boolean toCompare(final X toCompare) {
-        return super.compare(toCompare);
-    }
 }
