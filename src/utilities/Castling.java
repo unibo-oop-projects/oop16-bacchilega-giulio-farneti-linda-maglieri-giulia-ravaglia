@@ -26,7 +26,7 @@ public enum Castling {
      * @return map 
      */
     public static Map<Castling, Set<Pair<Integer, Integer>>> getCastlingCoordinate(final Players p) {
-        Map<Castling, Set<Pair<Integer, Integer>>> map = new HashMap<>();
+        final Map<Castling, Set<Pair<Integer, Integer>>> map = new HashMap<>();
         if (p.equals(Players.playerWhite)) {
             map.put(Castling.shortCastling, new HashSet<>(Arrays.asList(new Pair<>(X_5, 0), new Pair<>(X_6, 0))));
             map.put(Castling.longCastling, new HashSet<>(Arrays.asList(new Pair<>(3, 0), new Pair<>(2, 0))));
@@ -43,7 +43,7 @@ public enum Castling {
      * @return Map<Castling, Pair<Pair<Integer,Integer>, Pair<Integer,Integer>>>
      */
     public static Map<Castling, Pair<Pair<Integer, Integer>, Pair<Integer, Integer>>> getCastlingReference(final Players p) {
-        Map<Castling, Pair<Pair<Integer, Integer>, Pair<Integer, Integer>>> map = new HashMap<>();
+        final Map<Castling, Pair<Pair<Integer, Integer>, Pair<Integer, Integer>>> map = new HashMap<>();
         if (p.equals(Players.playerWhite)) {
             map.put(Castling.shortCastling, new Pair<>(new Pair<>(X_6, 0), new Pair<>(X_7, 0)));
             map.put(Castling.longCastling, new Pair<>(new Pair<>(X_2, 0), new Pair<>(0, 0)));
