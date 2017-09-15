@@ -1,5 +1,7 @@
 package model;
 
+import java.util.ArrayList;
+
 import java.util.Arrays;
 
 import java.util.HashSet;
@@ -7,7 +9,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
-
 import utilities.CoordinateOperations;
 import utilities.Directions;
 import utilities.Pair;
@@ -27,7 +28,15 @@ public final class Movement implements MovementLogic {
         if (dir.contains(Directions.knight_moves)) {
             return this.getKnightPossibleMoves(actual);
         } else {
-            dir.stream().forEach(x-> Directions.get(x).stream().forEach(y-> set.addAll(this.getPath(y, distance, actual))));
+            List<ThreadDirection> threads = new ArrayList<>();
+            dir.stream().forEach(x-> Directions.get(x).stream().forEach(y-> threads.add(new ThreadDirection(y, distance, actual))));
+            threads.forEach(x-> {
+                x.start();
+                try {
+                    x.join();
+                } catch (Exception e) { }
+                set.addAll(x.getSet());
+            });
         }
         return set;
     }
@@ -90,6 +99,28 @@ public final class Movement implements MovementLogic {
         }
         return false;
     }
+
+    private class ThreadDirection extends Thread {
+        private Directions dir;
+        private Optional<Integer> distanceToCover;
+        private Pair<Integer, Integer> origin;
+        private Set<Pair<Integer, Integer>> set = new HashSet<>();
+
+        ThreadDirection(final Directions d, final Optional<Integer> distance, final Pair<Integer, Integer> origin) {
+            this.dir = d;
+            this.distanceToCover = distance;
+            this.origin = origin;
+        }
+
+        public void run() {
+            set = Movement.getLog().getPath(this.dir, this.distanceToCover, this.origin);
+        }
+
+        public Set<Pair<Integer, Integer>> getSet() {
+            return this.set;
+        }
+    }
+
     /**
      * @return the singleton of this class
      */
