@@ -100,12 +100,13 @@ public final class Chessboard implements ChessboardModel {
     }
 
     @Override
-    public Set<Pair<Integer, Integer>> threatenedPawnsInCoordinates(final Set<Pair<Integer, Integer>> set) {
+    public Set<Pair<Integer, Integer>> threatenedPawnsInCoordinates() {
+        Set<Pair<Integer, Integer>> set = this.threatenedCoordinates(Players.playerWhite);
         /*return set.stream()
                 .filter(x-> !this.isEmpty(x))
                 .filter(y-> this.getPawnByCoordinate(y).compare(GameLogic.getLog().getActualPlayer()))
                 .collect(Collectors.toSet());*/
-        return new HashSet<>();
+        return set;
     }
 
     @Override

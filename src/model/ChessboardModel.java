@@ -43,10 +43,9 @@ public interface ChessboardModel {
     Set<Pair<Integer, Integer>> threatenedCoordinates(Players p);
 
     /**
-     * @param set the set that contains all the coordinate threatened by opposite player
      * @return a set that contains the coordinate of the pawns that are contained in the given collection
      */
-    Set<Pair<Integer, Integer>> threatenedPawnsInCoordinates(final Set<Pair<Integer, Integer>> set);
+    Set<Pair<Integer, Integer>> threatenedPawnsInCoordinates();
 
     /**
      * @param p the given player
