@@ -1,7 +1,7 @@
 /* JavaFX CSS - Leave this comment until you have at least create one rule which uses -fx-Property */
 
 .root {
-	/*-fx-background-image:url("/Images/wallpaper.jpg");*/
+	-fx-background-image: url("/menu/wallpaper.jpg");
 	-fx-background-size: cover;
 }
 

@@ -45,32 +45,18 @@ public class MainMenu extends Application {
 		vBtn.getChildren().add(bCredits);
 		border.setRight(vBtn);
 		
-		/*ImageView chessImage = new ImageView(new Image(getClass().getResource("/Images/chessImage.jpg").toExternalForm()));
+		ImageView chessImage = new ImageView(new Image(getClass().getResource("/menu/chessImage.jpg").toExternalForm()));
 		chessImage.setFitHeight(300);
 		chessImage.setFitWidth(300);
 		chessImage.setPreserveRatio(true);
-		chessImage.setSmooth(true);*/
+		chessImage.setSmooth(true);
 		
-		//border.setLeft(chessImage);
+		border.setLeft(chessImage);
 		
 		Scene scene = new Scene(grid, 900, 550);
 		primaryStage.setScene(scene);
 		
 		scene.getStylesheets().add(MainMenu.class.getResource("InitialMenu.css").toExternalForm());
-		
-		
-		
-		/*
-		
-		String musicFile = "music.mp3";
-		Media sound = new Media(new File(musicFile).toURI().toString());
-		MediaPlayer mediaPlayer = new MediaPlayer(sound);
-		mediaPlayer.play();
-		
-		
-		*/
-		
-		
 		
 		
 		primaryStage.show();
