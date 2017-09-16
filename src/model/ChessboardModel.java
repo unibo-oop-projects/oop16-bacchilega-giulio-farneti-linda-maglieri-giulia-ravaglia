@@ -1,12 +1,15 @@
 package model;
 
 import java.util.List;
+
 import java.util.Map;
 import java.util.Set;
 
 import utilities.Pair;
 import utilities.Pawn;
+import utilities.PawnTypes;
 import utilities.Players;
+import utilities.SimplePawn;
 
 /**
  * 
@@ -79,4 +82,24 @@ public interface ChessboardModel {
      * @param p the pawn's owner 
      */
      void removePawn(final Pair<Integer, Integer> pair, Players p);
+
+     /**
+      * Change the SimplePawn that has reached the limit with another types.
+      * @param sp , the given simple pawn
+      * @param type , the type of the new pawn
+      */
+     void pawnInLimit(SimplePawn sp, PawnTypes type);
+
+     /**
+      * Return the integer that specifyies the limit of the pawn of thi player.
+      * @param p the given player
+      * @return Integer
+      */
+     Integer getLimit(final Players p);
+
+     /**
+      * @param p , the given player
+      * @return Pawn , the king of this player
+      */
+     Pawn getKingByPlayer(Players p);
 }
