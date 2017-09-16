@@ -2,8 +2,11 @@ package view;
 
 
 import java.util.HashMap;
+
 import java.util.List;
 import java.util.Map;
+
+import controller.ControllerImp;
 import javafx.application.Application;
 import javafx.event.EventHandler;
 import javafx.geometry.Insets;
@@ -14,6 +17,8 @@ import javafx.scene.control.Menu;
 import javafx.scene.control.MenuBar;
 import javafx.scene.control.MenuItem;
 import javafx.scene.effect.DropShadow;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
@@ -23,7 +28,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
-import javafx.util.Pair;
+import utilities.Pair;
 import utilities.Pawn;
 import utilities.Players;
 
@@ -32,6 +37,7 @@ public class Scacchiera extends Application {
 
 	 private final static int WIDTH_SIZE = 8;
 	 private final static int HEIGHT_SIZE = 8;
+	 private final static int DIMENSION = 45;
 	 private Stage stage;
 	 Scene scene;
 	 BorderPane border = new BorderPane();
@@ -57,9 +63,9 @@ public class Scacchiera extends Application {
 				Pair<Integer, Integer> pair = new Pair<> (row,column);
 				Button b = new Button();
 				if((row+column) % 2 == 0){
-					b.setBackground(new Background(new BackgroundFill(Color.WHITE, CornerRadii.EMPTY, Insets.EMPTY)));
+					b.setBackground(new Background(new BackgroundFill(Color.BEIGE, CornerRadii.EMPTY, Insets.EMPTY)));
 				}else {
-					b.setBackground(new Background(new BackgroundFill(Color.BLACK, CornerRadii.EMPTY, Insets.EMPTY)));
+					b.setBackground(new Background(new BackgroundFill(Color.SADDLEBROWN, CornerRadii.EMPTY, Insets.EMPTY)));
 				}
 				
 				b.setPrefSize(grid.getPrefWidth()/WIDTH_SIZE, grid.getPrefHeight()/HEIGHT_SIZE );
@@ -82,8 +88,9 @@ public class Scacchiera extends Application {
 				});				
 			 grid.add(b,row, HEIGHT_SIZE -column);
 			}
+			
 		}
-		//this.drawPiece();
+		this.SetPawns();
 		/* MENU' A TENDINA IN ALTO*/
 	 	Menu helpMenu = new Menu("Help");
 		helpMenu.getItems().add(new MenuItem("Show Rules..."));
@@ -123,15 +130,30 @@ public class Scacchiera extends Application {
 		}
 	}
 	
+	public void SetPawns(){
+		List<Pawn>  list = ControllerImp.getLog().getPawnList();
+		for(Pawn p : list) {
+			String s = p.getPlayer().equals(Players.playerWhite) ? "w_"+p.getType()+".png" : "b_"+p.getType()+".png"; 
+			//ImageView iv = new ImageView(new Image(Scacchiera.class.getResource(("/pedine/"+s+".png")).toExternalForm()));
+			//System.out.println("/images/pedine/"+s+".png");
+			String path = "/pedine/"+s;
+			ImageView iv = new ImageView(new Image(Scacchiera.class.getResource(path).toExternalForm()));
+			iv.setFitWidth(DIMENSION);
+			iv.setFitHeight(DIMENSION);
+			this.coordinateMap.get(p.getActualPosition()).setGraphic(iv);
+			
+		}
+	}
+	
 	private void repaintTable(){
 		for(int column = HEIGHT_SIZE-1; column >= 0 ; column--){
 			for(int row = 0; row < WIDTH_SIZE ; row++){
 				Pair<Integer, Integer> pair = new Pair<> (row,column);
 				Button b = new Button();
 				if((row+column) % 2 == 0){
-					b.setBackground(new Background(new BackgroundFill(Color.WHITE, CornerRadii.EMPTY, Insets.EMPTY)));
+					b.setBackground(new Background(new BackgroundFill(Color.BEIGE, CornerRadii.EMPTY, Insets.EMPTY)));
 				}else {
-					b.setBackground(new Background(new BackgroundFill(Color.BLACK, CornerRadii.EMPTY, Insets.EMPTY)));
+					b.setBackground(new Background(new BackgroundFill(Color.SADDLEBROWN, CornerRadii.EMPTY, Insets.EMPTY)));
 				}
 				
 				b.setPrefSize(grid.getPrefWidth()/WIDTH_SIZE, grid.getPrefHeight()/HEIGHT_SIZE );
@@ -140,7 +162,7 @@ public class Scacchiera extends Application {
 		}
 	}
 	
-	/*public static void main(String[] args) {
+	public static void main(String[] args) {
 	        launch(args);
-	    }*/
+	    }
 }
