@@ -1,5 +1,7 @@
 package utilities;
 
+import model.GameLogic;
+
 /**
  * 
  */
@@ -12,11 +14,10 @@ public enum Players {
 
     /**
      * Return the opposite player of p.
-     * @param p the given player
      * @return Player
      */
-    public static Players opposite(final Players p) {
-        if (p.equals(playerBlack)) {
+    public static Players opposite() {
+        if (GameLogic.getLog().getActualPlayer().equals(playerBlack)) {
             return playerWhite;
         }
         return playerBlack;

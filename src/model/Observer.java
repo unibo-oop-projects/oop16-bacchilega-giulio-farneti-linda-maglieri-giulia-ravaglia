@@ -30,6 +30,20 @@ public interface Observer {
     Optional<Directions> getDirectionByCoordinate(final Pair<Integer, Integer> pair);
 
     /**
+     * Return true if the king is threatened by the given pawn.
+     * @param pawn the given pawn
+     * @return Boolean
+     */
+    boolean checkChess(final Pawn pawn);
+
+    /**
+     * Return true if the enemy given pawn is in the horizon of this king.
+     * @param pawn the given pawn
+     * @return Boolean
+     */
+    boolean isCheck(final Pawn pawn);
+
+    /**
      * @return true if the observed King is under check, false otherwise
      */
     boolean isUnderCheck();
@@ -63,5 +77,10 @@ public interface Observer {
      * @return a map that associate the allowed coordinate of castling for this King with the relative type of castling
      */
     Map<Pair<Integer, Integer>, Castling> getCastlingMoves();
+
+    /**
+     * Restore the condition of check of this king.
+     */
+    void checkResolved();
 }
 

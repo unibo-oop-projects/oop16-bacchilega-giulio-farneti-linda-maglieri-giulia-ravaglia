@@ -60,8 +60,26 @@ public class SimplePawn extends Pawn {
         return Movement.getLog().getMoves(list, Optional.of(1), this.getActualPosition());
     }
 
+    /**
+     * @return true if this pawn has reached the limit of the chessboard, false otherwise
+     */
+    public boolean checkChange() {
+        return this.getActualPosition().getY().equals(Chessboard.getLog().getLimit(this.getPlayer()));
+    }
+
+    /**
+     * Set the directions of movement of this pawn.
+     */
+    public void setDirection() {
+        if (this.getPlayer().equals(Players.playerWhite)) {
+            directions.add(Directions.NORTH);
+        } else {
+            directions.add(Directions.SOUTH);
+        }
+    }
+
     @Override
     public void setAfterCreation() {
-        // TODO Auto-generated method stub
+        this.setDirection();
     }
 }

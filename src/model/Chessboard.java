@@ -3,6 +3,7 @@ package model;
 import java.util.ArrayList;
 
 
+
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -65,6 +66,17 @@ public final class Chessboard implements ChessboardModel {
         this.playersMap.values().forEach(x-> x.stream().forEach(y-> this.pawnsMap.put(y.getActualPosition(), y)));
     }
 
+    /**
+     * @param p , the given player
+     * @return Integer
+     */
+    public Integer getLimit(final Players p) {
+        if (p.equals(Players.playerBlack)) {
+            return 0;
+        }
+        return LIMIT;
+     }
+
     @Override
     public Map<Players, List<Pawn>> getMapOfPlayers() {
         return this.playersMap;
@@ -100,12 +112,13 @@ public final class Chessboard implements ChessboardModel {
     }
 
     @Override
-    public Set<Pair<Integer, Integer>> threatenedPawnsInCoordinates(final Set<Pair<Integer, Integer>> set) {
+    public Set<Pair<Integer, Integer>> threatenedPawnsInCoordinates() {
+        Set<Pair<Integer, Integer>> set = this.threatenedCoordinates(Players.playerWhite);
         /*return set.stream()
                 .filter(x-> !this.isEmpty(x))
                 .filter(y-> this.getPawnByCoordinate(y).compare(GameLogic.getLog().getActualPlayer()))
                 .collect(Collectors.toSet());*/
-        return new HashSet<>();
+        return set;
     }
 
     @Override
@@ -144,5 +157,19 @@ public final class Chessboard implements ChessboardModel {
     */
     public static Chessboard getLog() {
         return CHESSBOARD;
+    }
+
+    @Override
+    public void pawnInLimit(final SimplePawn sp, final PawnTypes type) {
+        Pair<Integer, Integer> actual = sp.getActualPosition();
+        this.removePawn(actual, sp.getPlayer());
+        this.putPawn(pb.build(type, sp.getPlayer(), actual), actual, sp.getPlayer());
+    }
+
+    @Override
+    public Pawn getKingByPlayer(final Players p) {
+        return this.playersMap.get(p).stream()
+                                     .filter(x-> x.compare(PawnTypes.King))
+                                     .findFirst().get();
     }
 }
