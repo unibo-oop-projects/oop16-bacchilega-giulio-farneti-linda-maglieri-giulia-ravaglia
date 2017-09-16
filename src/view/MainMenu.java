@@ -14,14 +14,14 @@ import javafx.scene.text.Text;
 
 
 public class MainMenu extends Application {
-	@Override
-	public void start(Stage primaryStage) {
-		primaryStage.setTitle("CheckMate!");
-		
-		BorderPane border = new BorderPane();
-		GridPane grid = new GridPane();
-		grid.setAlignment(Pos.CENTER);
-		grid.add(border, 0, 0);
+    @Override
+    public void start(Stage primaryStage) {
+        primaryStage.setTitle("CheckMate!");
+
+        BorderPane border = new BorderPane();
+        GridPane grid = new GridPane();
+        grid.setAlignment(Pos.CENTER);
+        grid.add(border, 0, 0);
 		
 		
 		Text scenetitle = new Text("Welcome on CheckMate!");
