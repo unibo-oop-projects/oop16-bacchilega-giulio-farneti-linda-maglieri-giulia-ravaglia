@@ -12,9 +12,10 @@ import utilities.Players;
 
 public class ControllerImp implements Controller{
 	
+	private static final ControllerImp CONTROLLER = new ControllerImp();
 	private Players p;	//the current player
 	
-	
+	private ControllerImp(){}
 	/**
 	 * set the current Player
 	 * @param p the Player turn
@@ -53,6 +54,10 @@ public class ControllerImp implements Controller{
 	
 	public Pair<Integer,Integer> getPawnCordinate(Pawn w){
 		return w.getActualPosition();
+	}
+	
+	public static ControllerImp getLog(){
+		return CONTROLLER;
 	}
 	
 	
