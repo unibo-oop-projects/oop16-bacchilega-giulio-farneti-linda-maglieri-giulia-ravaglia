@@ -5,6 +5,7 @@ import java.util.HashMap;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import controller.ControllerImp;
 import javafx.application.Application;
@@ -119,6 +120,7 @@ public class Scacchiera extends Application {
 		border.setTop(menuBar);
 		border.setCenter(pane);
 		stage.setScene(scene);
+		scene.getStylesheets().addAll(BoardLayout.class.getResource("board.css").toExternalForm());
 		stage.setResizable(false);
 		stage.show();
 	}
@@ -151,6 +153,21 @@ public class Scacchiera extends Application {
 		
 		
 	}*/
+	
+
+	/* method who shows all the threatened pawns*/
+	public void showThreatenedPawns(Set<Pair<Integer,Integer>> set1){
+		for(Pair<Integer,Integer> pair : set1){
+			this.coordinateMap.get(pair).setId("button-threatenedPawns");
+		}
+	}
+	
+	/* method who shows all the possibles moves for one chosen pawn*/
+	public void showAllowedMoves(Set<Pair<Integer,Integer>> set2){
+		for(Pair<Integer,Integer> pair : set2){
+			this.coordinateMap.get(pair).setId("button-allowedMoves");
+		}
+	}
 	
 	private void repaintTable(){
 		for(int column = HEIGHT_SIZE-1; column >= 0 ; column--){
