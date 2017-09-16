@@ -1,5 +1,9 @@
 package controller;
 
+import java.util.HashMap;
+import java.util.Map;
+
+import utilities.Pair;
 import utilities.Players;
 
 /**
@@ -7,15 +11,19 @@ import utilities.Players;
  */
 
 public interface Controller {
+	
+	
 
 	/**
 	 * Set the turn Player
 	 */
-	void setPlayer();
+	void setPlayer(Players p);
 	
 	/**
 	 * @return the Player turn
 	 */
 	Players getPlayer();
+	
+	void changePlayer();
 	
 }

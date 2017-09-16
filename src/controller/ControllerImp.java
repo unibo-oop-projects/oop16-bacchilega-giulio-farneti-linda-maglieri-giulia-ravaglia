@@ -1,0 +1,60 @@
+package controller;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import model.Chessboard;
+import utilities.Pair;
+import utilities.Pawn;
+import utilities.Players;
+
+public class ControllerImp implements Controller{
+	
+	private Players p;	//the current player
+	
+	
+	/**
+	 * set the current Player
+	 * @param p the Player turn
+	 */
+	@Override
+	public void setPlayer(Players p) {
+		this.p=p;
+	}
+
+	/**
+	 * @return the current Player
+	 */
+	@Override
+	public Players getPlayer(){	
+		return p;
+	}
+	
+	/**
+	 * change the current Player with the opposite Player
+	 * 
+	 */
+	public void changePlayer(){
+		this.p=Players.opposite(p);
+	}
+	
+	public  List<Pawn> getPawnList(){
+		
+		Map<Players,List<Pawn>> mapOfPlayer = new HashMap<>(Chessboard.getLog().getMapOfPlayers());
+		List<Pawn> pawnList = new ArrayList<>();
+		
+		for(Players p: mapOfPlayer.keySet()){
+			pawnList.addAll(mapOfPlayer.get(p));
+		}
+		return pawnList;
+	}
+	
+	public Pair<Integer,Integer> getPawnCordinate(Pawn w){
+		return w.getActualPosition();
+	}
+	
+	
+
+}
