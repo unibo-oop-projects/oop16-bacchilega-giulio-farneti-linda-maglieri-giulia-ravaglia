@@ -49,8 +49,6 @@ public final class Chessboard implements ChessboardModel {
         player2 = this.getSpecular(player1);
         this.playersMap.put(Players.playerWhite, player1);
         this.playersMap.put(Players.playerBlack, player2); 
-        //player1.stream().forEach(x-> x.setImage());
-       // player2.stream().forEach(x-> x.setImage());
     }
 
     private List<Pawn> getSpecular(final List<Pawn> list) {
@@ -68,7 +66,7 @@ public final class Chessboard implements ChessboardModel {
     }
 
     @Override
-    public Map<Players, List<Pawn>> getSetOfPlayers() {
+    public Map<Players, List<Pawn>> getMapOfPlayers() {
         return this.playersMap;
     }
 
@@ -142,7 +140,7 @@ public final class Chessboard implements ChessboardModel {
     }
 
     /**
-    @return the singleton of this class 
+    * @return the singleton of this class 
     */
     public static Chessboard getLog() {
         return CHESSBOARD;

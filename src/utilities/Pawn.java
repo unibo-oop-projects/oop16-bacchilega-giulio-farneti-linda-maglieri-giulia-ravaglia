@@ -10,9 +10,7 @@ import java.util.Set;
 public abstract class Pawn implements PawnInterface {
     private final PawnTypes name;
     private final Players player;
-   // private ImageIcon icon;
     private Pair<Integer, Integer> actualPosition;
-   // private final static String PATH = "/home/giulio/Scrivania/Immagini/pedine_2/";
     private boolean moved;
 
     /**
@@ -28,62 +26,78 @@ public abstract class Pawn implements PawnInterface {
         this.moved = false;
     }
 
-    /*public void setImage(){
-        if (this.player.equals(Players.playerWhite)){
-            this.icon = getImage("w_"+this.getType(),60,60);
-        }else{
-            this.icon = getImage("b_"+this.getType(),60,60);
-        }
-    }*/
-
+    /**
+     * @param next the new position of this pawn
+     */
     public void setNewPosition(final Pair<Integer, Integer> next) {
         this.actualPosition = next;
     }
 
-    public PawnTypes getType(){
+    /**
+     * @return the type of this pawn
+     */
+    public PawnTypes getType() {
         return this.name;
     }
 
-    /*public ImageIcon getImage(){
-        return this.icon;
-    }*/
-
+    /**
+     * @return the player of this pawn
+     */
     public Players getPlayer() {
         return this.player;
     }
 
+    /**
+     * @return the actual position of the pawn
+     */
     public Pair<Integer, Integer> getActualPosition() {
         return this.actualPosition;
     }
 
+    /**
+     * 
+     */
     public void resetMove() {
         this.moved = false;
     }
 
+    /**
+     * 
+     */
     public void setMoved() {
         this.moved = true;
     }
 
+    /**
+     * @return true if the pawn has been moved, false otherwise
+     */
     public boolean isMoved() {
         return this.moved;
     }
 
+    /**
+     * @return the set containing the possible moves of this pawn
+     */
     public abstract Set<Pair<Integer, Integer>> getPossibleMoves();
 
+    /**
+     * Call the default set functions.
+     */
     public abstract void setAfterCreation();
 
-    /*public static ImageIcon getImage(final String imageName, final int width, final int height){
-        ImageIcon ic = new ImageIcon(PATH+""+imageName+".png");
-        Image im = ic.getImage().getScaledInstance(width,height, Image.SCALE_DEFAULT);
-        ic.setImage(im);
-        return ic;
-    }*/
-
+    /**
+     * @return String
+     */
     public String toString() {
         return "(" + this.getType() + "->" + this.getActualPosition() + ")";
     }
 
-    public <X> boolean compare(final X toCompare) {
+    /**
+     * @param <X> the type of the given parameter
+     * @param toCompare , the parameter of comparison
+     * @return true if the given parameter matches with the invocation of the relative getter method
+     */
+    public < X > boolean compare(final X toCompare) {
         for (Method m : Pawn.class.getDeclaredMethods()) {
             if (m.getReturnType().equals(toCompare.getClass())) {
                 try {

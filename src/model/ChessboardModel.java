@@ -14,9 +14,9 @@ import utilities.Players;
 public interface ChessboardModel {
 
     /**
-     * @return the map that associate each players with their set of pawns
+     * @return the map that associate each players with the list of pawns
      */
-    Map<Players, List<Pawn>> getSetOfPlayers();
+    Map<Players, List<Pawn>> getMapOfPlayers();
 
     /**
      * @param pair the given pair to control
