@@ -15,6 +15,10 @@ import model.Movement;
 public class Rook extends Pawn {
 
     private List<Directions> directions = new ArrayList<>(Arrays.asList(Directions.VERTICAL, Directions.HORIZONTAL));
+    private Pair<Integer, Integer> castlingPosition;
+    private Castling castling;
+    private Set<Pair<Integer, Integer>> pathForCastling = new HashSet<>();
+
     /**
      * Contructor of this class.
      * @param type the type of this pawn
@@ -23,6 +27,12 @@ public class Rook extends Pawn {
      */
     public Rook(final PawnTypes type, final Players p, final Pair<Integer, Integer> actualPosition) {
         super(type, p, actualPosition);
+        this.castling = actualPosition.getX() > 0 ? Castling.shortCastling : Castling.longCastling;
+    }
+
+    private void setPath() {
+        this.castlingPosition = Castling.getCastlingPosition(this.castling, this.getPlayer());
+        this.pathForCastling = Castling.pathForCastling(this.castling, this.getPlayer());
     }
 
     @Override
@@ -32,13 +42,29 @@ public class Rook extends Pawn {
         return moves;
     }
 
-    @Override
-    public void setAfterCreation() {
-        // TODO Auto-generated method stub
+    /**
+     * @return the castling path of this Rook
+     */
+    public Set<Pair<Integer, Integer>> getCastlingPath() {
+        return this.pathForCastling;
+    }
+
+    /**
+     * @return the castling final position of this Rook
+     */
+    public Pair<Integer, Integer> getCastlingPosition() {
+        return this.castlingPosition;
+    }
+
+    /**
+     * @return the castling type of this Rook
+     */
+    public Castling getCastlingType() {
+        return this.castling;
     }
 
     @Override
-    public <X> boolean toCompare(final X toCompare) {
-        return super.compare(toCompare);
+    public void setAfterCreation() {
+        this.setPath();
     }
 }
