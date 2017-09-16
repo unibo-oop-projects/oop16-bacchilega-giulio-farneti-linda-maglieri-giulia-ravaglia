@@ -16,7 +16,7 @@ import utilities.Players;
 public class ControllerImp implements Controller{
 	
 	private static final ControllerImp CONTROLLER = new ControllerImp();
-	private Players p;	//the current player
+	//private Players p;	//the current player
 	
 			
 	private ControllerImp(){}
@@ -32,8 +32,8 @@ public class ControllerImp implements Controller{
 	}
 	
 	
-	public void changePlayer(){
-		this.p=Players.opposite(p);
+	public void changeTurn(){
+		GameLogic.getLog().changePlayer();
 	}
 	
 	public  List<Pawn> getPawnList(){	
@@ -50,6 +50,10 @@ public class ControllerImp implements Controller{
 		Set<Pair> possibleMoves = new HashSet<>(GameLogic.getLog().getPossibleMove(w.getActualPosition()));
 		return (possibleMoves.contains(endPosition));
 		
+	}
+	
+	public Set<Pair<Integer,Integer>> p{
+		return threatenedPawnsInCoordinates();
 	}
 	
 	/*
