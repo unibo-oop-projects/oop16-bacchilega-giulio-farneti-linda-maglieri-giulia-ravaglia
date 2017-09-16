@@ -48,6 +48,7 @@ public class Scacchiera extends Application {
 	 //List<Piece> listOfPiece = new ArrayList<>();
 	 DropShadow shadow = new DropShadow();
 	 //Piece piece;
+	// Pair<Integer,Integer> pair = null;
 	 public Pair<Integer,Integer> stored = null;
 	 
 	@Override
@@ -58,6 +59,7 @@ public class Scacchiera extends Application {
 		grid.setPrefSize(500, 500);
 		grid.setAlignment(Pos.CENTER);
 		//this.makePiece();
+		//pair = new Pair<> (5,12);
 		for(int column = HEIGHT_SIZE-1; column >= 0 ; column--){
 			for(int row = 0; row < WIDTH_SIZE ; row++){
 				Pair<Integer, Integer> pair = new Pair<> (row,column);
@@ -144,6 +146,11 @@ public class Scacchiera extends Application {
 			
 		}
 	}
+	
+	/*public void MovePawns(Pair<Integer,Integer> pair){
+		
+		
+	}*/
 	
 	private void repaintTable(){
 		for(int column = HEIGHT_SIZE-1; column >= 0 ; column--){
