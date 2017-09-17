@@ -9,6 +9,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import utilities.Pair;
 import utilities.Pawn;
@@ -24,6 +25,7 @@ import utilities.StartingCoordinate;
 public final class Chessboard implements ChessboardModel {
     private static final Chessboard CHESSBOARD = new Chessboard();
     private static final int LIMIT = 7;
+    private static final GameLogic GL = GameLogic.getLog();
     private final PawnBuilder pb = new PawnBuilder();
     private Map<Players, List<Pawn>> playersMap = new HashMap<>();
     private Map<Pair<Integer, Integer>, Pawn> pawnsMap = new HashMap<>();
@@ -114,11 +116,10 @@ public final class Chessboard implements ChessboardModel {
     @Override
     public Set<Pair<Integer, Integer>> threatenedPawnsInCoordinates() {
         Set<Pair<Integer, Integer>> set = this.threatenedCoordinates(Players.playerWhite);
-        /*return set.stream()
+        return set.stream()
                 .filter(x-> !this.isEmpty(x))
-                .filter(y-> this.getPawnByCoordinate(y).compare(GameLogic.getLog().getActualPlayer()))
-                .collect(Collectors.toSet());*/
-        return set;
+                .filter(y-> this.getPawnByCoordinate(y).compare(GL.getActualPlayer()))
+                .collect(Collectors.toSet());
     }
 
     @Override
