@@ -3,6 +3,7 @@ package controller;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import utilities.Pair;
 import utilities.Pawn;
@@ -14,23 +15,10 @@ import utilities.Players;
 
 public interface Controller {
 	
-	
-
-	/**
-	 * set the current Player
-	 * @param p the Player turn
-	 */
-	void setPlayer(Players p);
-	
-	/**
-	 * @return the current Player 
-	 */
-	Players getPlayer();
-	
 	/**
 	 * change the current Player with the opposite Player 
 	 */
-	void changePlayer();
+	void changeTurn();
 	
 	/**
 	 * @return the list of all Pawn in the Chessboard
@@ -43,7 +31,17 @@ public interface Controller {
 	 * @param endPosition: the position where the pawn want to go
 	 * @return true: the pawn can move in endPosition, false: it can't
 	 */
-	boolean canMove(Pair<Integer,Integer> startPosition , Pair<Integer,Integer> endPosition);
+	public boolean canMove(Pair<Integer,Integer> startPosition , Pair<Integer,Integer> endPosition);
 	
+	/**
+	 * @return all the threatened Pawns
+	 */
+	public Set<Pair<Integer,Integer>> getThreatenedPawns();
 	
+	/**
+	 * @param position: the position of a given pawn
+	 * @return a set of pair that are all the coordinate where the pawn in the
+	 * given position can go
+	 */
+	public Set<Pair<Integer,Integer>> possibleMoves(Pair<Integer,Integer> position);
 }

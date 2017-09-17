@@ -19,7 +19,6 @@ public class ControllerImp implements Controller{
 	private static final ControllerImp CONTROLLER = new ControllerImp();
 	private static final GameLogic GL = GameLogic.getLog();
 	private static final Chessboard CH = Chessboard.getLog();
-	//private Players p;	//the current player
 	private Pawn pawn ;
 			
 	private ControllerImp(){}
