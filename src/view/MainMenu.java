@@ -1,8 +1,11 @@
 package view;
 
 import javafx.application.Application;
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.geometry.Pos;
 import javafx.stage.Stage;
+import view.OptionsMenu;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
@@ -40,6 +43,26 @@ public class MainMenu extends Application {
 		Button bCredits = new Button("Credits");
 		bCredits.setMinSize(vBtn.getPrefWidth(), vBtn.getPrefHeight());
 		
+		bPlay.setOnAction(new EventHandler<ActionEvent>() {
+	        public void handle(ActionEvent e) {
+			        System.out.println("Play pressed");
+			}
+		});
+		
+		bOptions.setOnAction(new EventHandler<ActionEvent>() {
+	        public void handle(ActionEvent e) {
+			        System.out.println("Options pressed");
+			        OptionsMenu optionInterface = new OptionsMenu();
+			        optionInterface.start(primaryStage);
+			}
+		});
+		
+		bCredits.setOnAction(new EventHandler<ActionEvent>() {
+	        public void handle(ActionEvent e) {
+			        System.out.println("Credits pressed");
+			}
+		});
+		
 		vBtn.getChildren().add(bPlay);
 		vBtn.getChildren().add(bOptions);
 		vBtn.getChildren().add(bCredits);
@@ -48,8 +71,6 @@ public class MainMenu extends Application {
 		ImageView chessImage = new ImageView(new Image(getClass().getResource("/menu/chessImage.jpg").toExternalForm()));
 		chessImage.setFitHeight(300);
 		chessImage.setFitWidth(300);
-		chessImage.setPreserveRatio(true);
-		chessImage.setSmooth(true);
 		
 		border.setLeft(chessImage);
 		

@@ -1,8 +1,11 @@
 package view;
 	
 import javafx.application.Application;
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.geometry.Pos;
 import javafx.stage.Stage;
+import view.MainMenu;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
@@ -56,6 +59,13 @@ public class OptionsMenu extends Application {
 		
 		Button bReturn = new Button("Back to main menu");
 		gridExt.add(bReturn, 6, 6);	
+		bReturn.setOnAction(new EventHandler<ActionEvent>() {
+			public void handle(ActionEvent e) {
+				System.out.println("Return to main menu");
+				MainMenu mainMenuInterface = new MainMenu();
+				mainMenuInterface.start(primaryStage);
+			}
+		});
 		
 		Scene scene = new Scene(gridExt, 900, 550);
 		primaryStage.setScene(scene);
