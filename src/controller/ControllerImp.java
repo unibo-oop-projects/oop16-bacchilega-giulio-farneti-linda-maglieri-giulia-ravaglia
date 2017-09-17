@@ -22,11 +22,11 @@ public class ControllerImp implements Controller{
 	private static final Chessboard CH = Chessboard.getLog();
 	private Set<Pair<Integer,Integer>> possibleMoves;
 	private Pawn selectedPawn ;
-	private Scacchiera view;
+	//private Scacchiera view;
 			
 	private ControllerImp(){
 		
-		view = new Scacchiera();
+		
 		GL.setKingObservers();
 	}
 	
@@ -77,7 +77,7 @@ public class ControllerImp implements Controller{
 				if (CH.getPawnByCoordinate(hit).getPlayer().equals(GL.getActualPlayer()) ){  /*il pezzo è del giocatore attuale*/
 					selectedPawn = CH.getPawnByCoordinate(hit);
 					getPossibleMoves(hit);
-					view.showAllowedMoves(this.possibleMoves);
+					Scacchiera.getLog().showAllowedMoves(this.possibleMoves);
 				}
 			}else{
 				selectedPawn=null;
@@ -92,7 +92,7 @@ public class ControllerImp implements Controller{
 				CH.removePawn(endPosition, Players.opposite());
 			}
 			GL.setNextMove(selectedPawn, endPosition);
-			view.setPawnsIntoChessBoard(CH.getMapOfPlayers());
+			Scacchiera.getLog().setPawnsIntoChessBoard(CH.getMapOfPlayers());
 		}
 	}
 	
