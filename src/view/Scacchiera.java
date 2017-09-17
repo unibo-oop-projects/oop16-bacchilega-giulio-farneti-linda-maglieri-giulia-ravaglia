@@ -35,7 +35,8 @@ import utilities.Players;
 
 public class Scacchiera extends Application {
 	
-
+	 
+	 private final static ControllerImp C = ControllerImp.getLog();
 	 private final static int WIDTH_SIZE = 8;
 	 private final static int HEIGHT_SIZE = 8;
 	 private final static int DIMENSION = 45;
@@ -156,20 +157,20 @@ public class Scacchiera extends Application {
 	
 
 	/* method who shows all the threatened pawns*/
-	public void showThreatenedPawns(Set<Pair<Integer,Integer>> set1){
-		for(Pair<Integer,Integer> pair : set1){
+	public void showThreatenedPawns(){
+		for(Pair<Integer,Integer> pair : C.getThreatenedPawns()){
 			this.coordinateMap.get(pair).setId("button-threatenedPawns");
 		}
 	}
 	
 	/* method who shows all the possibles moves for one chosen pawn*/
-	public void showAllowedMoves(Set<Pair<Integer,Integer>> set2){
-		for(Pair<Integer,Integer> pair : set2){
+	public void showAllowedMoves(Set<Pair<Integer,Integer>> set1){
+		for(Pair<Integer,Integer> pair : set1){
 			this.coordinateMap.get(pair).setId("button-allowedMoves");
 		}
 	}
 	
-	private void repaintTable(){
+	public void repaintTable(){
 		for(int column = HEIGHT_SIZE-1; column >= 0 ; column--){
 			for(int row = 0; row < WIDTH_SIZE ; row++){
 				Pair<Integer, Integer> pair = new Pair<> (row,column);

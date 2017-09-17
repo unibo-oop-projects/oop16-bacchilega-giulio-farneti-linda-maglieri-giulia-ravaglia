@@ -1,29 +1,56 @@
 package view;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
+
+import controller.ControllerImp;
+import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.effect.DropShadow;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundFill;
+import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
-import javafx.util.Pair;
+import javafx.scene.paint.Color;
+import utilities.Pawn;
+import utilities.*;
+import utilities.Players;
 import utilitiesView.Utilities;
 
 public class Chess  {
+	
+
+	
+	private final static ControllerImp C = ControllerImp.getLog();
+	private final static int DIMENSION = 45;
+	Map<Pair<Integer,Integer>, Button> coordinateMap;
+	Map<Button,Pair<Integer,Integer>> button;
+	
 	
 
 	public Node display(String title) throws Exception {
 		
 		//Stage stage = new Stage();
 		Scene scene;
-		Map<Button,Pair<Integer,Integer>> button = new HashMap<>();
+		 button = new HashMap<>();
 		StackPane s = new StackPane();
 		GridPane g= new GridPane();
 		DropShadow shadow = new DropShadow();
+		 coordinateMap = new HashMap<>();
+		 //List<Piece> listOfPiece = new ArrayList<>();
+		 //Piece piece;
+		// Pair<Integer,Integer> pair = null;
+		 Pair<Integer,Integer> stored = null;
 		g.setPrefSize(Utilities.WIDTH_CHESSBOARD, Utilities.HEIGHT_CHESSBOARD);
 		
 		for(int column = (int) (Utilities.NUMBER_OF_TILE - 1) ; column >= 0 ; column--){
@@ -36,8 +63,17 @@ public class Chess  {
 				}
 				Pair<Integer,Integer> p = new Pair<Integer,Integer>(row,column);
 				button.put(b, p);
+				this.coordinateMap.put(p, b);
 				b.setPrefSize(Utilities.WIDTH_TILE, Utilities.HEIGHT_TILE);
-				g.add(b, (int) (Utilities.NUMBER_OF_TILE - column), row);
+				g.add(b, row, (int) (Utilities.HEIGHT_CHESSBOARD-column));
+				b.setOnAction(new EventHandler<ActionEvent>() {
+
+					@Override
+					public void handle(ActionEvent event) {
+						C.onChessBoardHit(button.get(event.getSource()));
+						
+					}
+				});
 				b.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent> () {
 
 					@Override
@@ -52,11 +88,72 @@ public class Chess  {
 		s.getChildren().add(g);
 		scene = new Scene(s,Utilities.WIDTH_CHESSBOARD, Utilities.HEIGHT_CHESSBOARD);
 		scene.getStylesheets().addAll(BoardLayout.class.getResource("Board.css").toExternalForm());
+		this.setPawns();
 		//stage.setScene(scene);
 		//stage.show();
 		return g;
 	}
 	
-	//public static void main (String[] args) {launch(args);}
+	public void setPawnsIntoChessBoard(Map<Players, List<Pawn>> map){
+		this.repaintTable();
+		for(Players p : map.keySet()){
+			for(Pawn pw : map.get(p)){
+				// this.coordinate.get(pw.getActualPosition()).setIcon(pw.getImage());
+			}
+		}
+	}
+	
+	public void setPawns(){
+		List<Pawn>  list = ControllerImp.getLog().getPawnList();
+		for(Pawn p : list) {
+			String s = p.getPlayer().equals(Players.playerWhite) ? "w_"+p.getType()+".png" : "b_"+p.getType()+".png"; 
+			//ImageView iv = new ImageView(new Image(Chess.class.getResource(("/pedine/"+s)).toExternalForm()));
+			System.out.println("/pedine/"+s);
+			String path = "/pedine/"+s;
+			ImageView iv = new ImageView(new Image(Chess.class.getResource(path).toExternalForm()));
+			iv.setFitWidth(DIMENSION);
+			iv.setFitHeight(DIMENSION);
+			this.coordinateMap.get(p.getActualPosition()).setGraphic(iv);
+			
+		}
+	}
+	
+	/*public void MovePawns(Pair<Integer,Integer> pair){
+		
+		
+	}*/
+	
 
+	/* method who shows all the threatened pawns*/
+	public void showThreatenedPawns(){
+		for(Pair<Integer, Integer> pair : C.getThreatenedPawns()){
+			this.coordinateMap.get(pair).setId("button-threatenedPawns");
+		}
+	}
+	
+	/* method who shows all the possibles moves for one chosen pawn*/
+	public void showAllowedMoves(Set<Pair<Integer,Integer>> set1){
+		for(Pair<Integer,Integer> pair : set1){
+			this.coordinateMap.get(pair).setId("button-allowedMoves");
+		}
+	}
+	
+	public void repaintTable(){
+		for(int column = (int) (Utilities.HEIGHT_CHESSBOARD-1); column >= 0 ; column--){
+			for(int row = 0; row < Utilities.WIDTH_CHESSBOARD ; row++){
+				Pair<Integer, Integer> pair = new Pair<> (row,column);
+				Button b = new Button();
+				if((row+column) % 2 == 0){
+					b.setBackground(new Background(new BackgroundFill(Color.BEIGE, CornerRadii.EMPTY, Insets.EMPTY)));
+				}else {
+					b.setBackground(new Background(new BackgroundFill(Color.SADDLEBROWN, CornerRadii.EMPTY, Insets.EMPTY)));
+				}
+				
+				//b.setPrefSize(grid.getPrefWidth()/WIDTH_SIZE, grid.getPrefHeight()/HEIGHT_SIZE );
+		
+			}
+		}
+	
+	//public static void main (String[] args) {launch(args);}
+	}
 }
