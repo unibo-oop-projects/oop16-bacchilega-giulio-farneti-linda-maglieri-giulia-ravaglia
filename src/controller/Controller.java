@@ -31,17 +31,18 @@ public interface Controller {
 	 * @param endPosition: the position where the pawn want to go
 	 * @return true: the pawn can move in endPosition, false: it can't
 	 */
-	public boolean canMove(Pair<Integer,Integer> startPosition , Pair<Integer,Integer> endPosition);
+	//public boolean canMove(Pair<Integer,Integer> startPosition , Pair<Integer,Integer> endPosition);
 	
 	/**
 	 * @return all the threatened Pawns
 	 */
-	public Set<Pair<Integer,Integer>> getThreatenedPawns();
+	//public Set<Pair<Integer,Integer>> getThreatenedPawns();
 	
 	/**
 	 * @param position: the position of a given pawn
 	 * @return a set of pair that are all the coordinate where the pawn in the
 	 * given position can go
 	 */
-	public Set<Pair<Integer,Integer>> possibleMoves(Pair<Integer,Integer> position);
+	//public Set<Pair<Integer,Integer>> possibleMoves(Pair<Integer,Integer> position);
+
 }
