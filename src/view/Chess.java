@@ -70,7 +70,7 @@ public class Chess  {
 
 					@Override
 					public void handle(ActionEvent event) {
-						C.onChessBoardHit(button.get(event.getSource()));
+						C.onChessboardHit(button.get(event.getSource()));
 						
 					}
 				});

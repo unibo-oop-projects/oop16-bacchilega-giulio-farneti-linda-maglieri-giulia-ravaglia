@@ -37,6 +37,7 @@ public class Scacchiera extends Application {
 	
 	 
 	 private final static ControllerImp C = ControllerImp.getLog();
+	 private final static Scacchiera SCACCHIERA = new Scacchiera();
 	 private final static int WIDTH_SIZE = 8;
 	 private final static int HEIGHT_SIZE = 8;
 	 private final static int DIMENSION = 45;
@@ -185,6 +186,9 @@ public class Scacchiera extends Application {
 		
 			}
 		}
+	}
+	public static Scacchiera getLog(){
+		return SCACCHIERA;
 	}
 	/*
 	 * main method
