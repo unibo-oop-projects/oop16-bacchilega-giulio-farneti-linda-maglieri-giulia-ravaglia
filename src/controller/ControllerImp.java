@@ -27,6 +27,7 @@ public class ControllerImp implements Controller{
 	private ControllerImp(){
 		
 		view = new Scacchiera();
+		GL.setKingObservers();
 	}
 	
 	
@@ -62,13 +63,13 @@ public class ControllerImp implements Controller{
 	}
 	
 	
-	/*
-	public Set<Pair<Integer,Integer>> getThreatenedPawns(){
-		return Chessboard.getLog().threatenedPawnsInCoordinates();
-	}
-	*/
 	
-	public void onChessboardtHit(Pair<Integer,Integer> hit){
+	public Set<Pair<Integer,Integer>> getThreatenedPawns(){
+		return CH.threatenedPawnsInCoordinates();
+	}
+	
+	
+	public void onChessboardHit(Pair<Integer,Integer> hit){
 		if(isSelectedPawn()){
 			move(hit);
 		}else{ /*nessun pezzo era selezionato*/
@@ -76,10 +77,11 @@ public class ControllerImp implements Controller{
 				if (CH.getPawnByCoordinate(hit).getPlayer().equals(GL.getActualPlayer()) ){  /*il pezzo è del giocatore attuale*/
 					selectedPawn = CH.getPawnByCoordinate(hit);
 					getPossibleMoves(hit);
-					view.showAllowedMoves(CH.threatenedPawnsInCoordinates());
+					view.showAllowedMoves(this.possibleMoves);
 				}
 			}else{
 				selectedPawn=null;
+				this.possibleMoves=null;
 			}	
 		}
 	}
@@ -101,10 +103,7 @@ public class ControllerImp implements Controller{
 	private boolean isSelectedPawn(){
 		return selectedPawn!=null;
 	}
-	/*
-	public void move(){
-		if(!canMove)
-	}*/
+	
 	
 	
 	public static ControllerImp getLog(){
