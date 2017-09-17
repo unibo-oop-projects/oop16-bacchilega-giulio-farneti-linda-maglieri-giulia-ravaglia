@@ -1,0 +1,71 @@
+package view;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import javafx.event.ActionEvent;
+import javafx.geometry.Pos;
+import javafx.scene.Node;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.VBox;
+import utilitiesView.Utilities;
+
+public class SideMenu {
+	List<Button> buttons;
+	ImageView iv ;
+	Scene scene;
+	
+	public Node display(String title) {
+		
+		VBox sideMenu = new VBox();
+		sideMenu.setPrefWidth(Utilities.VBOX_WIDTH);
+		sideMenu.setStyle("-fx-background-color : #CC6600");
+		buttons = new ArrayList<>();
+		for(int i = 0 ; i < 8 ; i++){
+			Button btn = new Button();
+			buttons.add(btn);
+			btn.setPrefSize(Utilities.BTN_WIDTH, Utilities.BTN_HEIGHT);
+			btn.setId("button");
+			 iv = new ImageView(new Image(BoardLayout.class.getResource("/image/"+String.valueOf(i)+".png").toExternalForm()));
+			this.buttons.get(i).setGraphic(iv);
+			sideMenu.getChildren().add(btn);
+			btn.setOnAction(e -> this.actionPerformed(e));
+			this.menuDecorator(btn);
+		}
+	
+	sideMenu.setAlignment(Pos.CENTER);
+	scene = new Scene(sideMenu, Utilities.VBOX_WIDTH, Utilities.BOARDSCENE_HEIGHT);
+	scene.getStylesheets().addAll(SideMenu.class.getResource("Board.css").toExternalForm());
+	return sideMenu;
+	}
+	
+	public void actionPerformed(ActionEvent e){
+		int idx = buttons.indexOf(e.getSource());
+		switch(idx) {
+		case 0: System.out.println("Show Timer...");
+		break;
+		case 1 : System.out.println("Gestisci i suoni...");
+		break;
+		case 2 : /*VictoryPanel.display("victory");*/
+		break;
+		case 3 : System.out.println("Disabilita il timer...");
+		break;
+		case 4 : System.out.println("Vai al pannello impostazioni...");
+		break;
+		case 5 : System.out.println("Guarda le regole principali...");
+		break;
+		case 6 : System.out.println("Torna indietro di una mossa...");
+		break;
+		case 7 : System.out.println("Avanza  di una mossa...");
+		break;
+		default : System.out.println("D");
+		}
+}
+	public void menuDecorator(Button btn){
+	btn.setOnMouseEntered(e -> { btn.setId("button-listener");});
+	btn.setOnMouseExited( e -> { btn.setId("button");});}
+
+}

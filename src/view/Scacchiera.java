@@ -185,8 +185,11 @@ public class Scacchiera extends Application {
 			}
 		}
 	}
-	
-	public static void main(String[] args) {
+	/*
+	 * main method
+	 * @return : void
+	 */
+	public static void main(final String[] args) {
 	        launch(args);
     }
 	    
