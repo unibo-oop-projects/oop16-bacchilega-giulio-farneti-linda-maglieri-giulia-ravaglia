@@ -7,8 +7,8 @@ public class Application {
 	
 	public static void main(String[] args) {
 		
-		Scacchiera scach = new Scacchiera();
-		scach.launch(args);
+	//	Scacchiera scach = new Scacchiera();
+	//	scach.launch(args);
 		
 	}
 	
