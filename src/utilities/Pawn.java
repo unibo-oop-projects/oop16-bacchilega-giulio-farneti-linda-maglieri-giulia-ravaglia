@@ -31,6 +31,7 @@ public abstract class Pawn implements PawnInterface {
      */
     public void setNewPosition(final Pair<Integer, Integer> next) {
         this.actualPosition = next;
+        this.setMoved();
     }
 
     /**

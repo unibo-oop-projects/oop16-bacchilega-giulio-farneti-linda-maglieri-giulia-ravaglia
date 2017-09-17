@@ -23,6 +23,7 @@ import utilities.SimplePawn;
 public final class GameLogic implements Logic {
 
     private Players currentPlayer;
+    private static final Chessboard C = Chessboard.getLog();
     private static final GameLogic LOG = new GameLogic();
     private Map<Players, KingObserver> kingObservers = new HashMap<>();
 
@@ -42,23 +43,23 @@ public final class GameLogic implements Logic {
 
     @Override
     public void setKingObservers() {
-        Chessboard.getLog().getMapOfPlayers().keySet().stream()
-                                                      .forEach(x-> this.kingObservers.put(x, new KingObserver((King) Chessboard.getLog().getKingByPlayer(x))));
+        C.getMapOfPlayers().keySet().stream()
+                                    .forEach(x-> this.kingObservers.put(x, new KingObserver((King) C.getKingByPlayer(x))));
 
     }
 
     private Set<Pair<Integer, Integer>> getAlliedPawnInSet(final Set<Pair<Integer, Integer>> set, final Players p) {
         return set.stream()
-                    .filter(x-> !Chessboard.getLog().isEmpty(x)).collect(Collectors.toSet())
+                    .filter(x-> !C.isEmpty(x)).collect(Collectors.toSet())
                     .stream()
-                    .filter(x-> Chessboard.getLog().getPawnByCoordinate(x).getPlayer().equals(p))
+                    .filter(x-> C.getPawnByCoordinate(x).getPlayer().equals(p))
                     .collect(Collectors.toSet());
     }
 
     @Override
     public Set<Pair<Integer, Integer>> getPossibleMoves(final Pair<Integer, Integer> pair) {
         Set<Pair<Integer, Integer>> set = new HashSet<>();
-        Pawn t = Chessboard.getLog().getPawnByCoordinate(pair);
+        Pawn t = C.getPawnByCoordinate(pair);
         set = t.getPossibleMoves(); 
         if (this.kingObservers.get(this.currentPlayer).isUnderCheck()) {
             set = set.stream().filter(x-> this.kingObservers.get(this.currentPlayer).getCheckPath().contains(x)).collect(Collectors.toSet());
@@ -81,13 +82,13 @@ public final class GameLogic implements Logic {
     @Override
     public void setNextMove(final Pawn pawn, final Pair<Integer, Integer> next) {
         Pair<Integer, Integer> startingPosition = pawn.getActualPosition();
-        Chessboard.getLog().setMove(pawn, next);
+        C.setMove(pawn, next);
         this.notifyObservers(pawn, startingPosition, next);
         if (pawn.compare(PawnTypes.SimplePawn)) {
             SimplePawn sp = (SimplePawn) pawn;
             if (sp.checkChange()) {
-                Chessboard.getLog().pawnInLimit(sp, PawnTypes.Queen);
-                this.notifyObservers(Chessboard.getLog().getPawnByCoordinate(next), startingPosition, next);
+                C.pawnInLimit(sp, PawnTypes.Queen);
+                this.notifyObservers(C.getPawnByCoordinate(next), startingPosition, next);
             }
         }
     }
@@ -110,7 +111,7 @@ public final class GameLogic implements Logic {
     public boolean checkFreePath(final Set<Pair<Integer, Integer>> set) {
         boolean isAllowed = true;
         for (Pair<Integer, Integer> pair : set) {
-            if (!Chessboard.getLog().isEmpty(pair)) {
+            if (!C.isEmpty(pair)) {
                 isAllowed = false;
             }
         }
@@ -120,8 +121,8 @@ public final class GameLogic implements Logic {
     @Override
     public boolean checkChessPath(final Set<Pair<Integer, Integer>> set) {
         boolean isAllowed = true;
-        Set<Pair<Integer, Integer>> threatened = Chessboard.getLog().threatenedCoordinates(Players.opposite());
-        set.add(Chessboard.getLog().getKingByPlayer(this.currentPlayer).getActualPosition());
+        Set<Pair<Integer, Integer>> threatened = C.threatenedCoordinates(Players.opposite());
+        set.add(C.getKingByPlayer(this.currentPlayer).getActualPosition());
         for (Pair<Integer, Integer> pair : set) {
             if (threatened.contains(pair)) {
                 isAllowed = false;
@@ -137,8 +138,8 @@ public final class GameLogic implements Logic {
 
     @Override
     public void setCastling(final Castling type, final King k) {
-        Rook p = (Rook) Chessboard.getLog().getPawnByCoordinate(k.getCastlingReference().get(type).getY());
-        Chessboard.getLog().setMove(p, p.getCastlingPosition());
+        Rook p = (Rook) C.getPawnByCoordinate(k.getCastlingReference().get(type).getY());
+        C.setMove(p, p.getCastlingPosition());
     }
 
     @Override
@@ -149,7 +150,7 @@ public final class GameLogic implements Logic {
     @Override
     public boolean isCheckMate() {
         Set<Pair<Integer, Integer>> possibleMovesUnderCheck = new HashSet<>();
-        List<Pair<Integer, Integer>> list = Chessboard.getLog().getMapOfPlayers().get(this.currentPlayer).stream().map(x-> x.getActualPosition()).collect(Collectors.toList());
+        List<Pair<Integer, Integer>> list = C.getMapOfPlayers().get(this.currentPlayer).stream().map(x-> x.getActualPosition()).collect(Collectors.toList());
         for (Pair<Integer, Integer> p : list) {
             possibleMovesUnderCheck.addAll(this.getPossibleMoves(p));
         }
