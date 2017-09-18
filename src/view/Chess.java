@@ -95,7 +95,6 @@ public class Chess  {
 	}
 	
 	public void setPawnsIntoChessBoard(Map<Players, List<Pawn>> map){
-		this.repaintTable();
 		for(Players p : map.keySet()){
 			for(Pawn pw : map.get(p)){
 				this.coordinateMap.get(pw.getActualPosition()).setGraphic(this.getGraphic(pw.getPlayer(), pw.getType()));

@@ -13,14 +13,13 @@ public class BoardLayout extends Application {
 	Scene scene;
 	/* principal panel*/
 	BorderPane b = new BorderPane();
-	Chess chess;
+
 	
 	SideMenu verticalBox;
 	@Override
 	public void start(Stage arg0) throws Exception {
 		this.stage = arg0;
 		stage.setTitle("CHESSBOARD");
-		chess = new Chess();
 		verticalBox = new SideMenu();
 		
 		ImageView iv = new ImageView(new Image(BoardLayout.class.getResource("/Menu/wallpaper.jpg").toExternalForm()));
@@ -31,7 +30,7 @@ public class BoardLayout extends Application {
 		
 		b.setRight(verticalBox.display("sideMenu")) ;
 		b.setTop(TopBox.display("top"));
-		b.setCenter(chess.display("ciao"));
+		b.setCenter(Chess.getLog().display("ciao"));
 		b.setBottom(BottomBox.display("bottom"));
 		scene = new Scene(b, ScreenDim.getWidth(), ScreenDim.getHeight());
 		scene.getStylesheets().addAll(BoardLayout.class.getResource("board.css").toExternalForm());
