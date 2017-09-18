@@ -4,6 +4,7 @@ import java.util.ArrayList;
 
 
 
+
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -12,21 +13,21 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import utilities.Pair;
-import utilities.Pawn;
-import utilities.PawnBuilder;
-import utilities.PawnTypes;
+import model.utilities.pawns.Pawn;
+import model.utilities.pawns.PawnFactory;
+import model.utilities.pawns.PawnTypes;
 import utilities.Players;
-import utilities.SimplePawn;
+import model.utilities.pawns.SimplePawn;
 import utilities.StartingCoordinate;
 
 /**
  * 
  */
 public final class Chessboard implements ChessboardModel {
-    private static final Chessboard CHESSBOARD = new Chessboard();
+    private static Chessboard chessboard;
     private static final int LIMIT = 7;
     private static final GameLogic GL = GameLogic.getLog();
-    private final PawnBuilder pb = new PawnBuilder();
+    private final PawnFactory pf = new PawnFactory();
     private Map<Players, List<Pawn>> playersMap = new HashMap<>();
     private Map<Pair<Integer, Integer>, Pawn> pawnsMap = new HashMap<>();
 
@@ -46,7 +47,7 @@ public final class Chessboard implements ChessboardModel {
         List<Pawn> player2 = new ArrayList<>();
         for (PawnTypes p : pawnsWhiteMap.keySet()) {
             pawnsWhiteMap.get(p).stream()
-                                 .map(x-> pb.build(p, Players.playerWhite, x))
+                                 .map(x-> pf.build(p, Players.playerWhite, x))
                                  .forEach(e-> player1.add(e));
         }
         player2 = this.getSpecular(player1);
@@ -58,7 +59,7 @@ public final class Chessboard implements ChessboardModel {
         List<Pawn> specular = new ArrayList<>();
         for (Pawn p : list) {
             Pair<Integer, Integer> specularPosition = new Pair<>(p.getActualPosition().getX(), LIMIT - p.getActualPosition().getY());
-            Pawn pawn = this.pb.build(p.getType(), Players.playerBlack, specularPosition);
+            Pawn pawn = this.pf.build(p.getType(), Players.playerBlack, specularPosition);
             specular.add(pawn);
         }
         return specular;
@@ -157,14 +158,17 @@ public final class Chessboard implements ChessboardModel {
     * @return the singleton of this class 
     */
     public static Chessboard getLog() {
-        return CHESSBOARD;
+        if (chessboard == null) {
+            chessboard = new Chessboard();
+        }
+        return chessboard;
     }
 
     @Override
     public void pawnInLimit(final SimplePawn sp, final PawnTypes type) {
         Pair<Integer, Integer> actual = sp.getActualPosition();
         this.removePawn(actual, sp.getPlayer());
-        this.putPawn(pb.build(type, sp.getPlayer(), actual), actual, sp.getPlayer());
+        this.putPawn(pf.build(type, sp.getPlayer(), actual), actual, sp.getPlayer());
     }
 
     @Override

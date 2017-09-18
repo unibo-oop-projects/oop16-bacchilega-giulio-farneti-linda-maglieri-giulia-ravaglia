@@ -1,6 +1,7 @@
 package model;
 
 import java.util.HashMap;
+
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -8,13 +9,13 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import utilities.Castling;
-import utilities.King;
+import model.utilities.pawns.King;
 import utilities.Pair;
-import utilities.Pawn;
-import utilities.PawnTypes;
+import model.utilities.pawns.Pawn;
+import model.utilities.pawns.PawnTypes;
 import utilities.Players;
-import utilities.Rook;
-import utilities.SimplePawn;
+import model.utilities.pawns.Rook;
+import model.utilities.pawns.SimplePawn;
 
 /**
  * GameLogic class.
@@ -24,7 +25,7 @@ public final class GameLogic implements Logic {
 
     private Players currentPlayer;
     private static final Chessboard C = Chessboard.getLog();
-    private static final GameLogic LOG = new GameLogic();
+    private static GameLogic log;
     private Map<Players, KingObserver> kingObservers = new HashMap<>();
 
     private GameLogic() {
@@ -166,6 +167,9 @@ public final class GameLogic implements Logic {
      * @return singleton of this class
      */
     public static GameLogic getLog() {
-        return LOG;
+        if (log == null) {
+            log = new GameLogic();
+        }
+        return log;
     }
 }

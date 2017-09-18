@@ -2,14 +2,15 @@ package model;
 
 import java.util.List;
 
+
 import java.util.Map;
 import java.util.Set;
 
 import utilities.Pair;
-import utilities.Pawn;
-import utilities.PawnTypes;
+import model.utilities.pawns.Pawn;
+import model.utilities.pawns.PawnTypes;
 import utilities.Players;
-import utilities.SimplePawn;
+import model.utilities.pawns.SimplePawn;
 
 /**
  * 

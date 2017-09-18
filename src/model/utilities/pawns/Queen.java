@@ -1,4 +1,4 @@
-package utilities;
+package model.utilities.pawns;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -8,6 +8,9 @@ import java.util.Optional;
 import java.util.Set;
 
 import model.Movement;
+import utilities.Directions;
+import utilities.Pair;
+import utilities.Players;
 
 /**
  * Class Queen.
