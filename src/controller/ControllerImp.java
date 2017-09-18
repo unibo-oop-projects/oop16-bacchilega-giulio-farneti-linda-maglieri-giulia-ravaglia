@@ -44,12 +44,6 @@ public class ControllerImp implements Controller{
 		}
 		return pawnList;
 	}
-
-	
-	
-	public Set<Pair<Integer,Integer>> getThreatenedPawns(){
-		return CH.threatenedPawnsInCoordinates();
-	}
 	
 	
 	public void onChessboardHit(Pair<Integer,Integer> hit){
@@ -107,6 +101,7 @@ public class ControllerImp implements Controller{
 	private void changeTurn(){
 		GL.changePlayer();
 		VIEW.turnoCambiato();
+		VIEW.mostraPedineMinacciate(CH.threatenedPawnsInCoordinates());
 		
 	}
 	
