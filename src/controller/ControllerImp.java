@@ -12,14 +12,14 @@ import model.GameLogic;
 import model.Movement;
 import utilities.Pair;
 import utilities.Players;
-import view.Scacchiera;
+import view.Chess;
 import model.utilities.pawns.*;
 public class ControllerImp implements Controller{
 	
-	private static final ControllerImp CONTROLLER=null;
+	private static ControllerImp CONTROLLER = null;
 	private static final GameLogic GL = GameLogic.getLog();
 	private static final Chessboard CH = Chessboard.getLog();
-	private static final Scacchiera VIEW = Scacchiera.getLog();
+	private static final Chess VIEW = Chess.getLog();
 	private Set<Pair<Integer,Integer>> possibleMoves;
 	private Map<Players,List<Pawn>> eatenPawn = new HashMap<>();
 	private Pawn selectedPawn ;
@@ -89,11 +89,12 @@ public class ControllerImp implements Controller{
 		
 		CH.removePawn(endPosition, Players.opposite());//notifico il model
 		VIEW.removePawn(endPosition);//notifico la view
-		
-		if(/*è SCACCO MATTO?*/){
+		/*
+		if(/*è SCACCO MATTO?){
 			VIEW.setNextMove(selectedPawn, endPosition);// fa muovere la pedina nella view
-			VIEW./*scacco matto*/();
-		}
+			//VIEW./*scacco matto();
+			*/
+		
 		
 	}
 	
@@ -107,7 +108,7 @@ public class ControllerImp implements Controller{
 		GL.changePlayer();
 		
 		//VIEW.turnoCambiato();
-		VIEW.mostraPedineMinacciate(CH.threatenedPawnsInCoordinates());
+		VIEW.showThreatenedPawns(CH.threatenedPawnsInCoordinates());
 		this.selectedPawn = null;
 		
 	}
@@ -128,7 +129,7 @@ public class ControllerImp implements Controller{
 	
 	public static ControllerImp getLog(){
 		if(CONTROLLER==null){
-			return new ControllerImp();
+			CONTROLLER = new ControllerImp();
 		}
 		return CONTROLLER;
 	}
