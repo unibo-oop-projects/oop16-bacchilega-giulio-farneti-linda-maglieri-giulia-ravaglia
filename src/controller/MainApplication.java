@@ -11,8 +11,6 @@ public class MainApplication {
 		
 		Application.launch(BoardLayout.class);
 		
-	
-		
 	}
 	
 }
