@@ -14,26 +14,22 @@ import utilities.Pair;
 import utilities.Pawn;
 import utilities.Players;
 import view.Scacchiera;
-
+import model.utilities.pawns.*;
 public class ControllerImp implements Controller{
 	
 	private static final ControllerImp CONTROLLER = new ControllerImp();
 	private static final GameLogic GL = GameLogic.getLog();
 	private static final Chessboard CH = Chessboard.getLog();
+	private static final Scacchiera VIEW = Scacchiera.getLog();
 	private Set<Pair<Integer,Integer>> possibleMoves;
+	private Map<Players,List<Pawn>> eatenPawn = new HashMap<>();
 	private Pawn selectedPawn ;
-	private Scacchiera view;
+	
 			
 	private ControllerImp(){
-		
-		view = new Scacchiera();
+		GL.setKingObservers();
 	}
 	
-	
-	public void changeTurn(){/*vedere bene dove metterla!!!!*/
-		GL.changePlayer();
-		notifyViewTurn();
-	}
 	
 	private void notifyViewTurn(){
 		
@@ -48,50 +44,71 @@ public class ControllerImp implements Controller{
 		}
 		return pawnList;
 	}
-
-	public void getPawn(Pair<Integer,Integer> coordinate){
-		this.selectedPawn=CH.getPawnByCoordinate(coordinate);
-	}
-	
-	/*devo fare un metodo per controllare che le coordinate che ricevo abbiano al loro interno una pedina Metodo chessboard.isempty*/
-	/*e fare un controlle su un giocatore se la pedina è la sua*/
-	
-	private boolean canMove(Pair<Integer,Integer> startPosition , Pair<Integer,Integer> endPosition){
-		//Pawn w = getPawn(startPosition);	
-		return (possibleMoves.contains(endPosition));	
-	}
 	
 	
-	/*
-	public Set<Pair<Integer,Integer>> getThreatenedPawns(){
-		return Chessboard.getLog().threatenedPawnsInCoordinates();
-	}
-	*/
-	
-	public void onChessboardtHit(Pair<Integer,Integer> hit){
+	public void onChessboardHit(Pair<Integer,Integer> hit){
 		if(isSelectedPawn()){
 			move(hit);
 		}else{ /*nessun pezzo era selezionato*/
 			if(!CH.isEmpty(hit)){	 /*la casella contiene un pezzo*/
 				if (CH.getPawnByCoordinate(hit).getPlayer().equals(GL.getActualPlayer()) ){  /*il pezzo è del giocatore attuale*/
-					selectedPawn = CH.getPawnByCoordinate(hit);
+					this.selectedPawn=CH.getPawnByCoordinate(hit);
 					getPossibleMoves(hit);
-					view.showAllowedMoves(CH.threatenedPawnsInCoordinates());
+					VIEW.showAllowedMoves(this.possibleMoves); /*fa mostrare alla view le mosse possibili*/
 				}
 			}else{
 				selectedPawn=null;
+				this.possibleMoves=null;
 			}	
 		}
 	}
 	
-	private void move(Pair<Integer,Integer> endPosition){
+	private void move(Pair<Integer,Integer> endPosition){ //muove il pezzo se può muovere
 		if(canMove(selectedPawn.getActualPosition(),endPosition)){
-			if(!CH.isEmpty(endPosition)){
-				CH.removePawn(endPosition, Players.opposite());
+			if(!CH.isEmpty(endPosition)){ /*mangia una pedina*/
+				eatPawn(endPosition);	
 			}
-			GL.setNextMove(selectedPawn, endPosition);
-			view.setPawnsIntoChessBoard(CH.getMapOfPlayers());
+			GL.setNextMove(selectedPawn, endPosition);//muove la pedina nel model
+			VIEW.setNextMove(selectedPawn, endPosition);// fa muovere la pedina nella view
+			
+			/*if(GL.isCheckMate()){
+				
+			}*/
+			changeTurn();
 		}
+	}
+		
+	private void eatPawn(Pair<Integer,Integer> endPosition){
+		
+		Pawn eaten = CH.getPawnByCoordinate(endPosition);
+		
+		if(eatenPawn.get(Players.opposite())==null) eatenPawn.put(Players.opposite(),new ArrayList<Pawn>()); /*se la lista è vuota creo una lista*/
+		List l = eatenPawn.get(Players.opposite());
+		l.add(eaten);
+		eatenPawn.put(Players.opposite(),l);
+		
+		CH.removePawn(endPosition, Players.opposite());//notifico il model
+		VIEW.removePawn(endPosition);//notifico la view
+		
+		if(/*è SCACCO MATTO?*/){
+			VIEW.setNextMove(selectedPawn, endPosition);// fa muovere la pedina nella view
+			VIEW./*scacco matto*/();
+		}
+		
+	}
+	
+
+	
+	private void changeTurn(){
+		GL.changePlayer();
+		VIEW.turnoCambiato();
+		VIEW.mostraPedineMinacciate(CH.threatenedPawnsInCoordinates());
+		this.selectedPawn = null;
+		
+	}
+	
+	private boolean canMove(Pair<Integer,Integer> startPosition , Pair<Integer,Integer> endPosition){
+		return (possibleMoves.contains(endPosition));	
 	}
 	
 	private void getPossibleMoves(Pair<Integer,Integer> position){
@@ -101,10 +118,7 @@ public class ControllerImp implements Controller{
 	private boolean isSelectedPawn(){
 		return selectedPawn!=null;
 	}
-	/*
-	public void move(){
-		if(!canMove)
-	}*/
+	
 	
 	
 	public static ControllerImp getLog(){

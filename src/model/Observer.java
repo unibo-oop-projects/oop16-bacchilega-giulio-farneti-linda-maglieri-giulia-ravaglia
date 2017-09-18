@@ -1,13 +1,14 @@
 package model;
 
 import java.util.Map;
+
 import java.util.Optional;
 import java.util.Set;
 
 import utilities.Castling;
 import utilities.Directions;
 import utilities.Pair;
-import utilities.Pawn;
+import model.utilities.pawns.Pawn;
 
 /**
  * King's observer interface.

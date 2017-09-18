@@ -18,7 +18,7 @@ public final class Movement implements MovementLogic {
 
     private static final Chessboard C = Chessboard.getLog();
     private static final CoordinateOperations CO = CoordinateOperations.getLog();
-    private static final Movement M = new Movement();
+    private static Movement movement;
     private boolean last = false;
     private Movement() { }
 
@@ -113,7 +113,7 @@ public final class Movement implements MovementLogic {
         }
 
         public void run() {
-            set = M.getPath(this.dir, this.distanceToCover, this.origin);
+            set = movement.getPath(this.dir, this.distanceToCover, this.origin);
         }
 
         public Set<Pair<Integer, Integer>> getSet() {
@@ -125,6 +125,9 @@ public final class Movement implements MovementLogic {
      * @return the singleton of this class
      */
     public static Movement getLog() {
-        return M;
+        if (movement == null) {
+             movement = new Movement();
+        }
+        return movement;
     }
 }

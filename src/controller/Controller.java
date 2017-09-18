@@ -6,7 +6,7 @@ import java.util.Map;
 import java.util.Set;
 
 import utilities.Pair;
-import utilities.Pawn;
+import model.utilities.pawns.*;
 import utilities.Players;
 
 /**
@@ -18,12 +18,12 @@ public interface Controller {
 	/**
 	 * change the current Player with the opposite Player 
 	 */
-	void changeTurn();
+	//void changeTurn();
 	
 	/**
 	 * @return the list of all Pawn in the Chessboard
 	 */
-	public  List<Pawn> getPawnList();
+	//public  List<Pawn> getPawnList();
 	
 	/**
 	 * giving the starting position it return if the pawn can move in the ending position

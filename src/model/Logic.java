@@ -1,14 +1,15 @@
 package model;
 
 import java.util.Map;
+
 import java.util.Set;
 
 import utilities.Castling;
-import utilities.King;
+import model.utilities.pawns.King;
 import utilities.Pair;
-import utilities.Pawn;
+import model.utilities.pawns.Pawn;
 import utilities.Players;
-import utilities.Rook;
+import model.utilities.pawns.Rook;
 
 /**
  * Interface Logic.
