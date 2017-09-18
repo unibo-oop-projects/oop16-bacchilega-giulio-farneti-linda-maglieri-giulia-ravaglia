@@ -34,16 +34,11 @@ public class ControllerImp implements Controller{
 		
 	}
 	
-	public  List<Pawn> getPawnList(){	
-		Map<Players,List<Pawn>> mapOfPlayer = new HashMap<>(Chessboard.getLog().getMapOfPlayers());
-		List<Pawn> pawnList = new ArrayList<>();
-		
-		for(Players p: mapOfPlayer.keySet()){
-			pawnList.addAll(mapOfPlayer.get(p));
-		}
-		return pawnList;
+	public void gameStart(){
+		VIEW.setPawnsIntoChessBoard(CH.getMapOfPlayers());
 	}
 	
+		
 	
 	public void onChessboardHit(Pair<Integer,Integer> hit){
 		if(isSelectedPawn()){
@@ -117,6 +112,17 @@ public class ControllerImp implements Controller{
 		return (possibleMoves.contains(endPosition));	
 	}
 	
+	/*private  List<Pawn> getPawnList(){	
+		Map<Players,List<Pawn>> mapOfPlayer = new HashMap<>(Chessboard.getLog().getMapOfPlayers());
+		
+		List<Pawn> pawnList = new ArrayList<>();
+		
+		for(Players p: mapOfPlayer.keySet()){
+			pawnList.addAll(mapOfPlayer.get(p));
+		}
+		return pawnList;
+	}
+	*/
 	private void getPossibleMoves(Pair<Integer,Integer> position){
 		possibleMoves =  new HashSet<>(GL.getPossibleMoves(position));
 	}
