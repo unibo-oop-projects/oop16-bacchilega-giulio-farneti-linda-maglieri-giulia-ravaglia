@@ -46,13 +46,19 @@ public class MainMenu extends Application {
 		
 		bPlay.setOnAction(new EventHandler<ActionEvent>() {
 	        public void handle(ActionEvent e) {
-			        System.out.println("Play pressed");
+			        BoardLayout chessBoard = new BoardLayout();
+			        try {
+						chessBoard.start(primaryStage);
+						CONTROLLER.getLog().gameStart();
+					} catch (Exception e1) {
+						// TODO Auto-generated catch block
+						e1.printStackTrace();
+					}
 			}
 		});
 		
 		bOptions.setOnAction(new EventHandler<ActionEvent>() {
 	        public void handle(ActionEvent e) {
-			        System.out.println("Options pressed");
 			        OptionsMenu optionInterface = new OptionsMenu();
 			        optionInterface.start(primaryStage);
 			}

@@ -7,11 +7,11 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane prefHeight="680.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.SampleController">
+<AnchorPane prefHeight="680.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="application.RulesBookAction">
    <children>
       <ImageView fitHeight="700.0" fitWidth="1100.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../../../checkMateRepository/bin/view_Linda/rules.jpg" />
+            <Image url="@../../../CheckMate_Repository/image/RulesBook/rules.jpg" />
          </image>
       </ImageView>
       <BorderPane layoutX="31.0" layoutY="7.0" prefHeight="670.0" prefWidth="524.0">
@@ -20,7 +20,7 @@
                <graphic>
                   <ImageView fitHeight="72.0" fitWidth="72.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../../checkMateRepository/bin/view_Linda/arrowL.png" />
+                        <Image url="@../../../CheckMate_Repository/image/RulesBook/arrowL.png" />
                      </image>
                   </ImageView>
                </graphic>
@@ -39,7 +39,7 @@
                <graphic>
                   <ImageView fitHeight="72.0" fitWidth="72.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../../checkMateRepository/bin/view_Linda/arrowR.png" />
+                        <Image url="@../../../CheckMate_Repository/image/RulesBook/arrowR.png" />
                      </image>
                   </ImageView>
                </graphic>
