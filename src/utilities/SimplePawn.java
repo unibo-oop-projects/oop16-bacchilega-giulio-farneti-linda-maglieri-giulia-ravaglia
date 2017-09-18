@@ -9,6 +9,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import model.Chessboard;
+import model.GameLogic;
 import model.Movement;
 
 /**
@@ -16,6 +17,8 @@ import model.Movement;
  */
 public class SimplePawn extends Pawn {
 
+    private static final Chessboard C = Chessboard.getLog();
+    private static final GameLogic GL = GameLogic.getLog();
     private List<Directions> directions = new ArrayList<>();
 
     /**
@@ -41,9 +44,9 @@ public class SimplePawn extends Pawn {
                         .collect(Collectors.toSet());
       for (Pair<Integer, Integer> p : this.getDirectionsToEat()) {
           if (!Chessboard.getLog().isEmpty(p)) {
-              /*if (!Chessboard.getLog().getPawnByCoordinate(p).getPlayer().equals(GameLogic.getLog().getActualPlayer())){
+              if (!C.getPawnByCoordinate(p).getPlayer().equals(GL.getActualPlayer())) {
                   moves.add(p);
-              }*/
+              }
           }
       }
       return moves;
@@ -64,7 +67,7 @@ public class SimplePawn extends Pawn {
      * @return true if this pawn has reached the limit of the chessboard, false otherwise
      */
     public boolean checkChange() {
-        return this.getActualPosition().getY().equals(Chessboard.getLog().getLimit(this.getPlayer()));
+        return this.getActualPosition().getY().equals(C.getLimit(this.getPlayer()));
     }
 
     /**

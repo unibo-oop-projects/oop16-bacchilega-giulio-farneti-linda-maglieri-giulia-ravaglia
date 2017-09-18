@@ -24,7 +24,7 @@ public final class GameLogic implements Logic {
 
     private Players currentPlayer;
     private static final Chessboard C = Chessboard.getLog();
-    private static final GameLogic LOG = new GameLogic();
+    private static GameLogic log;
     private Map<Players, KingObserver> kingObservers = new HashMap<>();
 
     private GameLogic() {
@@ -166,6 +166,9 @@ public final class GameLogic implements Logic {
      * @return singleton of this class
      */
     public static GameLogic getLog() {
-        return LOG;
+        if (log == null) {
+            log = new GameLogic();
+        }
+        return log;
     }
 }

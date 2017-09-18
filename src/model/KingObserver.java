@@ -129,7 +129,6 @@ public class KingObserver implements Observer {
                         set.add(toAdd);
                         this.castlingMoves.put(toAdd, type);
                     }
-                    return null;
                 }
             }
         }

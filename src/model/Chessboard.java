@@ -23,7 +23,7 @@ import utilities.StartingCoordinate;
  * 
  */
 public final class Chessboard implements ChessboardModel {
-    private static final Chessboard CHESSBOARD = new Chessboard();
+    private static Chessboard chessboard;
     private static final int LIMIT = 7;
     private static final GameLogic GL = GameLogic.getLog();
     private final PawnBuilder pb = new PawnBuilder();
@@ -157,7 +157,10 @@ public final class Chessboard implements ChessboardModel {
     * @return the singleton of this class 
     */
     public static Chessboard getLog() {
-        return CHESSBOARD;
+        if (chessboard == null) {
+            chessboard = new Chessboard();
+        }
+        return chessboard;
     }
 
     @Override
