@@ -79,6 +79,7 @@ public class ControllerImp implements Controller{
 	}
 		
 	private void eatPawn(Pair<Integer,Integer> endPosition){
+		
 		Pawn eaten = CH.getPawnByCoordinate(endPosition);
 		
 		if(eatenPawn.get(Players.opposite())==null) eatenPawn.put(Players.opposite(),new ArrayList<Pawn>()); /*se la lista è vuota creo una lista*/
@@ -102,6 +103,7 @@ public class ControllerImp implements Controller{
 		GL.changePlayer();
 		VIEW.turnoCambiato();
 		VIEW.mostraPedineMinacciate(CH.threatenedPawnsInCoordinates());
+		this.selectedPawn = null;
 		
 	}
 	
