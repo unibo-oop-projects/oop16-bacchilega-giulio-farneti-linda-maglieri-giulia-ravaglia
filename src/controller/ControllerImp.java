@@ -14,7 +14,7 @@ import utilities.Pair;
 import utilities.Pawn;
 import utilities.Players;
 import view.Scacchiera;
-
+import model.utilities.pawns.*;
 public class ControllerImp implements Controller{
 	
 	private static final ControllerImp CONTROLLER = new ControllerImp();
