@@ -18,7 +18,7 @@ public interface Controller {
 	/**
 	 * change the current Player with the opposite Player 
 	 */
-	void changeTurn();
+	//void changeTurn();
 	
 	/**
 	 * @return the list of all Pawn in the Chessboard
