@@ -23,6 +23,7 @@ import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
+import model.Chessboard;
 import model.utilities.pawns.Pawn;
 import model.utilities.pawns.PawnTypes;
 import utilities.*;
@@ -88,6 +89,7 @@ public class Chess  {
 		s.getChildren().add(g);
 		scene = new Scene(s,Utilities.WIDTH_CHESSBOARD, Utilities.HEIGHT_CHESSBOARD);
 		scene.getStylesheets().addAll(BoardLayout.class.getResource("board.css").toExternalForm());
+		this.setPawn();
 		//stage.setScene(scene);
 		//stage.show();
 		return g;
@@ -96,6 +98,14 @@ public class Chess  {
 	public void setPawnsIntoChessBoard(Map<Players, List<Pawn>> map){
 		for(Players p : map.keySet()){
 			for(Pawn pw : map.get(p)){
+				this.coordinateMap.get(pw.getActualPosition()).setGraphic(this.getGraphic(pw.getPlayer(), pw.getType()));
+			}
+		}
+	}
+	
+	public void setPawn(){
+		for(Players p : Chessboard.getLog().getMapOfPlayers().keySet()){
+			for(Pawn pw : Chessboard.getLog().getMapOfPlayers().get(p)){
 				this.coordinateMap.get(pw.getActualPosition()).setGraphic(this.getGraphic(pw.getPlayer(), pw.getType()));
 			}
 		}

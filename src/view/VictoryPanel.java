@@ -35,6 +35,7 @@ public class VictoryPanel {
 		PauseTransition pause = new PauseTransition(Duration.millis(9000));
 		pause.setOnFinished( e -> {stage.hide();});
 		pause.play();
+		/*barra di stato nascosta*/
 		stage.initStyle(StageStyle.UNDECORATED);
 		stage.setScene(scene);
 		stage.initModality(Modality.APPLICATION_MODAL);
