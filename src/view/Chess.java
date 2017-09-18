@@ -1,5 +1,6 @@
 package view;
 import java.util.HashMap;
+
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -22,7 +23,8 @@ import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
-import utilities.Pawn;
+import model.utilities.pawns.Pawn;
+import model.utilities.pawns.PawnTypes;
 import utilities.*;
 import utilities.Players;
 import utilitiesView.Utilities;
@@ -30,6 +32,7 @@ import utilitiesView.Utilities;
 public class Chess  {
 	
 	private final static ControllerImp C = ControllerImp.getLog();
+	private static Chess chess;
 	private final static int DIMENSION = 45;
 	Map<Pair<Integer,Integer>, Button> coordinateMap;
 	Map<Button,Pair<Integer,Integer>> button;
@@ -68,8 +71,8 @@ public class Chess  {
 
 					@Override
 					public void handle(ActionEvent event) {
-						//C.onChessboardHit(button.get(event.getSource()));
-						
+						/* dice al controller la coordinata corrente*/
+						C.onChessboardHit(button.get(event.getSource()));
 					}
 				});
 				b.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent> () {
@@ -86,7 +89,6 @@ public class Chess  {
 		s.getChildren().add(g);
 		scene = new Scene(s,Utilities.WIDTH_CHESSBOARD, Utilities.HEIGHT_CHESSBOARD);
 		scene.getStylesheets().addAll(BoardLayout.class.getResource("Board.css").toExternalForm());
-		this.setPawns();
 		//stage.setScene(scene);
 		//stage.show();
 		return g;
@@ -96,12 +98,29 @@ public class Chess  {
 		this.repaintTable();
 		for(Players p : map.keySet()){
 			for(Pawn pw : map.get(p)){
-				// this.coordinate.get(pw.getActualPosition()).setIcon(pw.getImage());
+				this.coordinateMap.get(pw.getActualPosition()).setGraphic(this.getGraphic(pw.getPlayer(), pw.getType()));
 			}
 		}
 	}
 	
-	public void setPawns(){
+	public void setNextMove(Pawn p , Pair<Integer,Integer> startPosition , Pair<Integer,Integer> endPosition){
+		this.coordinateMap.get(startPosition).setGraphic(null);
+		this.coordinateMap.get(endPosition).setGraphic(this.getGraphic(p.getPlayer(), p.getType()));
+	}
+	
+	public void removePawn(Pair<Integer,Integer> endPosition){
+		this.coordinateMap.get(endPosition).setGraphic(null);
+	}
+	private ImageView getGraphic(Players p, PawnTypes type ){
+		String s = type.equals(Players.playerWhite) ? "w_"+type+".png" : "b_"+type+".png"; 
+		String path = "/pedine/"+s;
+		ImageView iv = new ImageView(new Image(Chess.class.getResource(path).toExternalForm()));
+		iv.setFitWidth(DIMENSION);
+		iv.setFitHeight(DIMENSION);
+		return iv;
+	}
+	
+	/*public void setPawns(){
 		List<Pawn>  list = ControllerImp.getLog().getPawnList();
 		for(Pawn p : list) {
 			String s = p.getPlayer().equals(Players.playerWhite) ? "w_"+p.getType()+".png" : "b_"+p.getType()+".png"; 
@@ -114,7 +133,7 @@ public class Chess  {
 			this.coordinateMap.get(p.getActualPosition()).setGraphic(iv);
 			
 		}
-	}
+	}*/
 	
 	/*public void MovePawns(Pair<Integer,Integer> pair){
 		
@@ -123,8 +142,8 @@ public class Chess  {
 	
 
 	/* method who shows all the threatened pawns*/
-	public void showThreatenedPawns(){
-		for(Pair<Integer, Integer> pair : C.getThreatenedPawns()){
+	public void showThreatenedPawns(Set<Pair<Integer,Integer>> set){
+		for(Pair<Integer, Integer> pair : set){
 			this.coordinateMap.get(pair).setId("button-threatenedPawns");
 		}
 	}
@@ -137,21 +156,31 @@ public class Chess  {
 	}
 	
 	public void repaintTable(){
-		for(int column = (int) (Utilities.HEIGHT_CHESSBOARD-1); column >= 0 ; column--){
-			for(int row = 0; row < Utilities.WIDTH_CHESSBOARD ; row++){
+		for(int column = (int) (Utilities.NUMBER_OF_TILE-1); column >= 0 ; column--){
+			for(int row = 0; row < Utilities.NUMBER_OF_TILE; row++){
 				Pair<Integer, Integer> pair = new Pair<> (row,column);
-				Button b = new Button();
+				//Button b = new Button();
 				if((row+column) % 2 == 0){
-					b.setBackground(new Background(new BackgroundFill(Color.BEIGE, CornerRadii.EMPTY, Insets.EMPTY)));
+					this.coordinateMap.get(pair).setId("light-chess-button");
 				}else {
-					b.setBackground(new Background(new BackgroundFill(Color.SADDLEBROWN, CornerRadii.EMPTY, Insets.EMPTY)));
+					this.coordinateMap.get(pair).setId("dark-chess-button");
 				}
 				
 				//b.setPrefSize(grid.getPrefWidth()/WIDTH_SIZE, grid.getPrefHeight()/HEIGHT_SIZE );
 		
 			}
 		}
+		
 	
-	//public static void main (String[] args) {launch(args);}
+	
+	
 	}
+	
+	public static Chess getLog(){
+		if(chess == null){
+			 chess = new Chess();
+		}
+		return chess;
+	}
+	//public static void main (String[] args) {launch(args);}
 }
