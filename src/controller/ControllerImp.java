@@ -40,11 +40,6 @@ public class ControllerImp implements Controller{
 		VIEW.setPawnsIntoChessBoard(CH.getMapOfPlayers());
 	}
 	
-	
-	
-	
-		
-	
 	public void onChessboardHit(Pair<Integer,Integer> hit){
 		if(isSelectedPawn()){
 			move(hit);
@@ -61,16 +56,15 @@ public class ControllerImp implements Controller{
 				this.possibleMoves=null;
 			}	
 		}
-	}
+	}/*CONTROLLARE BENE QUANDO è SCACCO MATTO*/
 	
 	private void move(Pair<Integer,Integer> endPosition){ //muove il pezzo se può muovere
 		if(canMove(selectedPawn.getActualPosition(),endPosition)){
 			if(!CH.isEmpty(endPosition)){ /*mangia una pedina o arrocco*/
 				if(isKing() && isCastling(endPosition)){ /*controllare che is castling non venga fatto se is king da false;*/
 					/*deve fare l arrocco*/
-					GL.setCastling(this.type, (King)selectedPawn);
-					
-				}else				
+					castling();						
+				}else{				
 					eatPawn(endPosition);	
 				}
 			}
@@ -79,10 +73,14 @@ public class ControllerImp implements Controller{
 			VIEW.setNextMove(selectedPawn, selectedPawn.getActualPosition() , endPosition);// fa muovere la pedina nella view
 			
 			if(GL.isCheckMate()){
-				VIEW.checkMate();
+				//VIEW.checkMate();
 			}
 			changeTurn();
 		}
+	}
+	private void castling(){
+		GL.setCastling(this.type, (King)selectedPawn);
+		/*devo dare alla view le posizioni della torre e del re nuovo o trovare un modo per farle stampare le modifiche*/
 	}
 	
 	private boolean isKing(){
