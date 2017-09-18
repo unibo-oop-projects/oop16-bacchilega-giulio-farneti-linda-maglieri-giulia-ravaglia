@@ -20,6 +20,7 @@ public class MainMenu extends Application {
     @Override
     public void start(Stage primaryStage) {
         primaryStage.setTitle("CheckMate!");
+        primaryStage.getIcons().add(new Image(getClass().getResourceAsStream("/Menu/chessIcon.png")));
 
         BorderPane border = new BorderPane();
         GridPane grid = new GridPane();

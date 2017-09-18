@@ -10,6 +10,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
 import javafx.scene.layout.GridPane;
 import javafx.scene.text.Text;
 
@@ -19,6 +20,7 @@ public class OptionsMenu extends Application {
 	@Override
 	public void start(Stage primaryStage) {
 		primaryStage.setTitle("CheckMate!");
+		primaryStage.getIcons().add(new Image(getClass().getResourceAsStream("/Menu/chessIcon.png")));
 		
 		GridPane gridExt = new GridPane();
 		GridPane gridInt = new GridPane();

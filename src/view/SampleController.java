@@ -14,7 +14,7 @@ import javafx.stage.Stage;
 
 public class SampleController {
 
-	Main object;
+	MainRulesBook object;
 
     @FXML // ResourceBundle that was given to the FXMLLoader
     private ResourceBundle resources;
