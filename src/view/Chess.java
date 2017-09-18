@@ -88,7 +88,7 @@ public class Chess  {
 		g.setAlignment(Pos.CENTER);
 		s.getChildren().add(g);
 		scene = new Scene(s,Utilities.WIDTH_CHESSBOARD, Utilities.HEIGHT_CHESSBOARD);
-		scene.getStylesheets().addAll(BoardLayout.class.getResource("Board.css").toExternalForm());
+		scene.getStylesheets().addAll(BoardLayout.class.getResource("board.css").toExternalForm());
 		//stage.setScene(scene);
 		//stage.show();
 		return g;
