@@ -27,6 +27,7 @@ public class ControllerImp implements Controller{
 			
 	private ControllerImp(){
 		GL.setKingObservers();
+		gameStart();
 	}
 	
 	
