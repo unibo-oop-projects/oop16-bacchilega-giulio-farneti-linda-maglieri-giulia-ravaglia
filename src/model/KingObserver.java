@@ -1,6 +1,7 @@
 package model;
 
 import java.util.ArrayList;
+
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -11,12 +12,12 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import utilities.Castling;
 import utilities.Directions;
-import utilities.King;
+import model.utilities.pawns.King;
 import utilities.Pair;
-import utilities.Pawn;
-import utilities.PawnTypes;
+import model.utilities.pawns.Pawn;
+import model.utilities.pawns.PawnTypes;
 import utilities.Players;
-import utilities.Rook;
+import model.utilities.pawns.Rook;
 
 /**
  * Class that contains the logic of movement of the king, and the all pawn in his horizon.

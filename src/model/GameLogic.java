@@ -1,6 +1,7 @@
 package model;
 
 import java.util.HashMap;
+
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -8,13 +9,13 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import utilities.Castling;
-import utilities.King;
+import model.utilities.pawns.King;
 import utilities.Pair;
-import utilities.Pawn;
-import utilities.PawnTypes;
+import model.utilities.pawns.Pawn;
+import model.utilities.pawns.PawnTypes;
 import utilities.Players;
-import utilities.Rook;
-import utilities.SimplePawn;
+import model.utilities.pawns.Rook;
+import model.utilities.pawns.SimplePawn;
 
 /**
  * GameLogic class.

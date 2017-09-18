@@ -1,12 +1,15 @@
-package utilities;
+package model.utilities.pawns;
 
 import java.lang.reflect.Constructor;
 import java.util.Optional;
 
+import utilities.Pair;
+import utilities.Players;
+
 /**
  * 
  */
-public class PawnBuilder {
+public class PawnFactory {
 
     /**
      * Contructor of this class.

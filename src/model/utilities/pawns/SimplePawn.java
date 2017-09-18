@@ -1,6 +1,7 @@
-package utilities;
+package model.utilities.pawns;
 
 import java.util.ArrayList;
+
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
@@ -11,6 +12,9 @@ import java.util.stream.Collectors;
 import model.Chessboard;
 import model.GameLogic;
 import model.Movement;
+import utilities.Directions;
+import utilities.Pair;
+import utilities.Players;
 
 /**
  * Class SimplePawn.
