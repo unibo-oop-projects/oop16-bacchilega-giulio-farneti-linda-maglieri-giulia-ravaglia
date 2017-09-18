@@ -104,9 +104,10 @@ public class ControllerImp implements Controller{
 	
 
 	
-	private void changeTurn(){/*vedere bene dove metterla!!!!*/
+	private void changeTurn(){
 		GL.changePlayer();
-		notifyViewTurn();
+		VIEW.turnoCambiato();
+		
 	}
 	
 	private boolean canMove(Pair<Integer,Integer> startPosition , Pair<Integer,Integer> endPosition){
