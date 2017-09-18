@@ -58,9 +58,9 @@ public class ControllerImp implements Controller{
 		}else{ /*nessun pezzo era selezionato*/
 			if(!CH.isEmpty(hit)){	 /*la casella contiene un pezzo*/
 				if (CH.getPawnByCoordinate(hit).getPlayer().equals(GL.getActualPlayer()) ){  /*il pezzo è del giocatore attuale*/
-					getPawn(hit);
+					this.selectedPawn=CH.getPawnByCoordinate(hit);
 					getPossibleMoves(hit);
-					SC.showAllowedMoves(this.possibleMoves); /*fa mostrare alla view le mosse possibili*/
+					VIEW.showAllowedMoves(this.possibleMoves); /*fa mostrare alla view le mosse possibili*/
 				}
 			}else{
 				selectedPawn=null;
@@ -102,9 +102,7 @@ public class ControllerImp implements Controller{
 		
 	}
 	
-	private void getPawn(Pair<Integer,Integer> coordinate){
-		this.selectedPawn=CH.getPawnByCoordinate(coordinate);
-	}
+
 	
 	private void changeTurn(){/*vedere bene dove metterla!!!!*/
 		GL.changePlayer();
