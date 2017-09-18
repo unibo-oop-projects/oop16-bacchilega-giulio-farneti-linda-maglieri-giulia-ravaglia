@@ -13,7 +13,7 @@ public class BoardLayout extends Application {
 	Scene scene;
 	/* principal panel*/
 	BorderPane b = new BorderPane();
-
+	private static Chess C = Chess.getLog(); 
 	
 	SideMenu verticalBox;
 	@Override
@@ -22,15 +22,15 @@ public class BoardLayout extends Application {
 		stage.setTitle("CHESSBOARD");
 		verticalBox = new SideMenu();
 		
-		ImageView iv = new ImageView(new Image(BoardLayout.class.getResource("/Menu/wallpaper.jpg").toExternalForm()));
+		/*ImageView iv = new ImageView(new Image(BoardLayout.class.getResource("/Menu/wallpaper.jpg").toExternalForm()));
 		iv.setFitWidth(ScreenDim.getWidth());
 		iv.setFitHeight(ScreenDim.getHeight());
 		iv.setId("background-image");
-		b.getChildren().add(iv);
+		b.getChildren().add(iv);*/
 		
 		b.setRight(verticalBox.display("sideMenu")) ;
 		b.setTop(TopBox.display("top"));
-		b.setCenter(Chess.getLog().display("ciao"));
+		b.setCenter(C.display("ciao"));
 		b.setBottom(BottomBox.display("bottom"));
 		scene = new Scene(b, ScreenDim.getWidth(), ScreenDim.getHeight());
 		scene.getStylesheets().addAll(BoardLayout.class.getResource("board.css").toExternalForm());

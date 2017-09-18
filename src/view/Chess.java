@@ -32,11 +32,11 @@ import utilitiesView.Utilities;
 public class Chess  {
 	
 	private final static ControllerImp C = ControllerImp.getLog();
-	private static Chess chess;
 	private final static int DIMENSION = 45;
 	Map<Pair<Integer,Integer>, Button> coordinateMap;
 	Map<Button,Pair<Integer,Integer>> button;
-	
+	private static Chess chess = new Chess();
+
 	
 
 	public Node display(String title) throws Exception {
@@ -84,7 +84,6 @@ public class Chess  {
 					public void handle(MouseEvent event) { b.setEffect(null);}});
 			}
 		}
-		
 		g.setAlignment(Pos.CENTER);
 		s.getChildren().add(g);
 		scene = new Scene(s,Utilities.WIDTH_CHESSBOARD, Utilities.HEIGHT_CHESSBOARD);
@@ -110,6 +109,7 @@ public class Chess  {
 	public void removePawn(Pair<Integer,Integer> endPosition){
 		this.coordinateMap.get(endPosition).setGraphic(null);
 	}
+	
 	private ImageView getGraphic(Players p, PawnTypes type ){
 		String s = type.equals(Players.playerWhite) ? "w_"+type+".png" : "b_"+type+".png"; 
 		String path = "/pedine/"+s;
@@ -118,27 +118,6 @@ public class Chess  {
 		iv.setFitHeight(DIMENSION);
 		return iv;
 	}
-	
-	/*public void setPawns(){
-		List<Pawn>  list = ControllerImp.getLog().getPawnList();
-		for(Pawn p : list) {
-			String s = p.getPlayer().equals(Players.playerWhite) ? "w_"+p.getType()+".png" : "b_"+p.getType()+".png"; 
-			//ImageView iv = new ImageView(new Image(Chess.class.getResource(("/pedine/"+s)).toExternalForm()));
-			System.out.println("/pedine/"+s);
-			String path = "/pedine/"+s;
-			ImageView iv = new ImageView(new Image(Chess.class.getResource(path).toExternalForm()));
-			iv.setFitWidth(DIMENSION);
-			iv.setFitHeight(DIMENSION);
-			this.coordinateMap.get(p.getActualPosition()).setGraphic(iv);
-			
-		}
-	}*/
-	
-	/*public void MovePawns(Pair<Integer,Integer> pair){
-		
-		
-	}*/
-	
 
 	/* method who shows all the threatened pawns*/
 	public void showThreatenedPawns(Set<Pair<Integer,Integer>> set){
@@ -164,15 +143,9 @@ public class Chess  {
 				}else {
 					this.coordinateMap.get(pair).setId("dark-chess-button");
 				}
-				
 				//b.setPrefSize(grid.getPrefWidth()/WIDTH_SIZE, grid.getPrefHeight()/HEIGHT_SIZE );
-		
 			}
 		}
-		
-	
-	
-	
 	}
 	
 	public static Chess getLog(){
