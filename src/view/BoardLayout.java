@@ -1,9 +1,12 @@
 package view;
 import javafx.application.Application;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 import utilitiesView.Utilities;
+import utilitiesView.ScreenDimension.ScreenDim;
 
 public class BoardLayout extends Application {
 	Stage stage;
@@ -20,12 +23,18 @@ public class BoardLayout extends Application {
 		chess = new Chess();
 		verticalBox = new SideMenu();
 		
+		ImageView iv = new ImageView(new Image(BoardLayout.class.getResource("/Menu/wallpaper.jpg").toExternalForm()));
+		iv.setFitWidth(ScreenDim.getWidth());
+		iv.setFitHeight(ScreenDim.getHeight());
+		iv.setId("background-image");
+		b.getChildren().add(iv);
+		
 		b.setRight(verticalBox.display("sideMenu")) ;
 		b.setTop(TopBox.display("top"));
 		b.setCenter(chess.display("ciao"));
 		b.setBottom(BottomBox.display("bottom"));
-		scene = new Scene(b, Utilities.BOARDSCENE_WIDTH, Utilities.BOARDSCENE_HEIGHT);
-		scene.getStylesheets().addAll(BoardLayout.class.getResource("Board.css").toExternalForm());
+		scene = new Scene(b, ScreenDim.getWidth(), ScreenDim.getHeight());
+		scene.getStylesheets().addAll(BoardLayout.class.getResource("board.css").toExternalForm());
 		stage.setScene(scene);
 		stage.setResizable(false);
 		stage.show();

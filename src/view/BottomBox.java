@@ -3,6 +3,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.layout.HBox;
+import utilitiesView.ScreenDimension.ScreenDim;
 import utilitiesView.Utilities;
 public class BottomBox {
 	
@@ -13,8 +14,8 @@ public class BottomBox {
 		bottomBox.setPrefHeight(Utilities.HBOX_HEIGHT);
 		bottomBox.setAlignment(Pos.CENTER);
 		bottomBox.setId("horizontal-box");
-		scene = new Scene(bottomBox, Utilities.BOARDSCENE_WIDTH, Utilities.HBOX_HEIGHT);
-		scene.getStylesheets().addAll(BottomBox.class.getResource("Board.css").toExternalForm());
+		scene = new Scene(bottomBox, ScreenDim.getWidth(), Utilities.HBOX_HEIGHT);
+		scene.getStylesheets().addAll(BottomBox.class.getResource("board.css").toExternalForm());
 		return bottomBox;
 	}
 

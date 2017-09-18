@@ -11,6 +11,7 @@ import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
+import utilitiesView.ScreenDimension.ScreenDim;
 import utilitiesView.Utilities;
 
 public class SideMenu {
@@ -22,7 +23,7 @@ public class SideMenu {
 		
 		VBox sideMenu = new VBox();
 		sideMenu.setPrefWidth(Utilities.VBOX_WIDTH);
-		sideMenu.setStyle("-fx-background-color : #CC6600");
+		sideMenu.setStyle("-fx-background-color : #994C00");
 		buttons = new ArrayList<>();
 		for(int i = 0 ; i < 8 ; i++){
 			Button btn = new Button();
@@ -37,8 +38,8 @@ public class SideMenu {
 		}
 	
 	sideMenu.setAlignment(Pos.CENTER);
-	scene = new Scene(sideMenu, Utilities.VBOX_WIDTH, Utilities.BOARDSCENE_HEIGHT);
-	scene.getStylesheets().addAll(SideMenu.class.getResource("Board.css").toExternalForm());
+	scene = new Scene(sideMenu, Utilities.VBOX_WIDTH, ScreenDim.getHeight());
+	scene.getStylesheets().addAll(SideMenu.class.getResource("board.css").toExternalForm());
 	return sideMenu;
 	}
 	

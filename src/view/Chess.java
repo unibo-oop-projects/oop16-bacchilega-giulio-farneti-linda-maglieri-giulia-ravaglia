@@ -29,8 +29,6 @@ import utilitiesView.Utilities;
 
 public class Chess  {
 	
-
-	
 	private final static ControllerImp C = ControllerImp.getLog();
 	private final static int DIMENSION = 45;
 	Map<Pair<Integer,Integer>, Button> coordinateMap;
@@ -70,7 +68,7 @@ public class Chess  {
 
 					@Override
 					public void handle(ActionEvent event) {
-						C.onChessboardHit(button.get(event.getSource()));
+						//C.onChessboardHit(button.get(event.getSource()));
 						
 					}
 				});
