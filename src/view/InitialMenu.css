@@ -40,3 +40,8 @@
 	-fx-font-family: "Kristen ITC";
 	-fx-fill: black;
 }
+
+#game-root {
+	-fx-background-image:url("/Menu/little-wallpaper.png");
+	-fx-background-size: cover;
+}

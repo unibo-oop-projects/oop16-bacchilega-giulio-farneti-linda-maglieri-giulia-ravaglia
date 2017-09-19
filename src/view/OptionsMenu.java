@@ -67,7 +67,7 @@ public class OptionsMenu extends Application {
 		Label lMoves = new Label("Possible moves: ");
 		gridOptions.add(lMoves, 0, 1);
 		CheckBox cbMoves = new CheckBox();
-		cbTimer.setSelected(false);
+		cbMoves.setSelected(false);
 		gridOptions.add(cbMoves, 1, 1);
 		Label lThreat = new Label("Threatened pawns: ");
 		gridOptions.add(lThreat, 0, 2);
