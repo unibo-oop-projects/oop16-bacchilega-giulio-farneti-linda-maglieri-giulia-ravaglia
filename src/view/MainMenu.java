@@ -17,10 +17,13 @@ import javafx.scene.text.Text;
 
 
 public class MainMenu extends Application {
+	
+	Stage stage;
     @Override
     public void start(Stage primaryStage) {
-        primaryStage.setTitle("CheckMate!");
-        primaryStage.getIcons().add(new Image(getClass().getResourceAsStream("/Menu/chessIcon.png")));
+    	this.stage = primaryStage;
+        stage.setTitle("CheckMate!");
+        stage.getIcons().add(new Image(getClass().getResourceAsStream("/Menu/chessIcon.png")));
 
         BorderPane border = new BorderPane();
         GridPane grid = new GridPane();
@@ -82,13 +85,17 @@ public class MainMenu extends Application {
 		border.setLeft(chessImage);
 		
 		Scene scene = new Scene(grid, 900, 550);
-		primaryStage.setScene(scene);
+		stage.setScene(scene);
 		
 		scene.getStylesheets().add(MainMenu.class.getResource("InitialMenu.css").toExternalForm());
 		
 		
-		primaryStage.show();
+		stage.show();
 	}
+    
+    public Stage getPrimaryStage(){
+    	return this.getPrimaryStage();
+    }
 	
 	public static void main(String[] args) {
 		launch(args);

@@ -10,8 +10,16 @@
 	
 }
 
+.root {
+	-fx-background-image: url("/Menu/wallpaper.jpg");
+}
+
 #dark-chess-button {
 	-fx-background-color : "#331900";
+}
+
+#vertical-menu {
+	-fx-background-color : "#994C00";
 }
 
 #button-listener {
@@ -24,19 +32,16 @@
 	
 }
 
-#background-image {
-	-fx-opacity: 0.8 ;
+#stack {
+	-fx-background-color : "#330000";
+	-fx-border-color: "#"
 }
 
-#horizontal-box {
-	-fx-background-color : linear-gradient(#FFFF99 , #994C00);
-	-fx-border-color: "#331900";
-	-fx-border-width: 3;
-	/*-fx-opacity : 0.5;*/
-}
+
 
 #button-allowedMoves{
-	-fx-background-color : "#57DC14";
+	-fx-background-color : "#66FF66";
+	
 }
 
 #button-threatenedPawns {

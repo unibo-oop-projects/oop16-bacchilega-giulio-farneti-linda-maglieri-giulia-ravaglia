@@ -29,6 +29,11 @@ public class RulesBook extends Application {
 		}
 	}
 	
+	
+	public Stage getPrimaryStage(){
+		return this.stage;
+	}
+	
 	public static void main(String[] args) {
 		launch(args);
 	}

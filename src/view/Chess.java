@@ -8,7 +8,6 @@ import java.util.Set;
 import controller.ControllerImp;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
-import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Scene;
@@ -17,12 +16,8 @@ import javafx.scene.effect.DropShadow;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.Background;
-import javafx.scene.layout.BackgroundFill;
-import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
-import javafx.scene.paint.Color;
 import model.Chessboard;
 import model.utilities.pawns.Pawn;
 import model.utilities.pawns.PawnTypes;
@@ -37,6 +32,7 @@ public class Chess  {
 	Map<Pair<Integer,Integer>, Button> coordinateMap;
 	Map<Button,Pair<Integer,Integer>> button;
 	private static Chess chess = new Chess();
+	private ChoiceBox choice = new ChoiceBox();
 
 	
 
@@ -88,7 +84,7 @@ public class Chess  {
 		g.setAlignment(Pos.CENTER);
 		s.getChildren().add(g);
 		scene = new Scene(s,Utilities.WIDTH_CHESSBOARD, Utilities.HEIGHT_CHESSBOARD);
-		scene.getStylesheets().addAll(BoardLayout.class.getResource("board.css").toExternalForm());
+		scene.getStylesheets().addAll(BoardLayout.class.getResource("brownBoard.css").toExternalForm());
 		this.setPawn();
 		//stage.setScene(scene);
 		//stage.show();
@@ -117,7 +113,10 @@ public class Chess  {
 	}
 	
 	public void removePawn(Pair<Integer,Integer> endPosition){
+		
 		this.coordinateMap.get(endPosition).setGraphic(null);
+		
+		
 	}
 	
 	private ImageView getGraphic(Players p, PawnTypes type ){
@@ -158,8 +157,14 @@ public class Chess  {
 		}
 	}
 	
+	/* scacco matto*/
 	public void checkMate(){
 		VictoryPanel.display("Victory Panel");
+	}
+	
+	/* mostra il pannello per scegliere una nuova pedina*/
+	public void promotionPawn(){
+		choice.show();
 	}
 	
 	public static Chess getLog(){

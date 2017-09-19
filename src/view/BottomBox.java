@@ -5,7 +5,7 @@ import javafx.scene.Scene;
 import javafx.scene.layout.HBox;
 import utilitiesView.ScreenDimension.ScreenDim;
 import utilitiesView.Utilities;
-public class BottomBox {
+/*public class BottomBox {
 	
 	public static Node display(String title) throws Exception{
 		
@@ -20,4 +20,4 @@ public class BottomBox {
 	}
 
 
-}
+}*/

@@ -23,9 +23,9 @@ public class TopBox {
 		Label gifLabel = new Label();
 		gifLabel.setGraphic(gifView);
 		topBox.getChildren().add(gifLabel);
-		topBox.setId("horizontal-box");
+		//topBox.setId("horizontal-box");
 		scene = new Scene(topBox, ScreenDim.getWidth(), Utilities.HBOX_HEIGHT);
-		scene.getStylesheets().addAll(TopBox.class.getResource("board.css").toExternalForm());
+		scene.getStylesheets().addAll(TopBox.class.getResource("brownBoard.css").toExternalForm());
 		return topBox;
 	}
 

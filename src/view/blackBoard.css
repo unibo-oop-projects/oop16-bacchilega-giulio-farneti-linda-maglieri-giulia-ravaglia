@@ -1,0 +1,42 @@
+.root {
+	-fx-background-image: url("/Menu/wallpaperblack.png");
+	
+}
+#button {
+	
+	-fx-background-color : none ;
+	/*-fx-opacity: 0.2 ;*/
+	
+}
+#light-chess-button {
+	-fx-background-color : "#FFFFFF";
+	
+}
+
+#dark-chess-button {
+	-fx-background-color : "#000000";
+}
+
+#vertical-menu {
+	-fx-background-color : #000000 ;
+	-fx-background-image: none ;
+	
+}
+
+#button-listener {
+	-fx-background-color : linear-gradient(#000099 , #000066);
+	/*-fx-border-width: 1.5;*/
+	-fx-background-radius: 50 ;
+	-fx-border-radius: 50;
+	-fx-border-color: "#000000";
+	
+	
+}
+
+#button-allowedMoves{
+	-fx-background-color : "#66FF66";
+}
+
+#button-threatenedPawns {
+	-fx-background-color : "#D21313";
+}

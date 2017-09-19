@@ -20,6 +20,10 @@ public class SideMenu {
 	Scene scene;
 	/* create object OptionsMenu*/
 	OptionsMenu options = new OptionsMenu();
+	/* create object RulesBook*/
+	RulesBook rules = new RulesBook();
+	/* create object MainMenu*/
+	MainMenu main = new MainMenu();
 	
 	public Node display(String title) {
 		
@@ -32,7 +36,7 @@ public class SideMenu {
 			buttons.add(btn);
 			btn.setPrefSize(Utilities.BTN_WIDTH, Utilities.BTN_HEIGHT);
 			btn.setId("button");
-			 iv = new ImageView(new Image(BoardLayout.class.getResource("/image/"+String.valueOf(i)+".png").toExternalForm()));
+			 iv = new ImageView(new Image(SideMenu.class.getResource("/image/"+String.valueOf(i)+".png").toExternalForm()));
 			this.buttons.get(i).setGraphic(iv);
 			sideMenu.getChildren().add(btn);
 			btn.setOnAction(e -> this.actionPerformed(e));
@@ -41,24 +45,24 @@ public class SideMenu {
 	
 	sideMenu.setAlignment(Pos.CENTER);
 	scene = new Scene(sideMenu, Utilities.VBOX_WIDTH, ScreenDim.getHeight());
-	scene.getStylesheets().addAll(SideMenu.class.getResource("board.css").toExternalForm());
+	scene.getStylesheets().addAll(SideMenu.class.getResource("brownBoard.css").toExternalForm());
 	return sideMenu;
 	}
 	
 	public void actionPerformed(ActionEvent e){
 		int idx = buttons.indexOf(e.getSource());
 		switch(idx) {
-		case 0: System.out.println("Show Timer...");
+		case 0: System.out.println("Gestisci suoni");
 		break;
-		case 1 : System.out.println("Gestisci i suoni...");
+		case 1 : { System.out.println("Gestisci i suoni..."); main.start(main.getPrimaryStage()); }
 		break;
 		case 2 : /*VictoryPanel.display("victory");*/
 		break;
 		case 3 : System.out.println("Disabilita il timer...");
 		break;
-		case 4 : {System.out.println("Vai al pannello impostazioni..."); /*options.start();*/}
+		case 4 : {System.out.println("Vai al pannello impostazioni..."); options.start(options.getPrimaryStage());}
 		break;
-		case 5 : System.out.println("Guarda le regole principali...");
+		case 5 : System.out.println("Guarda le regole principali..."); rules.start(rules.getPrimaryStage());
 		break;
 		case 6 : System.out.println("Torna indietro di una mossa...");
 		break;

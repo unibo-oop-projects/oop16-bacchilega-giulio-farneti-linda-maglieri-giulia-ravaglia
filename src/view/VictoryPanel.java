@@ -13,6 +13,7 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import javafx.util.Duration;
+import utilities.Players;
 public class VictoryPanel {
 	
 	
@@ -30,10 +31,11 @@ public class VictoryPanel {
 		reflection.setFraction(0.8);
 		
 		scene = new Scene(s, 500,500);
-		Label label1 = new Label("Congratulation");
+		Label label1 = new Label("Player");
 		label1.setEffect(reflection);
 		label1.setId("label1");
-		Label label2 = new Label("You");
+		Label label2 = new Label();
+		label2.setText(winner(p));
 		label2.setEffect(reflection);
 		Label label3 = new Label("Won");
 		label3.setEffect(reflection);
@@ -43,7 +45,7 @@ public class VictoryPanel {
 		
 		hbox.getChildren().addAll(label1, label2, label3);
 		hbox.setAlignment(Pos.CENTER);
-		Image gifVictory = new Image("/icons/tromba.gif");
+		Image gifVictory = new Image("/image/tromba.gif");
 		ImageView ivGif = new ImageView(gifVictory);
 		vbox.getChildren().addAll(hbox, ivGif);
 		vbox.setAlignment(Pos.CENTER);
@@ -58,5 +60,14 @@ public class VictoryPanel {
 		stage.setScene(scene);
 		stage.initModality(Modality.APPLICATION_MODAL);
 		stage.showAndWait();
+	}
+	
+	public static String winner(Players p){
+		if(p.equals(Players.playerWhite)){
+			return "White";
+		}else {
+			return "Black";
+		}
+		//return "black" ;
 	}
 }

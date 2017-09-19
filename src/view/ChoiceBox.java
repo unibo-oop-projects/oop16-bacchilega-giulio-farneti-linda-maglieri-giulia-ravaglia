@@ -1,0 +1,77 @@
+package view;
+import java.util.ArrayList;
+import java.util.List;
+
+import javafx.event.ActionEvent;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+import model.utilities.pawns.PawnTypes;
+import utilities.Players;
+import utilitiesView.Utilities;
+
+public class ChoiceBox  {
+	List<Button> buttons;
+	String imageType = "";
+	Button btn;
+	private static final int DIMENSION = 40;
+	
+	
+	public void show(){
+		Stage stage = new Stage();
+		Scene scene;
+		StackPane anchor = new StackPane();
+		HBox choosePawns = new HBox(10);
+		choosePawns.setAlignment(Pos.CENTER);
+		buttons = new ArrayList<>();
+		scene = new Scene(anchor,500,300);
+		/* inserisco i bottoni*/
+		
+		
+		String path = "/pedine/"+decodePlayer();
+		
+		for(int i = 0 ; i < 4 ; i++){
+			btn = new Button();
+			buttons.add(btn);
+			choosePawns.getChildren().add(btn);
+			switch(i){
+			case 0 : btn.setGraphic(new ImageView(new Image(ChoiceBox.class.getResource(path+"_Rook.png").toExternalForm(),DIMENSION,DIMENSION,true,true)));
+				break;
+			case 1 : btn.setGraphic(new ImageView(new Image(ChoiceBox.class.getResource(path+"_Knight.png").toExternalForm(),DIMENSION,DIMENSION,true,true)));
+				break;
+			case 2 : btn.setGraphic(new ImageView(new Image(ChoiceBox.class.getResource(path+"_Bishop.png").toExternalForm(), DIMENSION, DIMENSION, true,true)));
+				break;
+			case 3 : btn.setGraphic(new ImageView(new Image(ChoiceBox.class.getResource(path+"_Queen.png").toExternalForm(),DIMENSION, DIMENSION, true, true)));
+				break;
+			default : btn.setGraphic(null);
+			btn.setPrefSize(Utilities.BTN_WIDTH, Utilities.BTN_HEIGHT);
+			}
+			
+			
+			
+		}
+		anchor.getChildren().add(choosePawns);
+		stage.setScene(scene);
+		stage.initModality(Modality.WINDOW_MODAL);
+		stage.showAndWait();
+	}
+	
+		public char decodePlayer(/*Players p*/){
+			//char type;
+			/*if(p.equals(Players.playerWhite)){
+				
+				return 'w';
+			} else{
+				
+				return 'b';
+			}*/
+			
+			return 'b';
+		}
+}
