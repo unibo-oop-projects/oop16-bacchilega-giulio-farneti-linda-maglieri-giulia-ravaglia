@@ -27,12 +27,12 @@ import utilitiesView.Utilities;
 
 public class Chess  {
 	
-	private final static ControllerImp C = ControllerImp.getLog();
+	private static Chess chess = new Chess();
 	private final static int DIMENSION = 45;
 	Map<Pair<Integer,Integer>, Button> coordinateMap;
 	Map<Button,Pair<Integer,Integer>> button;
-	private static Chess chess = new Chess();
 	private ChoiceBox choice = new ChoiceBox();
+	private final static ControllerImp C = ControllerImp.getLog();
 
 	
 
@@ -40,7 +40,7 @@ public class Chess  {
 		
 		//Stage stage = new Stage();
 		Scene scene;
-		 button = new HashMap<>();
+		button = new HashMap<>();
 		StackPane s = new StackPane();
 		GridPane g= new GridPane();
 		DropShadow shadow = new DropShadow();
@@ -48,7 +48,7 @@ public class Chess  {
 		 //List<Piece> listOfPiece = new ArrayList<>();
 		 //Piece piece;
 		// Pair<Integer,Integer> pair = null;
-		 Pair<Integer,Integer> stored = null;
+		Pair<Integer,Integer> stored = null;
 		g.setPrefSize(Utilities.WIDTH_CHESSBOARD, Utilities.HEIGHT_CHESSBOARD);
 		
 		for(int column = (int) (Utilities.NUMBER_OF_TILE - 1) ; column >= 0 ; column--){
@@ -137,6 +137,7 @@ public class Chess  {
 	
 	/* method who shows all the possibles moves for one chosen pawn*/
 	public void showAllowedMoves(Set<Pair<Integer,Integer>> set1){
+		System.out.println(set1);
 		for(Pair<Integer,Integer> pair : set1){
 			this.coordinateMap.get(pair).setId("button-allowedMoves");
 		}

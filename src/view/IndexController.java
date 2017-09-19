@@ -11,6 +11,8 @@ import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 
+import controller.BookControl;
+
 public class IndexController {
 
     @FXML // ResourceBundle that was given to the FXMLLoader
@@ -49,7 +51,7 @@ public class IndexController {
    
     
     @FXML   
-    void doSetPage(ActionEvent event) throws Exception {
+    public void doSetPage(ActionEvent event) throws Exception {
     	BookControl.getLog().setPage();
     }
 

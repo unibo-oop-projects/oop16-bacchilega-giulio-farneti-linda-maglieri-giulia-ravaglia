@@ -42,7 +42,7 @@ public class RulesBook extends Application {
 		return RULESBOOK;
 	}
 	
-	 void openCapter(int capter) throws Exception {
+	 public void openCapter(int capter) throws Exception {
 	    	String capterName = "";
 	    	switch (capter) {
 		    	case 1:

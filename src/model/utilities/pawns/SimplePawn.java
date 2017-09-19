@@ -47,7 +47,8 @@ public class SimplePawn extends Pawn {
                         .filter(a-> Chessboard.getLog().isEmpty(a))
                         .collect(Collectors.toSet());
       for (Pair<Integer, Integer> p : this.getDirectionsToEat()) {
-          if (!Chessboard.getLog().isEmpty(p)) {
+          if (!C.isEmpty(p)) {
+              System.out.println(p);
               if (!C.getPawnByCoordinate(p).getPlayer().equals(GL.getActualPlayer())) {
                   moves.add(p);
               }
