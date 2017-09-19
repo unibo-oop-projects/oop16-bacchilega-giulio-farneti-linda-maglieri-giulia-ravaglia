@@ -16,6 +16,7 @@ public class BoardLayout extends Application {
 	private static Chess C = Chess.getLog(); 
 	
 	SideMenu verticalBox;
+	
 	@Override
 	public void start(Stage arg0) throws Exception {
 		this.stage = arg0;

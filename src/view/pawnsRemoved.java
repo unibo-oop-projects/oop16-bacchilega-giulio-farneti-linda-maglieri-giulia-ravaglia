@@ -9,15 +9,15 @@ import model.utilities.pawns.Pawn;
 import view.ChoiceBox;
 import utilities.Players;
 
-public class pawnsRemoved {
+public class PawnsRemoved {
 	
 	AnchorPane pawnsPanel;
-	private final static pawnsRemoved PAWNS_REMOVED = new pawnsRemoved();
+	private final static PawnsRemoved PAWNS_REMOVED = new PawnsRemoved();
 	
 	public void pawnsDisplay(Players player, List<Pawn> listRemoved) {
 		pawnsPanel = new AnchorPane();
 		Pawn lastRemoved = listRemoved.get(listRemoved.size()-1);
-		ImageView image = new ImageView(new Image(pawnsRemoved.class.getResourceAsStream(ChoiceBox.decodePlayer(player) + "_" + lastRemoved.getType().name() + ".png")));
+		ImageView image = new ImageView(new Image(PawnsRemoved.class.getResourceAsStream(ChoiceBox.decodePlayer(player) + "_" + lastRemoved.getType().name() + ".png")));
 		pawnsPanel.getChildren().add(image);
 	}
 	
@@ -25,7 +25,7 @@ public class pawnsRemoved {
 		return pawnsPanel;
 	}
 	
-	public static pawnsRemoved getLog() {
+	public static PawnsRemoved getLog() {
 		return PAWNS_REMOVED;
 	}
 	
