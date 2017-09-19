@@ -16,7 +16,9 @@ import utilities.Pair;
  */
 public final class Movement implements MovementLogic {
 
-    private static final Movement M = new Movement();
+    private static final Chessboard C = Chessboard.getLog();
+    private static final CoordinateOperations CO = CoordinateOperations.getLog();
+    private static Movement movement;
     private boolean last = false;
     private Movement() { }
 
@@ -77,7 +79,7 @@ public final class Movement implements MovementLogic {
     }
 
     private Optional<Pair<Integer, Integer>> getNextCoordinate(final Directions dir, final Pair<Integer, Integer> actual) {
-        Pair<Integer, Integer> next = CoordinateOperations.getLog().getNext(dir, actual);
+        Pair<Integer, Integer> next = CO.getNext(dir, actual);
         if (this.isAccessible(next)) {
             if (next != actual) {
                 return Optional.of(next);
@@ -88,8 +90,8 @@ public final class Movement implements MovementLogic {
 
     @Override
     public boolean isAccessible(final Pair<Integer, Integer> pair) {
-        if (Chessboard.getLog().isIncluded(pair)) {
-            if (!Chessboard.getLog().isEmpty(pair) && !this.last) {
+        if (C.isIncluded(pair)) {
+            if (!C.isEmpty(pair) && !this.last) {
                 this.last = true;
                 return (this.last);
             }
@@ -111,7 +113,7 @@ public final class Movement implements MovementLogic {
         }
 
         public void run() {
-            set = Movement.getLog().getPath(this.dir, this.distanceToCover, this.origin);
+            set = movement.getPath(this.dir, this.distanceToCover, this.origin);
         }
 
         public Set<Pair<Integer, Integer>> getSet() {
@@ -123,6 +125,9 @@ public final class Movement implements MovementLogic {
      * @return the singleton of this class
      */
     public static Movement getLog() {
-        return M;
+        if (movement == null) {
+             movement = new Movement();
+        }
+        return movement;
     }
 }

@@ -1,3 +1,40 @@
+#button {
+	
+	-fx-background-color : "#994C00";
+	-fx-opacity: 0.2 ;
+	
+}
+
+#light-chess-button {
+	-fx-background-color : "#FFFF99";
+	
+}
+
+#dark-chess-button {
+	-fx-background-color : "#331900";
+}
+
+#button-listener {
+	-fx-background-color : linear-gradient(#994C00 , #FFFF66);
+	/*-fx-border-width: 1.5;*/
+	-fx-background-radius: 50 ;
+	-fx-border-radius: 50;
+	-fx-border-color: "#000000";
+	
+	
+}
+
+#background-image {
+	-fx-opacity: 0.8 ;
+}
+
+#horizontal-box {
+	-fx-background-color : linear-gradient(#FFFF99 , #994C00);
+	-fx-border-color: "#331900";
+	-fx-border-width: 3;
+	/*-fx-opacity : 0.5;*/
+}
+
 #button-allowedMoves{
 	-fx-background-color : "#57DC14";
 }

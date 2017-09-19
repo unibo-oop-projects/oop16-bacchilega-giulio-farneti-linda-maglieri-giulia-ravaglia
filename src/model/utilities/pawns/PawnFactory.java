@@ -1,12 +1,15 @@
-package utilities;
+package model.utilities.pawns;
 
 import java.lang.reflect.Constructor;
 import java.util.Optional;
 
+import utilities.Pair;
+import utilities.Players;
+
 /**
  * 
  */
-public class PawnBuilder {
+public class PawnFactory {
 
     /**
      * Contructor of this class.
@@ -18,7 +21,7 @@ public class PawnBuilder {
     public Pawn build(final PawnTypes name, final Players player, final Pair<Integer, Integer> actualPosition) {
         Optional<Pawn> pawn = Optional.empty();
         try {
-            Constructor<?> c = Class.forName("utilities." + name.toString()).getConstructor(PawnTypes.class, Players.class, Pair.class);
+            Constructor<?> c = Class.forName("model.utilities.pawns." + name.toString()).getConstructor(PawnTypes.class, Players.class, Pair.class);
             pawn = Optional.of((Pawn) c.newInstance(name, player, actualPosition));
         } catch (Exception e) {
             e.printStackTrace();

@@ -1,7 +1,10 @@
-package utilities;
+package model.utilities.pawns;
 
 import java.lang.reflect.Method;
 import java.util.Set;
+
+import utilities.Pair;
+import utilities.Players;
 
 /**
  * 
@@ -31,6 +34,7 @@ public abstract class Pawn implements PawnInterface {
      */
     public void setNewPosition(final Pair<Integer, Integer> next) {
         this.actualPosition = next;
+        this.setMoved();
     }
 
     /**
