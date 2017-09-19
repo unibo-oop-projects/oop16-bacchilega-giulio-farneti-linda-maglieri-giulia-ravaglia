@@ -21,7 +21,6 @@ import utilities.Players;
  */
 public class SimplePawn extends Pawn {
 
-    private static final Chessboard C = Chessboard.getLog();
     private static final GameLogic GL = GameLogic.getLog();
     private List<Directions> directions = new ArrayList<>();
 
@@ -47,13 +46,13 @@ public class SimplePawn extends Pawn {
                         .filter(a-> Chessboard.getLog().isEmpty(a))
                         .collect(Collectors.toSet());
       for (Pair<Integer, Integer> p : this.getDirectionsToEat()) {
-          if (!C.isEmpty(p)) {
-              System.out.println(p);
-              if (!C.getPawnByCoordinate(p).getPlayer().equals(GL.getActualPlayer())) {
+          if (!Chessboard.getLog().isEmpty(p)) {
+              if (!Chessboard.getLog().getPawnByCoordinate(p).getPlayer().equals(GL.getActualPlayer())) {
                   moves.add(p);
               }
           }
       }
+      System.out.println(moves);
       return moves;
     }
 
@@ -72,7 +71,7 @@ public class SimplePawn extends Pawn {
      * @return true if this pawn has reached the limit of the chessboard, false otherwise
      */
     public boolean checkChange() {
-        return this.getActualPosition().getY().equals(C.getLimit(this.getPlayer()));
+        return this.getActualPosition().getY().equals(Chessboard.getLog().getLimit(this.getPlayer()));
     }
 
     /**
