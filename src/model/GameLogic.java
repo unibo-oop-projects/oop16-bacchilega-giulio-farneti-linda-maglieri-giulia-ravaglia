@@ -85,13 +85,21 @@ public final class GameLogic implements Logic {
         Pair<Integer, Integer> startingPosition = pawn.getActualPosition();
         C.setMove(pawn, next);
         this.notifyObservers(pawn, startingPosition, next);
-        if (pawn.compare(PawnTypes.SimplePawn)) {
+        /*if (pawn.compare(PawnTypes.SimplePawn)) {
             SimplePawn sp = (SimplePawn) pawn;
             if (sp.checkChange()) {
                 C.pawnInLimit(sp, PawnTypes.Queen);
                 this.notifyObservers(C.getPawnByCoordinate(next), startingPosition, next);
             }
-        }
+        }*/
+    }
+
+    @Override
+    public void setPawnInLimit(final Pawn pawn, final PawnTypes type, final Pair<Integer, Integer> next) {
+        Pair<Integer, Integer> startingPosition = pawn.getActualPosition();
+        C.setMove(pawn, next);
+        C.pawnInLimit((SimplePawn) pawn, type);
+        this.notifyObservers(C.getPawnByCoordinate(next), startingPosition, next);
     }
 
     @Override

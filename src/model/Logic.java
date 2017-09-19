@@ -8,6 +8,7 @@ import utilities.Castling;
 import model.utilities.pawns.King;
 import utilities.Pair;
 import model.utilities.pawns.Pawn;
+import model.utilities.pawns.PawnTypes;
 import utilities.Players;
 import model.utilities.pawns.Rook;
 
@@ -96,4 +97,12 @@ public interface Logic {
      * @param second . the final position
      */
     void notifyObservers(final Pawn p, final Pair<Integer, Integer> first, final Pair<Integer, Integer> second);
+
+    /**
+     * Replacement of the given pawn with another pawn of the given type.
+     * @param pawn the given pawn
+     * @param type the given type
+     * @param next the next position
+     */
+    void setPawnInLimit(final Pawn pawn, final PawnTypes type, final Pair<Integer, Integer> next);
 }
