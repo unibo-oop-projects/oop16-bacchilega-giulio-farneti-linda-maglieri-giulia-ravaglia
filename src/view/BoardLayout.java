@@ -14,7 +14,7 @@ public class BoardLayout extends Application {
 	/* principal panel*/
 	BorderPane b = new BorderPane();
 	private static Chess C = Chess.getLog(); 
-	private pawnsRemoved removedBox = new pawnsRemoved();
+	//private pawnsRemoved removedBox = new pawnsRemoved();
 	
 	SideMenu verticalBox;
 	@Override
@@ -32,10 +32,10 @@ public class BoardLayout extends Application {
 		b.setRight(verticalBox.display("sideMenu")) ;
 		b.setTop(TopBox.display("top"));
 		b.setCenter(C.display("ciao"));
-		b.setLeft(removedBox.getPane());
+		//b.setLeft(removedBox.getPane());
 		//b.setBottom(BottomBox.display("bottom"));
 		scene = new Scene(b, ScreenDim.getWidth(), ScreenDim.getHeight());
-		scene.getStylesheets().addAll(BoardLayout.class.getResource("board.css").toExternalForm());
+		scene.getStylesheets().addAll(BoardLayout.class.getResource("brownBoard.css").toExternalForm());
 		stage.setScene(scene);
 		stage.setResizable(false);
 		stage.show();

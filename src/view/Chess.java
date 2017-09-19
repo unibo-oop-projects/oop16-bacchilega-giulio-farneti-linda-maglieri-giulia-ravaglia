@@ -91,6 +91,11 @@ public class Chess  {
 		return g;
 	}
 	
+	public void reset(){
+		for(Button b: this.coordinateMap.values() ){
+			b.setGraphic(null);
+		}
+	}
 	public void setPawnsIntoChessBoard(Map<Players, List<Pawn>> map){
 		for(Players p : map.keySet()){
 			for(Pawn pw : map.get(p)){
@@ -137,7 +142,6 @@ public class Chess  {
 	
 	/* method who shows all the possibles moves for one chosen pawn*/
 	public void showAllowedMoves(Set<Pair<Integer,Integer>> set1){
-		System.out.println(set1);
 		for(Pair<Integer,Integer> pair : set1){
 			this.coordinateMap.get(pair).setId("button-allowedMoves");
 		}

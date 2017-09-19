@@ -1,7 +1,7 @@
 #button {
 	
 	-fx-background-color : "#994C00";
-	-fx-opacity: 0.2 ;
+	/*-fx-opacity: 0.2 ;*/
 	
 }
 
@@ -32,18 +32,19 @@
 	
 }
 
-#stack {
-	-fx-background-color : "#330000";
-	-fx-border-color: "#"
-}
+
 
 
 
 #button-allowedMoves{
 	-fx-background-color : "#66FF66";
+	-fx-border-color : "#003300" ;
+	-fx-border-width : 0.3 ;
 	
 }
 
 #button-threatenedPawns {
 	-fx-background-color : "#D21313";
+	-fx-border-color : "#660000" ;
+	-fx-border-width : 0.3 ;
 }

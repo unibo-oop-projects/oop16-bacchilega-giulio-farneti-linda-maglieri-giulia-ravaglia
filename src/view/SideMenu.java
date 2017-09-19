@@ -31,12 +31,12 @@ public class SideMenu {
 		sideMenu.setPrefWidth(Utilities.VBOX_WIDTH);
 		sideMenu.setStyle("-fx-background-color : #994C00");
 		buttons = new ArrayList<>();
-		for(int i = 0 ; i < 8 ; i++){
+		for(int i = 0 ; i < 6 ; i++){
 			Button btn = new Button();
 			buttons.add(btn);
 			btn.setPrefSize(Utilities.BTN_WIDTH, Utilities.BTN_HEIGHT);
 			btn.setId("button");
-			 iv = new ImageView(new Image(SideMenu.class.getResource("/image/"+String.valueOf(i)+".png").toExternalForm()));
+			 iv = new ImageView(new Image(BoardLayout.class.getResource("/image/"+String.valueOf(i)+".png").toExternalForm()));
 			this.buttons.get(i).setGraphic(iv);
 			sideMenu.getChildren().add(btn);
 			btn.setOnAction(e -> this.actionPerformed(e));
