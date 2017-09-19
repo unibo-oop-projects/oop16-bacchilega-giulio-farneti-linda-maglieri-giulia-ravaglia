@@ -13,7 +13,7 @@ import utilities.Castling;
 import utilities.Pair;
 import utilities.Players;
 import view.Chess;
-import view.pawnsRemoved;
+import view.PawnsRemoved;
 import model.utilities.pawns.*;
 
 public class ControllerImp implements Controller{
