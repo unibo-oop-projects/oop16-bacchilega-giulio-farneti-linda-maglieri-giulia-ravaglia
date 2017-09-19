@@ -15,6 +15,8 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 
+import controller.ControllerImp;
+
 
 public class MainMenu extends Application {
     @Override

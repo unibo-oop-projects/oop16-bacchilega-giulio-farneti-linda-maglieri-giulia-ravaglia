@@ -9,6 +9,8 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
 
+import controller.BookControl;
+
 public class RulesBookAction {
 	
 	Stage primaryStage;
