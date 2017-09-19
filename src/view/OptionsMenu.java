@@ -46,7 +46,7 @@ public class OptionsMenu extends Application {
 		
 		
 		Button home = new Button();
-		home.setGraphic(new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Menu/chessIcon.png"), 40, 40, true, true)));
+		home.setGraphic(new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Menu/home.png"), 40, 40, true, true)));
 		gridBase.add(home, 1, 0);
 		home.setOnAction(new EventHandler<ActionEvent> () {
 			public void handle(ActionEvent e) {

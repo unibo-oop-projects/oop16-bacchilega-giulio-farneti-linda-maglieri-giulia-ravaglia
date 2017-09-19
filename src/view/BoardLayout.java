@@ -17,6 +17,7 @@ public class BoardLayout extends Application {
 	//private pawnsRemoved removedBox = new pawnsRemoved();
 	
 	SideMenu verticalBox;
+	
 	@Override
 	public void start(Stage arg0) throws Exception {
 		this.stage = arg0;

@@ -14,7 +14,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
-
+import controller.Controller;
 import controller.ControllerImp;
 
 
@@ -53,12 +53,13 @@ public class MainMenu extends Application {
 	        public void handle(ActionEvent e) {
 			        BoardLayout chessBoard = new BoardLayout();
 			        try {
-						chessBoard.start(primaryStage);
-						CONTROLLER.getLog().gameStart();
+						//Application.launch(BoardLayout.class);
+			        	chessBoard.start(primaryStage);
 					} catch (Exception e1) {
 						// TODO Auto-generated catch block
 						e1.printStackTrace();
 					}
+			        ControllerImp.getLog().gameStart();
 			}
 		});
 		
@@ -71,7 +72,8 @@ public class MainMenu extends Application {
 		
 		bCredits.setOnAction(new EventHandler<ActionEvent>() {
 	        public void handle(ActionEvent e) {
-			        System.out.println("Credits pressed");
+			        Credits creditsInterface = new Credits();
+			        creditsInterface.start(primaryStage);
 			}
 		});
 		
