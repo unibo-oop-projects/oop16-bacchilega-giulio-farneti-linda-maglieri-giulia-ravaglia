@@ -124,13 +124,6 @@ public final class Chessboard implements ChessboardModel {
     }
 
     @Override
-    public Pawn getPlayerKingPosition(final Players p) {
-        return this.playersMap.get(p).stream()
-                .filter(x-> x.compare(PawnTypes.King))
-                .findFirst().get();
-    }
-
-    @Override
     public Set<Pair<Integer, Integer>> getPlayersCoordinates() {
         return this.pawnsMap.keySet();
     }

@@ -52,12 +52,6 @@ public interface ChessboardModel {
     Set<Pair<Integer, Integer>> threatenedPawnsInCoordinates();
 
     /**
-     * @param p the given player
-     * @return the king of player p
-     */
-    Pawn getPlayerKingPosition(Players p);
-
-    /**
      * @return a set that contains the positions of all pawns in the chessboard
      */
     Set<Pair<Integer, Integer>> getPlayersCoordinates();
