@@ -121,7 +121,7 @@ public class Chess  {
 	}
 	
 	private ImageView getGraphic(Players p, PawnTypes type ){
-		String s = type.equals(Players.playerWhite) ? "w_"+type+".png" : "b_"+type+".png"; 
+		String s = p.equals(Players.playerWhite) ? "w_"+type+".png" : "b_"+type+".png"; 
 		String path = "/pedine/"+s;
 		ImageView iv = new ImageView(new Image(Chess.class.getResource(path).toExternalForm()));
 		iv.setFitWidth(DIMENSION);
@@ -156,6 +156,10 @@ public class Chess  {
 				//b.setPrefSize(grid.getPrefWidth()/WIDTH_SIZE, grid.getPrefHeight()/HEIGHT_SIZE );
 			}
 		}
+	}
+	
+	public void checkMate(){
+		VictoryPanel.display("Victory Panel");
 	}
 	
 	public static Chess getLog(){

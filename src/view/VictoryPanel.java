@@ -1,9 +1,14 @@
 package view;
 import javafx.animation.PauseTransition;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.control.Label;
+import javafx.scene.effect.Reflection;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
@@ -16,26 +21,39 @@ public class VictoryPanel {
 		Stage stage = new Stage();
 		Scene scene;
 		StackPane s = new StackPane();
+		HBox hbox = new HBox(8);
+		VBox vbox = new VBox(20);
 		
 		
-		scene = new Scene(s, 500,400);
+		/* label effect*/
+		Reflection reflection = new Reflection();
+		reflection.setFraction(0.8);
 		
-		Image image = new Image("background.jpg");
-		ImageView iv = new ImageView(image);
+		scene = new Scene(s, 500,500);
+		Label label1 = new Label("Congratulation");
+		label1.setEffect(reflection);
+		label1.setId("label1");
+		Label label2 = new Label("You");
+		label2.setEffect(reflection);
+		Label label3 = new Label("Won");
+		label3.setEffect(reflection);
+		label3.setId("label3");
+		
+		
+		
+		hbox.getChildren().addAll(label1, label2, label3);
+		hbox.setAlignment(Pos.CENTER);
 		Image gifVictory = new Image("/icons/tromba.gif");
 		ImageView ivGif = new ImageView(gifVictory);
-		
-		
-		iv.setFitWidth(500);
-		iv.setFitHeight(400);
-		s.getChildren().addAll(iv, ivGif);
-		
+		vbox.getChildren().addAll(hbox, ivGif);
+		vbox.setAlignment(Pos.CENTER);
+		s.getChildren().addAll(vbox);
+		scene.getStylesheets().addAll(VictoryPanel.class.getResource("victory.css").toExternalForm());
 		
 		
 		PauseTransition pause = new PauseTransition(Duration.millis(9000));
 		pause.setOnFinished( e -> {stage.hide();});
 		pause.play();
-		/*barra di stato nascosta*/
 		stage.initStyle(StageStyle.UNDECORATED);
 		stage.setScene(scene);
 		stage.initModality(Modality.APPLICATION_MODAL);

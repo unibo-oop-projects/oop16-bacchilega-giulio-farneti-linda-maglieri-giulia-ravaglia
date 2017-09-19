@@ -18,6 +18,8 @@ public class SideMenu {
 	List<Button> buttons;
 	ImageView iv ;
 	Scene scene;
+	/* create object OptionsMenu*/
+	OptionsMenu options = new OptionsMenu();
 	
 	public Node display(String title) {
 		
@@ -54,7 +56,7 @@ public class SideMenu {
 		break;
 		case 3 : System.out.println("Disabilita il timer...");
 		break;
-		case 4 : System.out.println("Vai al pannello impostazioni...");
+		case 4 : {System.out.println("Vai al pannello impostazioni..."); /*options.start();*/}
 		break;
 		case 5 : System.out.println("Guarda le regole principali...");
 		break;

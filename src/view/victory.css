@@ -1,0 +1,15 @@
+ .root {
+	-fx-background-color : linear-gradient(#FFFF99 , #994C00);
+	-fx-border-color: "#331900";
+	-fx-border-width: 3;
+}
+
+.label {
+	-fx-font-size: 40px;
+	-fx-font-family: "Kristen ITC";
+	-fx-text-fill: blue;
+	-fx-font-weight: bold;
+}
+
+
+
