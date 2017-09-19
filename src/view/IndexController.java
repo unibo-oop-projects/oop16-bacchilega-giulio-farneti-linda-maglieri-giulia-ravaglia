@@ -27,14 +27,15 @@ public class IndexController {
     void initialize() {
     	
 	    for (int i = 0; i < 15; i++) {
+	    	int var = i;
 	    	Button btn = new Button();
 	    	buttons.add(btn);
 	    	btn.setOnAction(new EventHandler<ActionEvent>() {
-
 				@Override
 				public void handle(ActionEvent event) {
 					try {
-						doSetPage(event);
+						//doSetPage(event);
+						BookControl.getLog().setPage(var);
 					} catch (Exception e) {
 						// TODO Auto-generated catch block
 						e.printStackTrace();
@@ -49,10 +50,11 @@ public class IndexController {
         }
     }
    
-    
+    /*
     @FXML   
     public void doSetPage(ActionEvent event) throws Exception {
     	BookControl.getLog().setPage();
     }
+    */
 
 }

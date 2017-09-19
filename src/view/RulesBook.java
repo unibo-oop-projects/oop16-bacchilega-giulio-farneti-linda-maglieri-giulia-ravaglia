@@ -98,8 +98,6 @@ public class RulesBook extends Application {
 		    		break;
 	    	}
 	    	
-	    	System.out.println("Prova apertura capitolo " + capterName);
-	    	
 	    	try {
 	    		RulesBook.getLog().root = (AnchorPane)FXMLLoader.load(getClass().getResource(capterName + ".fxml"));
 	    	    RulesBook.getLog().scene = new Scene(RulesBook.getLog().root);
