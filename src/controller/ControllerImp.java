@@ -13,6 +13,7 @@ import utilities.Castling;
 import utilities.Pair;
 import utilities.Players;
 import view.Chess;
+import view.pawnsRemoved;
 import model.utilities.pawns.*;
 
 public class ControllerImp implements Controller{
@@ -37,11 +38,14 @@ public class ControllerImp implements Controller{
 	}
 	
 	public void onChessboardHit(Pair<Integer,Integer> hit){
-		if(isSelectedPawn()){
-			move(hit);
-		}else{ /*nessun pezzo era selezionato*/
+		if( isSelectedPawn()/* && (CH.isEmpty(hit)*/ ){ /*se un pezzo viene selezionato e il secondo non è del giocatore attuale*/
+			
+			move(hit); /* SE UN pezzo era selezionato e ne ho scelto uno non mio o una casella vuota*/
+		
+		}else{ /*nessun pezzo era selezionato O */
 			if(!CH.isEmpty(hit)){	 /*la casella contiene un pezzo*/
 				if (CH.getPawnByCoordinate(hit).getPlayer().equals(GL.getActualPlayer()) ){  /*il pezzo è del giocatore attuale*/
+					VIEW.repaintTable();
 					this.selectedPawn=CH.getPawnByCoordinate(hit); /*lo seleziono*/
 					
 					getPossibleMoves(hit); /*ritorno le mosse possibili*/
@@ -62,7 +66,7 @@ public class ControllerImp implements Controller{
 			}
 			if(isKing() && isCastling(endPosition)){ /*controllare che is castling non venga fatto se is king da false;*/
 				/*deve fare l arrocco*/
-				castling();
+				castling(endPosition);
 			}else{
 				
 				VIEW.setNextMove(selectedPawn, selectedPawn.getActualPosition() , endPosition);// fa muovere la pedina nella view
@@ -73,10 +77,11 @@ public class ControllerImp implements Controller{
 					changePawnWith();
 				}
 				
-					/*controllare che la il programma passi di qui dopo che ha sostituito il pedone*/
+				/*controllare che la il programma passi di qui dopo che ha sostituito il pedone*/
 						
 						
 			}
+			
 			if(GL.isCheckMate()){
 				//VIEW.checkMate(GL.getActualPlayer());
 			}
@@ -86,11 +91,11 @@ public class ControllerImp implements Controller{
 			VIEW.repaintTable();
 		}
 	}
-	
-	public void pawnPromotion(){
-		
+	/*
+	public void pawnPromotion(PawnType pwt){
+		GL
 	}
-	
+	*/
 	private void changePawnWith(){
 		//VIEW.simplePawnOnLimit();
 	}
@@ -99,8 +104,12 @@ public class ControllerImp implements Controller{
 		return( (selectedPawn.compare(PawnTypes.SimplePawn)) && ( ((SimplePawn)selectedPawn).checkChange() ));/* è un pedone ed è al limite*/	
 	}
 	
-	private void castling(){
+	private void castling(Pair<Integer,Integer> endPosition){
 		GL.setCastling(this.type, (King)selectedPawn);
+		GL.setNextMove(selectedPawn, endPosition);
+		//VIEW.setNextMove(selectedPawn, selectedPawn.getActualPosition() , endPosition);
+		VIEW.reset();
+		VIEW.repaintTable();
 		VIEW.setPawnsIntoChessBoard(CH.getMapOfPlayers());
 	}
 	
@@ -130,11 +139,10 @@ public class ControllerImp implements Controller{
 		l.add(eaten);
 		eatenPawn.put(Players.opposite(),l); /*aggiungo il pezzo mangiato nella lista dei pezzi mangiati*/
 		
-		PawnRemoved.getLog().pawnsDisplay(Players.opposite(),eatenPawn.get(Players.opposite())); /*fa visualizzare i pezzi mangiati nel "cimitero"*/
+		//PawnsRemoved.getLog().pawnsDisplay(Players.opposite(),eatenPawn.get(Players.opposite())); /*fa visualizzare i pezzi mangiati nel "cimitero"*/
 		
 		CH.removePawn(endPosition, Players.opposite());//notifico il model
 		VIEW.removePawn(endPosition);//notifico la view
-		
 		
 		
 	}
@@ -147,7 +155,7 @@ public class ControllerImp implements Controller{
 		}
 
 		GL.changePlayer();
-		
+		//VIEW.changePlayer(GL.getActualPlayer());
 		
 		VIEW.showThreatenedPawns(CH.threatenedPawnsInCoordinates());
 		
