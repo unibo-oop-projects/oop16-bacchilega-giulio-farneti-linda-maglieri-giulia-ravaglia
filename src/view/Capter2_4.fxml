@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.image.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.control.*?>
+<?import java.lang.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.IndexController">
+	<children>
+		<fx:include fx:id="base" source="RulesBook.fxml" />
+      <BorderPane layoutX="32.0" layoutY="9.0" prefHeight="671.0" prefWidth="530.0">
+         <top>
+            <Label alignment="BOTTOM_CENTER" contentDisplay="TOP" prefHeight="115.0" prefWidth="530.0" text="2.4 How to Move the Bishop in Chess" BorderPane.alignment="CENTER">
+               <font>
+                  <Font name="Kristen ITC" size="26.0" />
+               </font></Label>
+         </top>
+         <center>
+            <Label alignment="TOP_CENTER" prefHeight="446.0" prefWidth="413.0" text="The bishop may move as far as it wants,&#10;but only diagonally. Each bishop starts on&#10;one color (light or dark) and must always stay&#10;on that color.&#10;Bishops work well together because they cover&#10;up each other's weaknesses." BorderPane.alignment="CENTER">
+               <font>
+                  <Font name="Kristen ITC" size="18.0" />
+               </font>
+            </Label>
+         </center>
+      </BorderPane>
+      <ImageView fitHeight="330.0" fitWidth="330.0" layoutX="652.0" layoutY="180.0" pickOnBounds="true" preserveRatio="true" AnchorPane.rightAnchor="118.0">
+         <image>
+            <Image url="@../../../CheckMate_Repository/image/RulesBook/cap2_4.gif" />
+         </image>
+      </ImageView>
+	</children>
+</AnchorPane>

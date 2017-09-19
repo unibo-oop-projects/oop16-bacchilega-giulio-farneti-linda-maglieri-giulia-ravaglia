@@ -1,8 +1,11 @@
 package view;
 
 import javafx.application.Application;
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.geometry.Pos;
 import javafx.stage.Stage;
+import view.OptionsMenu;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
@@ -17,6 +20,7 @@ public class MainMenu extends Application {
     @Override
     public void start(Stage primaryStage) {
         primaryStage.setTitle("CheckMate!");
+        primaryStage.getIcons().add(new Image(getClass().getResourceAsStream("/Menu/chessIcon.png")));
 
         BorderPane border = new BorderPane();
         GridPane grid = new GridPane();
@@ -40,6 +44,32 @@ public class MainMenu extends Application {
 		Button bCredits = new Button("Credits");
 		bCredits.setMinSize(vBtn.getPrefWidth(), vBtn.getPrefHeight());
 		
+		bPlay.setOnAction(new EventHandler<ActionEvent>() {
+	        public void handle(ActionEvent e) {
+			        BoardLayout chessBoard = new BoardLayout();
+			        try {
+						chessBoard.start(primaryStage);
+						CONTROLLER.getLog().gameStart();
+					} catch (Exception e1) {
+						// TODO Auto-generated catch block
+						e1.printStackTrace();
+					}
+			}
+		});
+		
+		bOptions.setOnAction(new EventHandler<ActionEvent>() {
+	        public void handle(ActionEvent e) {
+			        OptionsMenu optionInterface = new OptionsMenu();
+			        optionInterface.start(primaryStage);
+			}
+		});
+		
+		bCredits.setOnAction(new EventHandler<ActionEvent>() {
+	        public void handle(ActionEvent e) {
+			        System.out.println("Credits pressed");
+			}
+		});
+		
 		vBtn.getChildren().add(bPlay);
 		vBtn.getChildren().add(bOptions);
 		vBtn.getChildren().add(bCredits);
@@ -48,8 +78,6 @@ public class MainMenu extends Application {
 		ImageView chessImage = new ImageView(new Image(getClass().getResource("/menu/chessImage.jpg").toExternalForm()));
 		chessImage.setFitHeight(300);
 		chessImage.setFitWidth(300);
-		chessImage.setPreserveRatio(true);
-		chessImage.setSmooth(true);
 		
 		border.setLeft(chessImage);
 		

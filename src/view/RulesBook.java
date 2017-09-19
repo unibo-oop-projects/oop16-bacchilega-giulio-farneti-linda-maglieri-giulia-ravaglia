@@ -1,0 +1,108 @@
+package view;
+	
+import javafx.application.Application;
+import javafx.stage.Stage;
+import javafx.scene.Scene;
+import javafx.scene.layout.AnchorPane;
+import javafx.fxml.FXMLLoader;
+
+public class RulesBook extends Application {
+	
+	public AnchorPane root;
+	public Scene scene;
+	public Stage stage;
+	
+	private static final RulesBook RULESBOOK = new RulesBook();
+
+	
+	@Override
+	public void start(Stage primaryStage) {
+		try {
+			stage = primaryStage;
+			root = (AnchorPane)FXMLLoader.load(getClass().getResource("Index.fxml"));
+			scene = new Scene(root);
+			scene.getStylesheets().add(getClass().getResource("application.css").toExternalForm());
+			stage.setScene(scene);
+			stage.show();
+		} catch(Exception e) {
+			e.printStackTrace();
+		}
+	}
+	
+	public static void main(String[] args) {
+		launch(args);
+	}
+	
+	public static RulesBook getLog() {
+		return RULESBOOK;
+	}
+	
+	 void openCapter(int capter) throws Exception {
+	    	String capterName = "";
+	    	switch (capter) {
+		    	case 1:
+		    		capterName = "Index";
+		    		break;
+		    	case 2:
+		    		capterName = "Capter1";
+		    		break;
+		    	case 3:
+		    		capterName = "Capter2";
+		    		break;
+		    	case 4: 
+		    		capterName = "Capter2_1";
+		    		break;
+		    	case 5:
+		    		capterName = "Capter2_2";
+		    		break;
+		    	case 6:
+		    		capterName = "Capter2_3";
+		    		break;
+		    	case 7:
+		    		capterName = "Capter2_4";
+		    		break;
+		    	case 8:
+		    		capterName = "Capter2_5";
+		    		break;
+		    	case 9:
+		    		capterName = "Capter2_6";
+		    		break;
+		    	case 10:
+		    		capterName = "Capter3";
+		    		break;
+		    	case 11:
+		    		capterName = "Capter3_1";
+		    		break;
+		    	case 12:
+		    		capterName = "Capter3_2";
+		    		break;
+		    	case 13:
+		    		capterName = "Capter3_3";
+		    		break;
+		    	case 14:
+		    		capterName = "Capter4";
+		    		break;
+		    	case 15:
+		    		capterName = "Capter5";
+		    		break;
+		    	case 16:
+		    		capterName = "Capter5_2";
+		    		break;
+		    	case 17: 
+		    		capterName = "Capter6_2";
+		    		break;
+		    	case 18:
+		    		capterName = "Capter6_3";
+		    		break;
+	    	}
+	    	
+	    	System.out.println("Prova apertura capitolo " + capterName);
+	    	
+	    	RulesBook.getLog().root = (AnchorPane)FXMLLoader.load(getClass().getResource(capterName + ".fxml"));
+	    	RulesBook.getLog().scene = new Scene(RulesBook.getLog().root);
+	    	Stage primaryStage = new Stage();
+	    	primaryStage.setScene(RulesBook.getLog().scene);
+	    	primaryStage.show();
+	    }
+	
+}

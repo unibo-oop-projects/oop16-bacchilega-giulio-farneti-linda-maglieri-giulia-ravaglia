@@ -14,7 +14,7 @@ public class BookControl implements BookControlInterface {
 		if(this.page>=17){		
 		}else{
 			this.page++;
-			//RULESBOOK.openCapter(this.page);
+			RULESBOOK.openCapter(this.page);
 		}
 	}
 	
@@ -22,13 +22,13 @@ public class BookControl implements BookControlInterface {
 		if(this.page<=1){		
 		}else{
 			this.page--;
-			//RULESBOOK.openCapter(this.page);
+			RULESBOOK.openCapter(this.page);
 		}
 	}
 	
 	public void setPage(int p){
 		this.page=p;
-		//RULESBOOK.openCapter(this.page);
+		RULESBOOK.openCapter(this.page);
 	}
 	
 	
