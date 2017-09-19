@@ -17,7 +17,7 @@ public class PawnsRemoved {
 	public void pawnsDisplay(Players player, List<Pawn> listRemoved) {
 		pawnsPanel = new AnchorPane();
 		Pawn lastRemoved = listRemoved.get(listRemoved.size()-1);
-		ImageView image = new ImageView(new Image(PawnsRemoved.class.getResourceAsStream(ChoiceBox.decodePlayer(player) + "_" + lastRemoved.getType().name() + ".png")));
+		ImageView image = new ImageView(new Image(PawnsRemoved.class.getResourceAsStream( getColour() + "_" + lastRemoved.getType().name() + ".png")));
 		pawnsPanel.getChildren().add(image);
 	}
 	
@@ -29,6 +29,11 @@ public class PawnsRemoved {
 		return PAWNS_REMOVED;
 	}
 	
-	
+	public char getColour() {
+		if (Chess.class.getActualPlayer().equals(Players.playerWhite))
+			return 'b';
+		else
+			return 'w';
+	}
 
 }
