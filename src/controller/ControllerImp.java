@@ -32,10 +32,6 @@ public class ControllerImp implements Controller{
 	}
 	
 	
-	private void notifyViewTurn(){
-		
-	}
-	
 	public void gameStart(){/*metodo chiamato dalla view quando bisogna stampare i pezzi*/
 		VIEW.setPawnsIntoChessBoard(CH.getMapOfPlayers());
 	}
@@ -73,15 +69,34 @@ public class ControllerImp implements Controller{
 				VIEW.repaintTable();
 				GL.setNextMove(selectedPawn, endPosition);//muove la pedina nel model
 				
+				if(isPawnOnLimit()){
+					changePawnWith();
+				}
+				
+					/*controllare che la il programma passi di qui dopo che ha sostituito il pedone*/
+						
+						
 			}
 			if(GL.isCheckMate()){
-				VIEW.checkMate();
+				//VIEW.checkMate(GL.getActualPlayer());
 			}
 			changeTurn();
 		}else{
 			selectedPawn=null;
 			VIEW.repaintTable();
 		}
+	}
+	
+	public void pawnPromotion(){
+		
+	}
+	
+	private void changePawnWith(){
+		//VIEW.simplePawnOnLimit();
+	}
+	
+	private boolean isPawnOnLimit(){
+		return( (selectedPawn.compare(PawnTypes.SimplePawn)) && ( ((SimplePawn)selectedPawn).checkChange() ));/* è un pedone ed è al limite*/	
 	}
 	
 	private void castling(){
@@ -115,13 +130,11 @@ public class ControllerImp implements Controller{
 		l.add(eaten);
 		eatenPawn.put(Players.opposite(),l); /*aggiungo il pezzo mangiato nella lista dei pezzi mangiati*/
 		
+		PawnRemoved.getLog().pawnsDisplay(Players.opposite(),eatenPawn.get(Players.opposite())); /*fa visualizzare i pezzi mangiati nel "cimitero"*/
+		
 		CH.removePawn(endPosition, Players.opposite());//notifico il model
 		VIEW.removePawn(endPosition);//notifico la view
-		/*
-		if(/*è SCACCO MATTO?){
-			VIEW.setNextMove(selectedPawn, endPosition);// fa muovere la pedina nella view
-			//VIEW./*scacco matto();
-			*/
+		
 		
 		
 	}
