@@ -29,7 +29,7 @@ public class SideMenu {
 		
 		VBox sideMenu = new VBox();
 		sideMenu.setPrefWidth(Utilities.VBOX_WIDTH);
-		sideMenu.setStyle("-fx-background-color : #994C00");
+		sideMenu.setId("vertical-menu");
 		buttons = new ArrayList<>();
 		for(int i = 0 ; i < 6 ; i++){
 			Button btn = new Button();
@@ -44,7 +44,7 @@ public class SideMenu {
 		}
 	
 	sideMenu.setAlignment(Pos.CENTER);
-	scene = new Scene(sideMenu, Utilities.VBOX_WIDTH, ScreenDim.getHeight());
+	scene = new Scene(sideMenu, Utilities.VBOX_WIDTH, Utilities.BOARDSCENE_HEIGHT);
 	scene.getStylesheets().addAll(SideMenu.class.getResource("brownBoard.css").toExternalForm());
 	return sideMenu;
 	}
@@ -56,17 +56,13 @@ public class SideMenu {
 		break;
 		case 1 : { System.out.println("Gestisci i suoni..."); main.start(main.getPrimaryStage()); }
 		break;
-		case 2 : /*VictoryPanel.display("victory");*/
+		case 2 :  {System.out.println("Vai al pannello impostazioni..."); options.start(options.getPrimaryStage());}
 		break;
-		case 3 : System.out.println("Disabilita il timer...");
+		case 3 : System.out.println("Guarda le regole principali..."); rules.start(rules.getPrimaryStage());
 		break;
-		case 4 : {System.out.println("Vai al pannello impostazioni..."); options.start(options.getPrimaryStage());}
+		case 4 : System.out.println("Torna indietro di una mossa...");
 		break;
-		case 5 : System.out.println("Guarda le regole principali..."); rules.start(rules.getPrimaryStage());
-		break;
-		case 6 : System.out.println("Torna indietro di una mossa...");
-		break;
-		case 7 : System.out.println("Avanza  di una mossa...");
+		case 5 : System.out.println("Avanza  di una mossa...");
 		break;
 		default : System.out.println("D");
 		}
