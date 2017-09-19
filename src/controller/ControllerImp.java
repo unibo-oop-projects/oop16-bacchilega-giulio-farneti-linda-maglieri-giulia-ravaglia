@@ -74,7 +74,7 @@ public class ControllerImp implements Controller{
 				GL.setNextMove(selectedPawn, endPosition);//muove la pedina nel model
 				
 				if(isPawnOnLimit()){
-					changePawnWith(GL.getActualPlayer());
+					VIEW.changePawnWith();
 				}
 				
 				/*controllare che la il programma passi di qui dopo che ha sostituito il pedone*/
@@ -83,7 +83,7 @@ public class ControllerImp implements Controller{
 			}
 			
 			if(GL.isCheckMate()){
-				//VIEW.checkMate(GL.getActualPlayer());
+				VIEW.checkMate(GL.getActualPlayer());
 			}
 			changeTurn();
 		}else{
@@ -91,15 +91,15 @@ public class ControllerImp implements Controller{
 			VIEW.repaintTable();
 		}
 	}
+	
+	public void pawnPromotion(PawnTypes type){
+		GL.setPawnInLimit(selectedPawn, type, selectedPawn.getActualPosition() );
+	}
 	/*
-	public void pawnPromotion(PawnType pwt){
-		GL
+	private void chang(){
+		
 	}
 	*/
-	private void changePawnWith(){
-		//VIEW.simplePawnOnLimit();
-	}
-	
 	private boolean isPawnOnLimit(){
 		return( (selectedPawn.compare(PawnTypes.SimplePawn)) && ( ((SimplePawn)selectedPawn).checkChange() ));/* è un pedone ed è al limite*/	
 	}
