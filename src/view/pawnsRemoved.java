@@ -5,13 +5,14 @@ import java.util.List;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
-import utilities.Pawn;
-import utilities.PawnTypes;
+import model.utilities.pawns.Pawn;
+import view.ChoiceBox;
 import utilities.Players;
 
 public class pawnsRemoved {
 	
 	AnchorPane pawnsPanel;
+	private final static pawnsRemoved PAWNS_REMOVED = new pawnsRemoved();
 	
 	public void pawnsDisplay(Players player, List<Pawn> listRemoved) {
 		pawnsPanel = new AnchorPane();
@@ -22,6 +23,10 @@ public class pawnsRemoved {
 	
 	public AnchorPane getPane() {
 		return pawnsPanel;
+	}
+	
+	public static pawnsRemoved getLog() {
+		return PAWNS_REMOVED;
 	}
 	
 	
