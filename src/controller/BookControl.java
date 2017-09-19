@@ -1,8 +1,9 @@
 package controller;
-
+import view.*;
 public class BookControl implements BookControlInterface {
 	
-	private static final BookControl BOOKCONTROLL = null;
+	private static final BookControl BOOKCONTROLL = new BookControl();
+	private static final RulesBook RULESBOOK = RulesBook.getLog(); 
 	private static final int MAX_PAGE = 17;
 	private static final int MIN_PAGE = 0;
 	private int page = MIN_PAGE;
