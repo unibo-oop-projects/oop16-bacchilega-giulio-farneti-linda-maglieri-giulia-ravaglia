@@ -21,7 +21,7 @@ public class Stage1 extends Application {
 	
 		this.stage = arg0;
 		b.setCenter(b1);
-		b1.setOnAction(e -> {this.stage.close(); VictoryPanel.display("victory panel"); });
+		b1.setOnAction(e -> {this.stage.close(); c.show();});
 		
 		scene = new Scene(b, 400, 400);
 		this.stage.setScene(scene);

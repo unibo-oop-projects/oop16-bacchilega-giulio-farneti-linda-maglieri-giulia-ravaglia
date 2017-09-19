@@ -35,7 +35,7 @@ public class VictoryPanel {
 		label1.setEffect(reflection);
 		label1.setId("label1");
 		Label label2 = new Label();
-		label2.setText(winner(p));
+		label2.setText(winner(/*p*/));
 		label2.setEffect(reflection);
 		Label label3 = new Label("Won");
 		label3.setEffect(reflection);
@@ -62,12 +62,12 @@ public class VictoryPanel {
 		stage.showAndWait();
 	}
 	
-	public static String winner(Players p){
-		if(p.equals(Players.playerWhite)){
+	public static String winner(/*Players p*/){
+		/*if(p.equals(Players.playerWhite)){
 			return "White";
 		}else {
 			return "Black";
-		}
-		//return "black" ;
+		}*/
+		return "black" ;
 	}
 }

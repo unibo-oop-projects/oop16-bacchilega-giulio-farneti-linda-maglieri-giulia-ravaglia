@@ -2,6 +2,7 @@ package view;
 import java.util.ArrayList;
 import java.util.List;
 
+import controller.ControllerImp;
 import javafx.event.ActionEvent;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -18,12 +19,11 @@ import utilitiesView.Utilities;
 
 public class ChoiceBox  {
 	List<Button> buttons;
-	String imageType = "";
 	Button btn;
 	private static final int DIMENSION = 40;
 	
 	
-	public void show(){
+	public void show(Players p){
 		Stage stage = new Stage();
 		Scene scene;
 		StackPane anchor = new StackPane();
@@ -33,8 +33,9 @@ public class ChoiceBox  {
 		scene = new Scene(anchor,500,300);
 		/* inserisco i bottoni*/
 		
-		
-		String path = "/pedine/"+decodePlayer();
+		String s = p.equals(Players.playerWhite) ? "w" : "b" ;
+		String path = "/pedine/"+s;
+				
 		
 		for(int i = 0 ; i < 4 ; i++){
 			btn = new Button();
@@ -50,28 +51,40 @@ public class ChoiceBox  {
 			case 3 : btn.setGraphic(new ImageView(new Image(ChoiceBox.class.getResource(path+"_Queen.png").toExternalForm(),DIMENSION, DIMENSION, true, true)));
 				break;
 			default : btn.setGraphic(null);
+			btn.setOnAction(e -> {
+				
+				this.actionPerformed(e);
+				//ControllerImp.getLog().promotionPawn(type);
+			});
 			btn.setPrefSize(Utilities.BTN_WIDTH, Utilities.BTN_HEIGHT);
 			}
 			
 			
 			
 		}
+		
+	
 		anchor.getChildren().add(choosePawns);
 		stage.setScene(scene);
 		stage.initModality(Modality.WINDOW_MODAL);
 		stage.showAndWait();
 	}
 	
-		public char decodePlayer(/*Players p*/){
-			//char type;
-			/*if(p.equals(Players.playerWhite)){
-				
-				return 'w';
-			} else{
-				
-				return 'b';
-			}*/
-			
-			return 'b';
+	public PawnTypes actionPerformed(ActionEvent e){
+		int idx = buttons.indexOf(e.getSource());
+		switch(idx){
+		case 0 : ControllerImp.getLog().promotionPawn(PawnTypes.Rook);
+			break;
+		case 1 : ControllerImp.getLog().promotionPawn(PawnTypes.Knight);
+			break;
+		case 2: ControllerImp.getLog().promotionPawn(PawnTypes.Bishop);
+			break;
+		case 3 : ControllerImp.getLog().promotionPawn(PawnTypes.Queen);
+			break;
+			default : break;
 		}
+		
+	}
+		
+		
 }

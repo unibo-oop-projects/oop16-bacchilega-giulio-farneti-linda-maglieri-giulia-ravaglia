@@ -1,11 +1,10 @@
 package view;
 import javafx.application.Application;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
+import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
-import utilitiesView.Utilities;
 import utilitiesView.ScreenDimension.ScreenDim;
 
 public class BoardLayout extends Application {
@@ -14,26 +13,32 @@ public class BoardLayout extends Application {
 	/* principal panel*/
 	BorderPane b = new BorderPane();
 	private static Chess C = Chess.getLog(); 
+	Label turn = new Label();
 	//private pawnsRemoved removedBox = new pawnsRemoved();
 	
 	SideMenu verticalBox;
 	@Override
-	public void start(Stage arg0) throws Exception {
+	public void start(Stage arg0) /*throws Exception*/ {
 		this.stage = arg0;
 		stage.setTitle("CHESSBOARD");
 		verticalBox = new SideMenu();
 		
-		/*ImageView iv = new ImageView(new Image(BoardLayout.class.getResource("/Menu/wallpaper.jpg").toExternalForm()));
-		iv.setFitWidth(ScreenDim.getWidth());
-		iv.setFitHeight(ScreenDim.getHeight());
-		iv.setId("background-image");
-		b.getChildren().add(iv);*/
-		
 		b.setRight(verticalBox.display("sideMenu")) ;
-		b.setTop(TopBox.display("top"));
-		b.setCenter(C.display("ciao"));
+		try {
+			b.setTop(TopBox.display("top"));
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		try {
+			b.setCenter(C.display("ciao"));
+		} catch (Exception e) {
+			
+			e.printStackTrace();
+		}
+		turn.setAlignment(Pos.BOTTOM_LEFT);
+		turn.setText("Player "+C.actualTurn(p));
+		b.setBottom(turn);
 		//b.setLeft(removedBox.getPane());
-		//b.setBottom(BottomBox.display("bottom"));
 		scene = new Scene(b, ScreenDim.getWidth(), ScreenDim.getHeight());
 		scene.getStylesheets().addAll(BoardLayout.class.getResource("brownBoard.css").toExternalForm());
 		stage.setScene(scene);

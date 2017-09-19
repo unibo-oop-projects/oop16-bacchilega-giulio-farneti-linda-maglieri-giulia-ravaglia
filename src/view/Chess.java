@@ -33,6 +33,7 @@ public class Chess  {
 	Map<Button,Pair<Integer,Integer>> button;
 	private ChoiceBox choice = new ChoiceBox();
 	private final static ControllerImp C = ControllerImp.getLog();
+	Players actualPlayer = null;
 
 	
 
@@ -163,13 +164,31 @@ public class Chess  {
 	}
 	
 	/* scacco matto*/
-	public void checkMate(){
+	public void checkMate(Players p){
 		VictoryPanel.display("Victory Panel");
 	}
 	
 	/* mostra il pannello per scegliere una nuova pedina*/
-	public void promotionPawn(){
-		choice.show();
+	public void changePawnWith(){
+		choice.show(this.actualPlayer);
+	}
+	
+	public String actualTurn(Players p){
+		if(p.equals(Players.playerWhite)){
+			this.actualPlayer = p;
+			return  "White";
+		
+		}else{
+			this.actualPlayer = p;
+			return "Black";
+		}
+		//return "White";
+	}
+	
+	public Players getActualPlayer(){
+		
+		return this.actualPlayer;
+		
 	}
 	
 	public static Chess getLog(){
