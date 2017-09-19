@@ -1,7 +1,7 @@
 #button {
 	
 	-fx-background-color : "#994C00";
-	/*-fx-opacity: 0.2 ;*/
+	
 	
 }
 
@@ -11,7 +11,8 @@
 }
 
 .root {
-	-fx-background-image: url("/Menu/wallpaper.jpg");
+	-fx-background-image: url("/Menu/wallpaper2.jpg");
+	
 }
 
 #dark-chess-button {

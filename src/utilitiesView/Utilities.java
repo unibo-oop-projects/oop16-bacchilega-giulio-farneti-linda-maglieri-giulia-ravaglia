@@ -6,8 +6,8 @@ public final class Utilities {
 	public static final double BOARDSCENE_HEIGHT = 650;
 	public static final double NUMBER_OF_TILE = 8;
 
-	public static final double WIDTH_CHESSBOARD = 500;
-	public static final double HEIGHT_CHESSBOARD = 500;
+	public static final double WIDTH_CHESSBOARD = 600;
+	public static final double HEIGHT_CHESSBOARD = 600;
 	
 	public static final double WIDTH_TILE = (WIDTH_CHESSBOARD / NUMBER_OF_TILE);
 	public static final double HEIGHT_TILE = (HEIGHT_CHESSBOARD / NUMBER_OF_TILE);

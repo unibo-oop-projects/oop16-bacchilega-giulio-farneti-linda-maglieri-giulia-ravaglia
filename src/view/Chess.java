@@ -28,7 +28,7 @@ import utilitiesView.Utilities;
 public class Chess  {
 	
 	private static Chess chess = new Chess();
-	private final static int DIMENSION = 45;
+	private final static int DIMENSION = 55;
 	Map<Pair<Integer,Integer>, Button> coordinateMap;
 	Map<Button,Pair<Integer,Integer>> button;
 	private ChoiceBox choice = new ChoiceBox();
