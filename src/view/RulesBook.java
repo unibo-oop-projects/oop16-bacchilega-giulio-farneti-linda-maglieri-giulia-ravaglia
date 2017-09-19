@@ -82,32 +82,34 @@ public class RulesBook extends Application {
 		    		capterName = "Capter3_2";
 		    		break;
 		    	case 13:
-		    		capterName = "Capter3_3";
-		    		break;
-		    	case 14:
 		    		capterName = "Capter4";
 		    		break;
-		    	case 15:
+		    	case 14:
 		    		capterName = "Capter5";
 		    		break;
-		    	case 16:
+		    	case 15:
 		    		capterName = "Capter5_2";
 		    		break;
-		    	case 17: 
+		    	case 16:
 		    		capterName = "Capter6_2";
 		    		break;
-		    	case 18:
+		    	case 17: 
 		    		capterName = "Capter6_3";
 		    		break;
 	    	}
 	    	
 	    	System.out.println("Prova apertura capitolo " + capterName);
 	    	
-	    	RulesBook.getLog().root = (AnchorPane)FXMLLoader.load(getClass().getResource(capterName + ".fxml"));
-	    	RulesBook.getLog().scene = new Scene(RulesBook.getLog().root);
-	    	Stage primaryStage = new Stage();
-	    	primaryStage.setScene(RulesBook.getLog().scene);
-	    	primaryStage.show();
+	    	try {
+	    		RulesBook.getLog().root = (AnchorPane)FXMLLoader.load(getClass().getResource(capterName + ".fxml"));
+	    	    RulesBook.getLog().scene = new Scene(RulesBook.getLog().root);
+	    	    Stage primaryStage = new Stage();
+	    	    primaryStage.setScene(RulesBook.getLog().scene);
+	    	    primaryStage.show();
+	    	} catch (Exception e) {
+	    		e.printStackTrace();
+	    	}
+	    	
 	    }
 	
 }
