@@ -34,7 +34,7 @@ public class ChoiceBox  {
 		/* inserisco i bottoni*/
 		
 		String s = p.equals(Players.playerWhite) ? "w" : "b" ;
-		String path = "/pedine/"+s;
+		String path = "/Pawn/Standard/"+s;
 				
 		
 		for(int i = 0 ; i < 4 ; i++){
@@ -51,14 +51,14 @@ public class ChoiceBox  {
 			case 3 : btn.setGraphic(new ImageView(new Image(ChoiceBox.class.getResource(path+"_Queen.png").toExternalForm(),DIMENSION, DIMENSION, true, true)));
 				break;
 			default : btn.setGraphic(null);
+			
+			btn.setPrefSize(Utilities.BTN_WIDTH, Utilities.BTN_HEIGHT);
+			}
 			btn.setOnAction(e -> {
 				
 				this.actionPerformed(e);
 				//ControllerImp.getLog().promotionPawn(type);
 			});
-			btn.setPrefSize(Utilities.BTN_WIDTH, Utilities.BTN_HEIGHT);
-			}
-			
 			
 			
 		}
@@ -73,13 +73,13 @@ public class ChoiceBox  {
 	public PawnTypes actionPerformed(ActionEvent e){
 		int idx = buttons.indexOf(e.getSource());
 		switch(idx){
-		case 0 : ControllerImp.getLog().promotionPawn(PawnTypes.Rook);
+		case 0 : ControllerImp.getLog().pawnPromotion(PawnTypes.Rook);
 			break;
-		case 1 : ControllerImp.getLog().promotionPawn(PawnTypes.Knight);
+		case 1 : ControllerImp.getLog().pawnPromotion(PawnTypes.Knight);
 			break;
-		case 2: ControllerImp.getLog().promotionPawn(PawnTypes.Bishop);
+		case 2: ControllerImp.getLog().pawnPromotion(PawnTypes.Bishop);
 			break;
-		case 3 : ControllerImp.getLog().promotionPawn(PawnTypes.Queen);
+		case 3 : ControllerImp.getLog().pawnPromotion(PawnTypes.Queen);
 			break;
 			default : break;
 		}
