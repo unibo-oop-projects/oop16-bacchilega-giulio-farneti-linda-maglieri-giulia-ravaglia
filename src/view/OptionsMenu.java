@@ -17,10 +17,14 @@ import javafx.scene.text.Text;
 // manca la scelta di scacchiera e pedine
 
 public class OptionsMenu extends Application {
+	
+	Stage stage;
+	
 	@Override
 	public void start(Stage primaryStage) {
-		primaryStage.setTitle("CheckMate!");
-		primaryStage.getIcons().add(new Image(getClass().getResourceAsStream("/Menu/chessIcon.png")));
+		stage = primaryStage;
+		stage.setTitle("CheckMate!");
+		stage.getIcons().add(new Image(getClass().getResourceAsStream("/Menu/chessIcon.png")));
 		
 		GridPane gridExt = new GridPane();
 		GridPane gridInt = new GridPane();
@@ -70,11 +74,15 @@ public class OptionsMenu extends Application {
 		});
 		
 		Scene scene = new Scene(gridExt, 900, 550);
-		primaryStage.setScene(scene);
+		stage.setScene(scene);
 		
 		scene.getStylesheets().add(MainMenu.class.getResource("InitialMenu.css").toExternalForm());
 		
-		primaryStage.show();
+		stage.show();
+	}
+	
+	public Stage getPrimaryStage() {
+		return stage;
 	}
 	
 	public static void main(String[] args) {
