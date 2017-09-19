@@ -74,7 +74,7 @@ public class ControllerImp implements Controller{
 				GL.setNextMove(selectedPawn, endPosition);//muove la pedina nel model
 				
 				if(isPawnOnLimit()){
-					changePawnWith();
+					changePawnWith(GL.getActualPlayer());
 				}
 				
 				/*controllare che la il programma passi di qui dopo che ha sostituito il pedone*/
@@ -155,7 +155,7 @@ public class ControllerImp implements Controller{
 		}
 
 		GL.changePlayer();
-		//VIEW.changePlayer(GL.getActualPlayer());
+		VIEW.actualTurn(GL.getActualPlayer());
 		
 		VIEW.showThreatenedPawns(CH.threatenedPawnsInCoordinates());
 		
