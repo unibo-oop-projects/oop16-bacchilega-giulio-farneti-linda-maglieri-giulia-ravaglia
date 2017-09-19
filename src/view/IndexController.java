@@ -44,7 +44,7 @@ public class IndexController {
 	    	});
 	    }
         
-        for (int i = 0; i < 15; i++) {
+        for (int i = 0; i < 14; i++) {
         	assert "b"+i != null : "fx:id=\"b" + i + "\" was not injected check your FXML file 'Index.fxml'.";
         }
     }

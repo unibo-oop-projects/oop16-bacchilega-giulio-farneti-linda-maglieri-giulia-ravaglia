@@ -36,15 +36,7 @@
                               <Cursor fx:constant="HAND" />
                            </cursor>
                         </Button>
-                        <Button fx:id="b14" alignment="BOTTOM_LEFT" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onAction="#doSetPage" prefHeight="41.0" prefWidth="351.0" style="-fx-background-color: transparent;" text="3.2 How to do &quot;en passant&quot; in Chess">
-                           <font>
-                              <Font name="Kristen ITC" size="18.0" />
-                           </font>
-                           <cursor>
-                              <Cursor fx:constant="HAND" />
-                           </cursor>
-                        </Button>
-                        <Button fx:id="b15" alignment="BOTTOM_LEFT" layoutX="10.0" layoutY="51.0" mnemonicParsing="false" onAction="#doSetPage" prefHeight="41.0" prefWidth="347.0" style="-fx-background-color: transparent;" text="3.3 How to Castle in Chess">
+                        <Button fx:id="b15" alignment="BOTTOM_LEFT" layoutX="10.0" layoutY="51.0" mnemonicParsing="false" onAction="#doSetPage" prefHeight="41.0" prefWidth="347.0" style="-fx-background-color: transparent;" text="3.2 How to Castle in Chess">
                            <font>
                               <Font name="Kristen ITC" size="18.0" />
                            </font>
