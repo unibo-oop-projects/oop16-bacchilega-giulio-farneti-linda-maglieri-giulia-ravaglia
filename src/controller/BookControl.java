@@ -9,32 +9,47 @@ public class BookControl implements BookControlInterface {
 	private int page = MIN_PAGE;
 	
 	private BookControl(){}
-	
+	/*TOGLIERE I TRY CATCH*/
 	
 	public void nextPage(){
 		if(this.page>=17){		
 		}else{
 			this.page++;
-			RULESBOOK.openCapter(this.page);
+			try {
+				RULESBOOK.openCapter(this.page);
+			} catch (Exception e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
 		}
 	}
 	
-	public void previousPage(){
+	public void previousPage(){ 
 		if(this.page<=1){		
 		}else{
 			this.page--;
-			RULESBOOK.openCapter(this.page);
+			try {
+				RULESBOOK.openCapter(this.page);
+			} catch (Exception e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
 		}
 	}
 	
 	public void setPage(int p){
 		this.page=p;
-		RULESBOOK.openCapter(this.page);
+		try {
+			RULESBOOK.openCapter(this.page);
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 	}
 	
 	
 	
-	public BookControl getLog(){
+	public static BookControl getLog(){
 		return BOOKCONTROLL;
 	}
 }
