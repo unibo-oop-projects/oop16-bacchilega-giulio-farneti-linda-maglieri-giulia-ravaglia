@@ -36,7 +36,7 @@ public class RulesBookAction {
     @FXML
     void doButtonNext(ActionEvent event) {
     	System.out.println("Next page");
-    	BookControl.getLog().nextPage();	
+    	BookControl.getLog().nextPage();
     }
     
     @FXML
