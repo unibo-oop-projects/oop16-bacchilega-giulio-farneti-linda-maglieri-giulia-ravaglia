@@ -116,7 +116,7 @@ public final class Chessboard implements ChessboardModel {
 
     @Override
     public Set<Pair<Integer, Integer>> threatenedPawnsInCoordinates() {
-        Set<Pair<Integer, Integer>> set = this.threatenedCoordinates(Players.playerWhite);
+        Set<Pair<Integer, Integer>> set = this.threatenedCoordinates(Players.opposite());
         return set.stream()
                 .filter(x-> !this.isEmpty(x))
                 .filter(y-> this.getPawnByCoordinate(y).compare(GL.getActualPlayer()))
