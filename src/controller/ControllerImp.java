@@ -28,7 +28,7 @@ public class ControllerImp implements Controller{
 			
 	private ControllerImp(){
 		GL.setKingObservers();
-		gameStart();
+		//gameStart();
 	}
 	
 	
@@ -49,6 +49,7 @@ public class ControllerImp implements Controller{
 					this.selectedPawn=CH.getPawnByCoordinate(hit); /*lo seleziono*/
 					
 					getPossibleMoves(hit); /*ritorno le mosse possibili*/
+					//System.out.println(this.possibleMoves);
 					VIEW.showAllowedMoves(this.possibleMoves); /*fa mostrare alla view le mosse possibili*/
 				}
 			}else{ /*la caselle non contiene un pezzo*/
@@ -68,14 +69,19 @@ public class ControllerImp implements Controller{
 					eatPawn(endPosition);	
 				}
 			}
+			VIEW.setNextMove(selectedPawn, selectedPawn.getActualPosition() , endPosition);// fa muovere la pedina nella view
+			VIEW.repaintTable();
 			GL.setNextMove(selectedPawn, endPosition);//muove la pedina nel model
 			
-			VIEW.setNextMove(selectedPawn, selectedPawn.getActualPosition() , endPosition);// fa muovere la pedina nella view
+			
 			
 			if(GL.isCheckMate()){
 				//VIEW.checkMate();
 			}
 			changeTurn();
+		}else{
+			selectedPawn=null;
+			VIEW.repaintTable();
 		}
 	}
 	private void castling(){
@@ -132,8 +138,7 @@ public class ControllerImp implements Controller{
 		
 		VIEW.showThreatenedPawns(CH.threatenedPawnsInCoordinates());
 		
-		this.selectedPawn = null;
-		
+		this.selectedPawn = null;	
 	}
 	
 	private boolean canMove(Pair<Integer,Integer> startPosition , Pair<Integer,Integer> endPosition){
