@@ -36,7 +36,7 @@ public class SideMenu {
 			buttons.add(btn);
 			btn.setPrefSize(Utilities.BTN_WIDTH, Utilities.BTN_HEIGHT);
 			btn.setId("button");
-			 iv = new ImageView(new Image(BoardLayout.class.getResource("/image/"+String.valueOf(i)+".png").toExternalForm()));
+			 iv = new ImageView(new Image(SideMenu.class.getResource("/image/"+String.valueOf(i)+".png").toExternalForm()));
 			this.buttons.get(i).setGraphic(iv);
 			sideMenu.getChildren().add(btn);
 			btn.setOnAction(e -> this.actionPerformed(e));
@@ -45,7 +45,7 @@ public class SideMenu {
 	
 	sideMenu.setAlignment(Pos.CENTER);
 	scene = new Scene(sideMenu, Utilities.VBOX_WIDTH, Utilities.BOARDSCENE_HEIGHT);
-	scene.getStylesheets().addAll(BoardLayout.class.getResource("brownBoard.css").toExternalForm());
+	scene.getStylesheets().addAll(SideMenu.class.getResource("brownBoard.css").toExternalForm());
 	return sideMenu;
 	}
 	
