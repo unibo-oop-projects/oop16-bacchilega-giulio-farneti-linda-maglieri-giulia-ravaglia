@@ -11,6 +11,7 @@ import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 import utilitiesView.ScreenDimension.ScreenDim;
 import utilitiesView.Utilities;
 
@@ -18,12 +19,14 @@ public class SideMenu {
 	List<Button> buttons;
 	ImageView iv ;
 	Scene scene;
-	/* create object OptionsMenu*/
-	OptionsMenu options = new OptionsMenu();
 	/* create object RulesBook*/
 	RulesBook rules = new RulesBook();
+	Stage newStage2 = new Stage();
 	/* create object MainMenu*/
 	MainMenu main = new MainMenu();
+	Stage newStage = new Stage();
+	OptionsMenu options = new OptionsMenu();
+	Stage newStage1 = new Stage();
 	
 	public Node display(String title) {
 		
@@ -45,7 +48,7 @@ public class SideMenu {
 	
 	sideMenu.setAlignment(Pos.CENTER);
 	scene = new Scene(sideMenu, Utilities.VBOX_WIDTH, Utilities.BOARDSCENE_HEIGHT);
-	scene.getStylesheets().addAll(SideMenu.class.getResource("brownBoard.css").toExternalForm());
+	scene.getStylesheets().addAll(SideMenu.class.getResource(OptionsMenu.getLog().boardChoice()+"Board.css").toExternalForm());
 	return sideMenu;
 	}
 	
@@ -54,17 +57,17 @@ public class SideMenu {
 		switch(idx) {
 		case 0: System.out.println("Gestisci suoni");
 		break;
-		case 1 : { System.out.println("Gestisci i suoni..."); main.start(main.getPrimaryStage()); }
+		case 1 :  main.start(newStage); 
 		break;
-		case 2 :  {System.out.println("Vai al pannello impostazioni...");/* OptionsGame.start();*/}
+		case 2 : options.start(newStage1);
 		break;
-		case 3 : System.out.println("Guarda le regole principali..."); /*rules.start(rules.getPrimaryStage())*/;
+		case 3 :  rules.start(newStage2);
 		break;
-		case 4 : System.out.println("Torna indietro di una mossa...");
+		case 4 : undoMove();
 		break;
-		case 5 : System.out.println("Avanza  di una mossa...");
+		case 5 : redoMove();
 		break;
-		default : System.out.println("D");
+		default : break;
 		}
 }
 	public void menuDecorator(Button btn){

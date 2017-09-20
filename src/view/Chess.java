@@ -85,7 +85,7 @@ public class Chess  {
 		g.setAlignment(Pos.CENTER);
 		s.getChildren().add(g);
 		scene = new Scene(s,Utilities.WIDTH_CHESSBOARD, Utilities.HEIGHT_CHESSBOARD);
-		scene.getStylesheets().addAll(BoardLayout.class.getResource("brownBoard.css").toExternalForm());
+		scene.getStylesheets().addAll(BoardLayout.class.getResource(OptionsMenu.getLog().boardChoice()+"Board.css").toExternalForm());
 		this.setPawn();
 		//stage.setScene(scene);
 		//stage.show();
@@ -127,8 +127,8 @@ public class Chess  {
 	
 	private ImageView getGraphic(Players p, PawnTypes type ){
 		String s = p.equals(Players.playerWhite) ? "w_"+type+".png" : "b_"+type+".png"; 
-		String path = "/Pawns/Standard/"+s;
-		ImageView iv = new ImageView(new Image(Chess.class.getResource(path).toExternalForm()));
+		
+		ImageView iv = new ImageView(new Image(Chess.class.getResource(OptionsMenu.getLog().pawnChoice()+s).toExternalForm()));
 		iv.setFitWidth(DIMENSION);
 		iv.setFitHeight(DIMENSION);
 		return iv;

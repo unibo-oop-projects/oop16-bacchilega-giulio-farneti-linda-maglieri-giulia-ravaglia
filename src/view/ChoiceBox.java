@@ -34,7 +34,7 @@ public class ChoiceBox  {
 		/* inserisco i bottoni*/
 		
 		String s = p.equals(Players.playerWhite) ? "w" : "b" ;
-		String path = "/Pawns/Standard/"+s;
+		String path =OptionsMenu.getLog().boardChoice()+"Board.css"+s;
 				
 		
 		for(int i = 0 ; i < 4 ; i++){

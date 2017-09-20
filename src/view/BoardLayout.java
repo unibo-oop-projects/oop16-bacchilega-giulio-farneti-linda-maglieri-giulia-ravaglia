@@ -46,7 +46,7 @@ public class BoardLayout extends Application {
 		turn.setAlignment(Pos.TOP_LEFT);
 		//b.setLeft(PawnsRemoved.getLog().getPane());
 		scene = new Scene(b, ScreenDim.getWidth(), ScreenDim.getHeight());
-		scene.getStylesheets().addAll(BoardLayout.class.getResource("brownBoard.css").toExternalForm());
+		scene.getStylesheets().addAll(BoardLayout.class.getResource(OptionsMenu.getLog().boardChoice()+"Board.css").toExternalForm());
 		stage.setScene(scene);
 		stage.setResizable(false);
 		stage.show();
