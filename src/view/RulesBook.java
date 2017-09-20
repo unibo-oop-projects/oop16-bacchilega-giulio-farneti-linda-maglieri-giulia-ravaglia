@@ -13,7 +13,7 @@ public class RulesBook extends Application {
 	public Stage stage;
 	
 	
-	private static final RulesBook RULESBOOK = new RulesBook();
+	private static RulesBook RULESBOOK;
 
 	public void start(Stage primaryStage) {
 		this.stage = primaryStage;
@@ -30,6 +30,9 @@ public class RulesBook extends Application {
 	}
 	
 	public static RulesBook getLog() {
+		if (RULESBOOK == null) {
+			RULESBOOK = new RulesBook();
+		}
 		return RULESBOOK;
 	}
 	

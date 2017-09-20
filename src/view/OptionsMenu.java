@@ -26,6 +26,8 @@ public class OptionsMenu extends Application {
 	RadioButton brownChoice;
 	RadioButton blackChoice;
 	
+	private static OptionsMenu OPTIONSMENU;
+	
 	@Override
 	public void start(Stage primaryStage) {
 		stage = primaryStage;
@@ -132,6 +134,13 @@ public class OptionsMenu extends Application {
 		scene.getStylesheets().add(MainMenu.class.getResource("InitialMenu.css").toExternalForm());
 		
 		primaryStage.show();
+	}
+	
+	public static OptionsMenu getLog() {
+		if (OPTIONSMENU == null) {
+			OPTIONSMENU = new OptionsMenu();
+		}
+		return OPTIONSMENU;
 	}
 	
 	public String pawnsChoice() {
