@@ -21,10 +21,10 @@ import javafx.scene.text.Text;
 public class OptionsMenu extends Application {
 	
 	Stage stage;
-	RadioButton standardChoice;
-	RadioButton shadowChoice;
-	RadioButton brownChoice;
-	RadioButton blackChoice;
+	RadioButton standardChoice = new RadioButton();
+	RadioButton shadowChoice = new RadioButton();
+	RadioButton brownChoice = new RadioButton();
+	RadioButton blackChoice = new RadioButton();
 	
 	private static OptionsMenu OPTIONSMENU;
 	
@@ -75,30 +75,7 @@ public class OptionsMenu extends Application {
 		cbSounds.setSelected(false);
 		gridOptions.add(cbSounds, 1, 3);
 		
-		Button home = new Button();
-		home.setGraphic(new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Menu/home.png"), 40, 40, true, true)));
-		gridBase.add(home, 1, 0);
-		home.setOnAction(new EventHandler<ActionEvent> () {
-			public void handle(ActionEvent e) {
-				if (cbTimer.isSelected()) {
-					ControllerImp.getLog().timeCheck();
-				}
-				if (cbMoves.isSelected()) {
-					ControllerImp.getLog().movesCheck();
-				}
-				if (cbThreat.isSelected()) {
-					ControllerImp.getLog().threatCheck();
-				}
-				if (cbSounds.isSelected()) {
-					ControllerImp.getLog().soundsCheck();
-				}
-				pawnsChoice();
-				boardChoice();
-				MainMenu mainMenuInterface = new MainMenu();
-				mainMenuInterface.start(primaryStage);
-			}
-			
-		});
+	
 		
 		
 		final ToggleGroup pawnsGroup = new ToggleGroup();
@@ -127,6 +104,31 @@ public class OptionsMenu extends Application {
 		blackChoice = new RadioButton();
 		gridBoards.add(blackChoice, 1, 1);
 		blackChoice.setToggleGroup(boardsGroup);
+		
+		Button home = new Button();
+		home.setGraphic(new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Menu/home.png"), 40, 40, true, true)));
+		gridBase.add(home, 1, 0);
+		home.setOnAction(new EventHandler<ActionEvent> () {
+			public void handle(ActionEvent e) {
+				if (cbTimer.isSelected()) {
+					ControllerImp.getLog().timeCheck();
+				}
+				if (cbMoves.isSelected()) {
+					ControllerImp.getLog().movesCheck();
+				}
+				if (cbThreat.isSelected()) {
+					ControllerImp.getLog().threatCheck();
+				}
+				if (cbSounds.isSelected()) {
+					ControllerImp.getLog().soundsCheck();
+				}
+				pawnsChoice();
+				boardChoice();
+				MainMenu mainMenuInterface = new MainMenu();
+				mainMenuInterface.start(primaryStage);
+			}
+			
+		});
 		
 		Scene scene = new Scene(gridBase, 900, 550);
 		stage.setScene(scene);

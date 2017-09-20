@@ -1,6 +1,7 @@
 package view;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 import javafx.event.ActionEvent;
@@ -21,12 +22,10 @@ public class SideMenu {
 	Scene scene;
 	/* create object RulesBook*/
 	RulesBook rules = new RulesBook();
-	Stage newStage2 = new Stage();
 	/* create object MainMenu*/
 	MainMenu main = new MainMenu();
-	Stage newStage = new Stage();
-	OptionsMenu options = new OptionsMenu();
-	Stage newStage1 = new Stage();
+OptionsGame options = new OptionsGame();
+	
 	
 	public Node display(String title) {
 		
@@ -46,10 +45,10 @@ public class SideMenu {
 			this.menuDecorator(btn);
 		}
 	
-	sideMenu.setAlignment(Pos.CENTER);
-	scene = new Scene(sideMenu, Utilities.VBOX_WIDTH, Utilities.BOARDSCENE_HEIGHT);
-	scene.getStylesheets().addAll(SideMenu.class.getResource(OptionsMenu.getLog().boardChoice()+"Board.css").toExternalForm());
-	return sideMenu;
+		sideMenu.setAlignment(Pos.CENTER);
+		scene = new Scene(sideMenu, Utilities.VBOX_WIDTH, Utilities.BOARDSCENE_HEIGHT);
+		scene.getStylesheets().addAll(this.getClass().getResource(/*OptionsMenu.getLog().boardChoice()*/  "blackBoard.css").toExternalForm());
+		return sideMenu;
 	}
 	
 	public void actionPerformed(ActionEvent e){
@@ -57,11 +56,11 @@ public class SideMenu {
 		switch(idx) {
 		case 0: System.out.println("Gestisci suoni");
 		break;
-		case 1 :  main.start(newStage); 
+		case 1 :  main.start(new Stage()); 
 		break;
-		case 2 : options.start(newStage1);
+		case 2 : options.start(new Stage());
 		break;
-		case 3 :  rules.start(newStage2);
+		case 3 :  rules.start(new Stage());
 		break;
 		case 4 : undoMove();
 		break;
