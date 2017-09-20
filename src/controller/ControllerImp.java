@@ -3,6 +3,7 @@ package controller;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -24,8 +25,11 @@ public class ControllerImp implements Controller{
 	private static final Chess VIEW = Chess.getLog();
 	private Set<Pair<Integer,Integer>> possibleMoves;
 	private Map<Players,List<Pawn>> eatenPawn = new HashMap<>();
+	private List<Map<Players , Pair<List<Pawn>,List<Pawn>> > > imm = new LinkedList<>(); //in each position in this list there is a map that rappresent the image of the game at
+	//the game for each player in each turn. there are 2 list for each Player, the first rapresent his Pawn on chessboard and the second list rapresent his eaten Pawn
 	private Pawn selectedPawn ;
 	private Castling type;
+	private int turno=0;
 			
 	private ControllerImp(){
 		GL.setKingObservers();
@@ -38,7 +42,7 @@ public class ControllerImp implements Controller{
 	}
 	
 	public void onChessboardHit(Pair<Integer,Integer> hit){
-		if( isSelectedPawn()/* && (CH.isEmpty(hit)*/ ){ /*se un pezzo viene selezionato e il secondo non è del giocatore attuale*/
+		if(isSelectedPawn()){ /*se un pezzo viene selezionato e il secondo non è del giocatore attuale*/
 			
 			move(hit); /* SE UN pezzo era selezionato e ne ho scelto uno non mio o una casella vuota*/
 		
@@ -73,10 +77,10 @@ public class ControllerImp implements Controller{
 				VIEW.repaintTable();
 				GL.setNextMove(selectedPawn, endPosition);//muove la pedina nel model
 				
-				if(isPawnOnLimit()){
+				/*if(isPawnOnLimit()){
 					VIEW.changePawnWith();
 				}
-				
+				*/
 				/*controllare che la il programma passi di qui dopo che ha sostituito il pedone*/
 						
 						
@@ -101,7 +105,13 @@ public class ControllerImp implements Controller{
 	}
 	*/
 	private boolean isPawnOnLimit(){
-		return( (selectedPawn.compare(PawnTypes.SimplePawn)) && ( ((SimplePawn)selectedPawn).checkChange() ));/* è un pedone ed è al limite*/	
+		if (selectedPawn.compare(PawnTypes.SimplePawn)){
+			if (((SimplePawn)selectedPawn).checkChange() ){
+				return true;
+			}
+		}
+		return false;
+		
 	}
 	
 	private void castling(Pair<Integer,Integer> endPosition){
@@ -150,11 +160,15 @@ public class ControllerImp implements Controller{
 
 	
 	private void changeTurn(){
+		imm.add( (Map<Players, Pair<List<Pawn>, List<Pawn>>>) new HashMap().put( GL.getActualPlayer() , new Pair( CH.getMapOfPlayers().get(GL.getActualPlayer()) , eatenPawn.get(GL.getActualPlayer()) ) ) ) ;
+		
 		if(GL.isOppositePlayerUnderCheck()){
 			/*VIEW.sottoscacco();*/
 		}
 
 		GL.changePlayer();
+		imm.get(turno).put(Players.opposite(), new Pair(CH.getMapOfPlayers().get(GL.getActualPlayer()) , eatenPawn.get(GL.getActualPlayer()) ) ) ) ;
+		turno++;
 		VIEW.actualTurn(GL.getActualPlayer());
 		
 		VIEW.showThreatenedPawns(CH.threatenedPawnsInCoordinates());
