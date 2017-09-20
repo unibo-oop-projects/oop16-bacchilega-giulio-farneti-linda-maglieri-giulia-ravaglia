@@ -133,7 +133,7 @@ public class ControllerImp implements Controller{
 		}
 		
 		VIEW.setPawnsIntoChessBoard(pawnOnChessboard);
-		PawnsRemoved.getLog().pawnsDisplay(pawnEaten);
+		//PawnsRemoved.getLog().pawnsDisplay(pawnEaten);
 		
 		
 	}
@@ -183,7 +183,7 @@ public class ControllerImp implements Controller{
 		l.add(eaten);
 		eatenPawn.put(Players.opposite(),l); /*aggiungo il pezzo mangiato nella lista dei pezzi mangiati*/
 		
-		PawnsRemoved.getLog().pawnsDisplay(eatenPawn);
+		//PawnsRemoved.getLog().pawnsDisplay(eatenPawn);
 		
 		CH.removePawn(endPosition, Players.opposite());//notifico il model
 		VIEW.removePawn(endPosition);//notifico la view
