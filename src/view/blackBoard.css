@@ -24,8 +24,7 @@
 }
 
 #button-listener {
-	-fx-background-color : linear-gradient(#000099 , #000066);
-	/*-fx-border-width: 1.5;*/
+	-fx-background-color : linear-gradient(#FFFF66 , #331900);
 	-fx-background-radius: 50 ;
 	-fx-border-radius: 50;
 	-fx-border-color: "#000000";

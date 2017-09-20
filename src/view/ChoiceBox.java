@@ -22,7 +22,7 @@ public class ChoiceBox  {
 	List<Button> buttons;
 	Button btn;
 	private static final int DIMENSION = 40;
-	public  void show(){
+	public  void show(Players p){
 		
 		Stage stage = new Stage();
 		Scene scene;
@@ -57,7 +57,6 @@ public class ChoiceBox  {
 			btn.setOnAction(e -> {
 				
 				this.actionPerformed(e);
-				ControllerImp.getLog().promotionPawn(type);
 				stage.close();
 				
 			});

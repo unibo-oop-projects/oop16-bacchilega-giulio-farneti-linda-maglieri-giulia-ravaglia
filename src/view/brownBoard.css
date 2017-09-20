@@ -1,30 +1,31 @@
-#button {
-	
-	-fx-background-color : "#994C00";
-	-fx-opacity: 0.2 ;
-	
-}
-
-#light-chess-button {
-	-fx-background-color : "#FFFF99";
-	
-}
-
 .root {
 	-fx-background-image: url("/Menu/wallpaper2.jpg");
+	
+}
+#button {
+	
+	-fx-background-color : "#994C00" ;
+	/*-fx-opacity: 0.2 ;*/
+	
+}
+#light-chess-button {
+	-fx-background-color : "#FFFFCC";
+	
 }
 
 #dark-chess-button {
-	-fx-background-color : "#331900";
-	-fx-background-image : trasparent ;
-}
-
-#vertical-menu {
 	-fx-background-color : "#994C00";
 }
 
+#vertical-menu {
+	-fx-background-color : "#994C00" ;
+	-fx-background-image: none ;
+	
+}
+
 #button-listener {
-	-fx-background-color : linear-gradient(#994C00 , #FFFF66);
+	
+	-fx-background-color : linear-gradient(#FFFF99 , 331900);
 	/*-fx-border-width: 1.5;*/
 	-fx-background-radius: 50 ;
 	-fx-border-radius: 50;
@@ -32,6 +33,7 @@
 	
 	
 }
+
 .label {
 	-fx-font-size: 30px;
 	-fx-font-family: "Kristen ITC";
@@ -39,18 +41,14 @@
 	-fx-font-weight: bold;
 }
 
-#stack {
-	-fx-background-color : "#330000";
-	-fx-border-color: "#"
-}
-
-
-
 #button-allowedMoves{
 	-fx-background-color : "#66FF66";
-	
+	-fx-border-color : "#003300" ;
+	-fx-border-width : 0.3 ;
 }
 
 #button-threatenedPawns {
 	-fx-background-color : "#D21313";
+	-fx-border-color : "#660000" ;
+	-fx-border-width : 0.3 ;
 }

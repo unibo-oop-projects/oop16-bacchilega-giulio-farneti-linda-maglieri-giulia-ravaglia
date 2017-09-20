@@ -5,6 +5,7 @@ import javafx.application.Application.*;
 import view.BoardLayout;
 
 public class MainApplication {
+	
 	public MainApplication(){}
 	
 	public static void main(String[] args) {

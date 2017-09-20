@@ -5,6 +5,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
+import utilities.Players;
 import utilitiesView.ScreenDimension.ScreenDim;
 
 public class BoardLayout extends Application {
@@ -14,7 +15,8 @@ public class BoardLayout extends Application {
 	BorderPane b = new BorderPane();
 	private static Chess C = Chess.getLog(); 
 	Label turn = new Label();
-	//private pawnsRemoved removedBox = new pawnsRemoved();
+	private static BoardLayout board ;
+	
 	
 	SideMenu verticalBox;
 	
@@ -36,16 +38,31 @@ public class BoardLayout extends Application {
 			
 			e.printStackTrace();
 		}
-		turn.setAlignment(Pos.BOTTOM_LEFT);
-		//turn.setText("Player "+C.actualTurn(/*p*/));
-		b.setBottom(turn);
-		//b.setLeft(removedBox.getPane());
+		
+		turn.setText("Player "+C.getActualPlayer());
+		b.setTop(turn);
+		turn.setAlignment(Pos.TOP_LEFT);
+		b.setLeft(PawnsRemoved.getLog().getPane());
 		scene = new Scene(b, ScreenDim.getWidth(), ScreenDim.getHeight());
 		scene.getStylesheets().addAll(BoardLayout.class.getResource("brownBoard.css").toExternalForm());
 		stage.setScene(scene);
 		stage.setResizable(false);
 		stage.show();
 		
+	}
+	
+public void refresh(Players actualPlayer){
+		System.out.println("regreshing");
+		turn.setText("");	
+		
+	}
+	
+	
+	public static BoardLayout getLog(){
+		if(board == null){
+			 board = new BoardLayout();
+		}
+		return board;
 	}
 	
 	//public static void main(String[] args) {launch(args);}
