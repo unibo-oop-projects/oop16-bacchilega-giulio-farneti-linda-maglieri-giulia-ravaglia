@@ -104,6 +104,9 @@ public class ControllerImp implements Controller{
 	
 	public void pawnPromotion(PawnTypes type){
 		GL.setPawnInLimit(selectedPawn, type, selectedPawn.getActualPosition() );
+		VIEW.reset();
+		VIEW.setPawnsIntoChessBoard(CH.getMapOfPlayers());
+		
 	}
 	
 	public void undoMove(){
@@ -194,7 +197,7 @@ public class ControllerImp implements Controller{
 
 	
 	private void changeTurn(){
-		imm.add( (Map<Players, Pair<List<Pawn>, List<Pawn>>>) new HashMap().put( GL.getActualPlayer() , new Pair( CH.getMapOfPlayers().get(GL.getActualPlayer()) , eatenPawn.get(GL.getActualPlayer()) ) ) ) ;
+		//imm.add( (Map<Players, Pair<List<Pawn>, List<Pawn>>>) new HashMap().put( GL.getActualPlayer() , new Pair( CH.getMapOfPlayers().get(GL.getActualPlayer()) , eatenPawn.get(GL.getActualPlayer()) ) ) ) ;
 		
 		if(GL.isOppositePlayerUnderCheck()){
 			/*VIEW.checkMated();*/
@@ -202,11 +205,11 @@ public class ControllerImp implements Controller{
 
 		GL.changePlayer();
 		
-		imm.get(turno).put(GL.getActualPlayer(), new Pair( CH.getMapOfPlayers().get(GL.getActualPlayer()) , eatenPawn.get(GL.getActualPlayer()) ) );
+		//imm.get(turno).put(GL.getActualPlayer(), new Pair( CH.getMapOfPlayers().get(GL.getActualPlayer()) , eatenPawn.get(GL.getActualPlayer()) ) );
 		this.turno++;
 		this.turnoAttuale++;
 		
-		//VIEW.actualTurn(GL.getActualPlayer());
+		VIEW.actualTurn(GL.getActualPlayer());
 		
 		VIEW.showThreatenedPawns(CH.threatenedPawnsInCoordinates());
 		
