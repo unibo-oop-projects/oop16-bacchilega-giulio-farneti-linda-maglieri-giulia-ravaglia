@@ -30,12 +30,12 @@ public class PawnsRemoved {
 		for (Players p : map.keySet()) {
 			if (p.equals(Players.playerBlack)) {
 				for (int i = 0; i < map.get(p).size(); i++) {
-					ImageView image = new ImageView(new Image(PawnsRemoved.class.getResourceAsStream("b_" + map.get(p).get(i).getType().name() + ".png")));
+					ImageView image = new ImageView(new Image(PawnsRemoved.class.getResourceAsStream("b_" + map.get(p).get(i).getType().name() + ".png"), 40, 40, true, true));
 					blackPanel.getChildren().add(image);
 				}
 			} else {
 				for (int i = 0; i < map.get(p).size(); i++) {
-					ImageView image = new ImageView(new Image(PawnsRemoved.class.getResourceAsStream("w_" + map.get(p).get(i).getType().name() + ".png")));
+					ImageView image = new ImageView(new Image(PawnsRemoved.class.getResourceAsStream("w_" + map.get(p).get(i).getType().name() + ".png"), 40, 40, true, true));
 					whitePanel.getChildren().add(image);
 				}
 			}
