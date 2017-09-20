@@ -12,7 +12,7 @@ import utilities.Players;
 
 public class PawnsRemoved {
 
-	VBox removedPanel;
+	VBox removedPanel = new VBox();
 	private final static PawnsRemoved PAWNS_REMOVED = new PawnsRemoved();
 
 	/*public void pawnsDisplay(Players player, List<Pawn> listRemoved) {
@@ -23,7 +23,6 @@ public class PawnsRemoved {
 	}*/
 
 	public void pawnsDisplay (Map <Players,List<Pawn>> map) {
-		removedPanel = new VBox();
 		AnchorPane blackPanel = new AnchorPane();
 		AnchorPane whitePanel = new AnchorPane();
 		
