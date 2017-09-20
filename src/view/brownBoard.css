@@ -16,11 +16,12 @@
 
 #dark-chess-button {
 	-fx-background-color : "#331900";
-	-fx-background-image : trasparent ;
+	
 }
 
 #vertical-menu {
 	-fx-background-color : "#994C00";
+	-fx-background-image : none ;
 }
 
 #button-listener {
