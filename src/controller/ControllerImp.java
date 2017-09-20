@@ -24,18 +24,24 @@ public class ControllerImp implements Controller{
 	private static final Chessboard CH = Chessboard.getLog();
 	private static final Chess VIEW = Chess.getLog();
 	private Set<Pair<Integer,Integer>> possibleMoves;
-	private Map<Players,List<Pawn>> eatenPawn = new HashMap<>();
+	private Map<Players,List<Pawn>> eatenPawn = new HashMap<>(); //associa a ogni giocatore la lista dei suoi pezzi mangiati
 	private List<Map<Players , Pair<List<Pawn>,List<Pawn>> > > imm = new LinkedList<>(); //in each position in this list there is a map that rappresent the image of the game at
 	//the game for each player in each turn. there are 2 list for each Player, the first rapresent his Pawn on chessboard and the second list rapresent his eaten Pawn
 	private Pawn selectedPawn ;
 	private Castling type;
-	private int turno=0;
+	private int turnoAttuale=0;/*il massimo turno al quale si è arrivati*/
+	private int turno=0;/*il turno con il quale si naviga tra i turni passati*/
 			
-	private ControllerImp(){
+	private ControllerImp(){/*costruttore privato*/
 		GL.setKingObservers();
 		//gameStart();
 	}
 	
+	public void timeCheck(){}
+	
+	public void MovesCheck(){}
+	
+	public void SoundsCheck(){}
 	
 	public void gameStart(){/*metodo chiamato dalla view quando bisogna stampare i pezzi*/
 		VIEW.setPawnsIntoChessBoard(CH.getMapOfPlayers());
@@ -77,10 +83,10 @@ public class ControllerImp implements Controller{
 				VIEW.repaintTable();
 				GL.setNextMove(selectedPawn, endPosition);//muove la pedina nel model
 				
-				/*if(isPawnOnLimit()){
+				if(isPawnOnLimit()){
 					VIEW.changePawnWith();
 				}
-				*/
+				
 				/*controllare che la il programma passi di qui dopo che ha sostituito il pedone*/
 						
 						
@@ -99,11 +105,39 @@ public class ControllerImp implements Controller{
 	public void pawnPromotion(PawnTypes type){
 		GL.setPawnInLimit(selectedPawn, type, selectedPawn.getActualPosition() );
 	}
-	/*
-	private void chang(){
+	
+	public void undoMove(){
+		if(turno>0){
+			turno--;
+			restoreTurn(this.turno);
+		}
+	}
+	
+	public void redoMove(){
+		if(turnoAttuale>turno){
+			turno++;
+			restoreTurn(this.turno);
+		}	
+	}
+	
+	private void restoreTurn(int turno){
+		
+		VIEW.repaintTable();
+		
+		Map<Players, List<Pawn> > pawnOnChessboard = new HashMap<>();
+		Map<Players, List<Pawn> > pawnEaten = new HashMap<>();
+		
+		for(Players p : imm.get(turno).keySet()){
+			pawnOnChessboard.put(p,imm.get(turno).get(p).getX());
+			pawnEaten.put(p, imm.get(turno).get(p).getY());
+		}
+		
+		VIEW.setPawnsIntoChessBoard(pawnOnChessboard);
+		PawnsRemoved.getLog().pawnsDisplay(pawnEaten);
+		
 		
 	}
-	*/
+	
 	private boolean isPawnOnLimit(){
 		if (selectedPawn.compare(PawnTypes.SimplePawn)){
 			if (((SimplePawn)selectedPawn).checkChange() ){
@@ -149,7 +183,7 @@ public class ControllerImp implements Controller{
 		l.add(eaten);
 		eatenPawn.put(Players.opposite(),l); /*aggiungo il pezzo mangiato nella lista dei pezzi mangiati*/
 		
-		//PawnsRemoved.getLog().pawnsDisplay(Players.opposite(),eatenPawn.get(Players.opposite())); /*fa visualizzare i pezzi mangiati nel "cimitero"*/
+		PawnsRemoved.getLog().pawnsDisplay(eatenPawn);
 		
 		CH.removePawn(endPosition, Players.opposite());//notifico il model
 		VIEW.removePawn(endPosition);//notifico la view
@@ -163,13 +197,16 @@ public class ControllerImp implements Controller{
 		imm.add( (Map<Players, Pair<List<Pawn>, List<Pawn>>>) new HashMap().put( GL.getActualPlayer() , new Pair( CH.getMapOfPlayers().get(GL.getActualPlayer()) , eatenPawn.get(GL.getActualPlayer()) ) ) ) ;
 		
 		if(GL.isOppositePlayerUnderCheck()){
-			/*VIEW.sottoscacco();*/
+			/*VIEW.checkMated();*/
 		}
 
 		GL.changePlayer();
-		imm.get(turno).put(Players.opposite(), new Pair(CH.getMapOfPlayers().get(GL.getActualPlayer()) , eatenPawn.get(GL.getActualPlayer()) ) ) ) ;
-		turno++;
-		VIEW.actualTurn(GL.getActualPlayer());
+		
+		imm.get(turno).put(GL.getActualPlayer(), new Pair( CH.getMapOfPlayers().get(GL.getActualPlayer()) , eatenPawn.get(GL.getActualPlayer()) ) );
+		this.turno++;
+		this.turnoAttuale++;
+		
+		//VIEW.actualTurn(GL.getActualPlayer());
 		
 		VIEW.showThreatenedPawns(CH.threatenedPawnsInCoordinates());
 		
@@ -198,17 +235,6 @@ public class ControllerImp implements Controller{
 		return CONTROLLER;
 	}
 
-	/*private  List<Pawn> getPawnList(){	
-	Map<Players,List<Pawn>> mapOfPlayer = new HashMap<>(Chessboard.getLog().getMapOfPlayers());
-	
-	List<Pawn> pawnList = new ArrayList<>();
-	
-	for(Players p: mapOfPlayer.keySet()){
-		pawnList.addAll(mapOfPlayer.get(p));
-	}
-	return pawnList;
-}
-*/
 
 	
 	
