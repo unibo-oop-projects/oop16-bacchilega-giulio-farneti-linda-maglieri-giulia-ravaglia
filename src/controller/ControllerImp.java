@@ -39,9 +39,9 @@ public class ControllerImp implements Controller{
 	
 	public void timeCheck(){}
 	
-	public void MovesCheck(){}
+	public void movesCheck(){}
 	
-	public void SoundsCheck(){}
+	public void soundsCheck(){}
 	
 	public void gameStart(){/*metodo chiamato dalla view quando bisogna stampare i pezzi*/
 		VIEW.setPawnsIntoChessBoard(CH.getMapOfPlayers());
