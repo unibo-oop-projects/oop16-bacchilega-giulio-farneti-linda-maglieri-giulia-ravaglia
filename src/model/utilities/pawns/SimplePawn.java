@@ -52,7 +52,6 @@ public class SimplePawn extends Pawn {
               }
           }
       }
-      System.out.println(moves);
       return moves;
     }
 
