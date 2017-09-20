@@ -174,6 +174,7 @@ public class Chess  {
 	}
 	
 	public String actualTurn(Players p){
+		BoardLayout.getLog().refresh(p);
 		if(p.equals(Players.playerWhite)){
 			this.actualPlayer = p;
 			return  "White";
