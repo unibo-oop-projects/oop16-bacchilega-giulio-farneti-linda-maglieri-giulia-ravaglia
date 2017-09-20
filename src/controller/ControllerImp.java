@@ -25,15 +25,24 @@ public class ControllerImp implements Controller{
 	private static final Chess VIEW = Chess.getLog();
 	private Set<Pair<Integer,Integer>> possibleMoves;
 	private Map<Players,List<Pawn>> eatenPawn = new HashMap<>(); //associa a ogni giocatore la lista dei suoi pezzi mangiati
-	private List<Map<Players , Pair<List<Pawn>,List<Pawn>> > > imm = new LinkedList<>(); //in each position in this list there is a map that rappresent the image of the game at
+	private List<Map<Players , Pair<List<Pawn>,List<Pawn>> > > imm = new ArrayList<>(); //in each position in this list there is a map that rappresent the image of the game at
 	//the game for each player in each turn. there are 2 list for each Player, the first rapresent his Pawn on chessboard and the second list rapresent his eaten Pawn
 	private Pawn selectedPawn ;
 	private Castling type;
-	private int turnoAttuale=0;/*il massimo turno al quale si è arrivati*/
-	private int turno=0;/*il turno con il quale si naviga tra i turni passati*/
+	private int turnoAttuale=1;/*il massimo turno al quale si è arrivati*/
+	private int turno=1;/*il turno con il quale si naviga tra i turni passati*/
 			
 	private ControllerImp(){/*costruttore privato*/
 		GL.setKingObservers();
+		
+		eatenPawn.put(GL.getActualPlayer(), new ArrayList<>() );
+		eatenPawn.put(Players.opposite() , new ArrayList<>() );
+		
+		Map<Players,Pair<List<Pawn>,List<Pawn>>> imageTurn = new HashMap(); /*salvo l'immagine del giocatore1 alla partenza*/		
+		imageTurn.put( GL.getActualPlayer() , new Pair( CH.getMapOfPlayers().get(GL.getActualPlayer()) , eatenPawn.get(GL.getActualPlayer()) ) );
+		imm.add(imageTurn);
+		imm.get(0).put( GL.getActualPlayer(), new Pair( CH.getMapOfPlayers().get(GL.getActualPlayer()) , eatenPawn.get(GL.getActualPlayer()) ) );
+		
 		//gameStart();
 	}
 	
@@ -42,6 +51,8 @@ public class ControllerImp implements Controller{
 	public void movesCheck(){}
 	
 	public void soundsCheck(){}
+	
+	public void threatCheck(){}
 	
 	public void gameStart(){/*metodo chiamato dalla view quando bisogna stampare i pezzi*/
 		VIEW.setPawnsIntoChessBoard(CH.getMapOfPlayers());
@@ -181,14 +192,12 @@ public class ControllerImp implements Controller{
 		
 		Pawn eaten = CH.getPawnByCoordinate(endPosition);
 		
-		if(eatenPawn.get(Players.opposite())==null) eatenPawn.put(Players.opposite(),new ArrayList<Pawn>()); /*se la lista è vuota creo una lista*/
-		List l = eatenPawn.get(Players.opposite());
-		l.add(eaten);
-		eatenPawn.put(Players.opposite(),l); /*aggiungo il pezzo mangiato nella lista dei pezzi mangiati*/
+		eatenPawn.get(Players.opposite() ).add(eaten); /*aggiungo il pezzo mangiato nella lista dei pezzi mangiati*/
 		
 		//PawnsRemoved.getLog().pawnsDisplay(eatenPawn);
 		
 		CH.removePawn(endPosition, Players.opposite());//notifico il model
+		
 		VIEW.removePawn(endPosition);//notifico la view
 		
 		
@@ -197,7 +206,14 @@ public class ControllerImp implements Controller{
 
 	
 	private void changeTurn(){
-		//imm.add( (Map<Players, Pair<List<Pawn>, List<Pawn>>>) new HashMap().put( GL.getActualPlayer() , new Pair( CH.getMapOfPlayers().get(GL.getActualPlayer()) , eatenPawn.get(GL.getActualPlayer()) ) ) ) ;
+		if(this.turno != this.turnoAttuale){
+			this.turnoAttuale=this.turno;	
+		}
+		
+		Map<Players,Pair<List<Pawn>,List<Pawn>>> imageTurn = new HashMap(); /*salvo l'immagine del giocatore1 */		
+		imageTurn.put( GL.getActualPlayer() , new Pair( CH.getMapOfPlayers().get(GL.getActualPlayer()) , eatenPawn.get(GL.getActualPlayer()) ) )  ;
+		imm.add(imageTurn);
+		
 		
 		if(GL.isOppositePlayerUnderCheck()){
 			/*VIEW.checkMated();*/
@@ -205,7 +221,12 @@ public class ControllerImp implements Controller{
 
 		GL.changePlayer();
 		
-		//imm.get(turno).put(GL.getActualPlayer(), new Pair( CH.getMapOfPlayers().get(GL.getActualPlayer()) , eatenPawn.get(GL.getActualPlayer()) ) );
+		/*salvo l immagine dell'altro giocatore allo stesso turno*/
+		imm.get(turno).put( GL.getActualPlayer(), new Pair( CH.getMapOfPlayers().get(GL.getActualPlayer()) , eatenPawn.get(GL.getActualPlayer()) ) );
+		
+		System.out.println(imm.get(turno));
+		
+		
 		this.turno++;
 		this.turnoAttuale++;
 		
