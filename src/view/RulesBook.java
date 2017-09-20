@@ -7,21 +7,15 @@ import javafx.scene.Scene;
 import javafx.scene.layout.AnchorPane;
 import javafx.fxml.FXMLLoader;
 
-public class RulesBook extends Application {
-	
-	public AnchorPane root;
-	public Scene scene;
-	public Stage stage;
+public class RulesBook {
 	
 	private static final RulesBook RULESBOOK = new RulesBook();
 
-	
-	@Override
+/*
 	public void start(Stage primaryStage) {
 		try {
-			String path = "Index.fxml";
 			stage = primaryStage;
-            root = FXMLLoader.load(this.getClass().getResource(path));			
+            root = FXMLLoader.load(this.getClass().getResource("Index.fxml"));			
 			scene = new Scene(root);
 			scene.getStylesheets().add(getClass().getResource("application.css").toExternalForm());
 			stage.setScene(scene);
@@ -30,15 +24,32 @@ public class RulesBook extends Application {
 			e.printStackTrace();
 		}
 	}
-	
+*/	
 	public static void main(String[] args) {
-		launch(args);
+		show();
 	}
 	
 	public static RulesBook getLog() {
 		return RULESBOOK;
 	}
 	
+	public static void show() {
+		AnchorPane root;
+		Scene scene;
+		Stage stage = new Stage();
+		try {
+            root = FXMLLoader.load(RulesBook.class.getResource("Index.fxml"));			
+			scene = new Scene(root);
+			scene.getStylesheets().add(RulesBook.class.getResource("application.css").toExternalForm());
+			stage.setScene(scene);
+			stage.show();
+		} catch(Exception e) {
+			e.printStackTrace();
+		}
+	}
+	
+	
+	/*
 	 public void openCapter(int capter) {
 	    	String capterName = "";
 	    	switch (capter) {
@@ -106,6 +117,6 @@ public class RulesBook extends Application {
 	    		e.printStackTrace();
 	    	}
 	    	
-	    }
-	
+	    }*/
+
 }

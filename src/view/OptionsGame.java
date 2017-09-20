@@ -1,5 +1,6 @@
 package view;
 	
+import controller.ControllerImp;
 import javafx.application.Application;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
@@ -43,17 +44,6 @@ public class OptionsGame extends Application {
 		scenetitle.setId("title-text");
 		gridBase.add(scenetitle, 0, 0);
 		
-		
-		Button home = new Button("Back to the game");
-		gridBase.add(home, 2, 2);
-		home.setOnAction(new EventHandler<ActionEvent> () {
-			public void handle(ActionEvent e) {
-				/*MainMenu mainMenuInterface = new MainMenu();
-				mainMenuInterface.start(primaryStage);*/
-			}
-			
-		});
-		
 		gridOptions.setAlignment(Pos.TOP_LEFT);
 		gridOptions.setHgap(3);
 		gridOptions.setVgap(2);
@@ -71,6 +61,24 @@ public class OptionsGame extends Application {
 		CheckBox cbSounds = new CheckBox();
 		cbSounds.setSelected(false);
 		gridOptions.add(cbSounds, 1, 3);
+		
+		Button home = new Button("Back to the game");
+		gridBase.add(home, 2, 2);
+		home.setOnAction(new EventHandler<ActionEvent> () {
+			public void handle(ActionEvent e) {
+				if (cbMoves.isSelected()) {
+					ControllerImp.getLog().movesCheck();
+				}
+				if (cbThreat.isSelected()) {
+					ControllerImp.getLog().threatCheck();
+				}
+				if (cbSounds.isSelected()) {
+					ControllerImp.getLog().soundsCheck();
+				}
+				//Apri la scacchiera
+			}
+			
+		});
 		
 		Scene scene = new Scene(gridBase, 600, 450);
 		stage.setScene(scene);

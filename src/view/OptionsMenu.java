@@ -1,5 +1,6 @@
 package view;
 	
+import controller.ControllerImp;
 import javafx.application.Application;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
@@ -20,6 +21,10 @@ import javafx.scene.text.Text;
 public class OptionsMenu extends Application {
 	
 	Stage stage;
+	RadioButton standardChoice;
+	RadioButton shadowChoice;
+	RadioButton brownChoice;
+	RadioButton blackChoice;
 	
 	@Override
 	public void start(Stage primaryStage) {
@@ -43,18 +48,6 @@ public class OptionsMenu extends Application {
 		Text scenetitle = new Text("Options");
 		scenetitle.setId("title-text");
 		gridBase.add(scenetitle, 0, 0);
-		
-		
-		Button home = new Button();
-		home.setGraphic(new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Menu/home.png"), 40, 40, true, true)));
-		gridBase.add(home, 1, 0);
-		home.setOnAction(new EventHandler<ActionEvent> () {
-			public void handle(ActionEvent e) {
-				MainMenu mainMenuInterface = new MainMenu();
-				mainMenuInterface.start(primaryStage);
-			}
-			
-		});
 		
 		gridOptions.setAlignment(Pos.TOP_LEFT);
 		gridOptions.setHgap(4);
@@ -80,17 +73,42 @@ public class OptionsMenu extends Application {
 		cbSounds.setSelected(false);
 		gridOptions.add(cbSounds, 1, 3);
 		
+		Button home = new Button();
+		home.setGraphic(new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Menu/home.png"), 40, 40, true, true)));
+		gridBase.add(home, 1, 0);
+		home.setOnAction(new EventHandler<ActionEvent> () {
+			public void handle(ActionEvent e) {
+				if (cbTimer.isSelected()) {
+					ControllerImp.getLog().timeCheck();
+				}
+				if (cbMoves.isSelected()) {
+					ControllerImp.getLog().movesCheck();
+				}
+				if (cbThreat.isSelected()) {
+					ControllerImp.getLog().threatCheck();
+				}
+				if (cbSounds.isSelected()) {
+					ControllerImp.getLog().soundsCheck();
+				}
+				pawnsChoice();
+				boardChoice();
+				MainMenu mainMenuInterface = new MainMenu();
+				mainMenuInterface.start(primaryStage);
+			}
+			
+		});
+		
 		
 		final ToggleGroup pawnsGroup = new ToggleGroup();
 		ImageView pawnsStandard = new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Pawns/Standard/b_Knight.png"), 80, 80, true, true));
 		gridPawns.add(pawnsStandard, 0, 0);
 		ImageView pawnsShadow = new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Pawns/Shadow/b_Knight.png"), 80, 80, true, true));
 		gridPawns.add(pawnsShadow, 1, 0);
-		RadioButton standardChoice = new RadioButton();
+		standardChoice = new RadioButton();
 		gridPawns.add(standardChoice, 0, 1);
 		standardChoice.setToggleGroup(pawnsGroup);
 		standardChoice.setSelected(true);
-		RadioButton shadowChoice = new RadioButton();
+		shadowChoice = new RadioButton();
 		gridPawns.add(shadowChoice, 1, 1);
 		shadowChoice.setToggleGroup(pawnsGroup);
 		
@@ -100,11 +118,11 @@ public class OptionsMenu extends Application {
 		gridBoards.add(brownBoard, 0, 0);
 		ImageView blackBoard = new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Menu/brownBoard.png"), 80, 80, true, true));
 		gridBoards.add(blackBoard, 2, 0);
-		RadioButton brownChoice = new RadioButton();
+		brownChoice = new RadioButton();
 		gridBoards.add(brownChoice, 0, 1);
 		brownChoice.setToggleGroup(boardsGroup);
 		brownChoice.setSelected(true);
-		RadioButton blackChoice = new RadioButton();
+		blackChoice = new RadioButton();
 		gridBoards.add(blackChoice, 1, 1);
 		blackChoice.setToggleGroup(boardsGroup);
 		
@@ -116,9 +134,20 @@ public class OptionsMenu extends Application {
 		primaryStage.show();
 	}
 	
-	public Stage getPrimaryStage() {
-		return stage;
+	public String pawnsChoice() {
+		if (standardChoice.isSelected()) {
+			return "Standard";
+		}
+		return "Shadow";
 	}
+	
+	public String boardChoice() {
+		if (brownChoice.isSelected()) {
+			return "brown";
+		}
+		return "black";
+	}
+	
 	
 	public static void main(String[] args) {
 		launch(args);

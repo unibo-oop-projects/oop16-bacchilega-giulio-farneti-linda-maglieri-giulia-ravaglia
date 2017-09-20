@@ -51,15 +51,8 @@ public class MainMenu extends Application {
 		
 		bPlay.setOnAction(new EventHandler<ActionEvent>() {
 	        public void handle(ActionEvent e) {
-			        BoardLayout chessBoard = new BoardLayout();
-			        try {
-						//Application.launch(BoardLayout.class);
-			        	chessBoard.start(primaryStage);
-					} catch (Exception e1) {
-						// TODO Auto-generated catch block
-						e1.printStackTrace();
-					}
-			        ControllerImp.getLog().gameStart();
+			    ControllerImp.getLog().gameStart();
+			    primaryStage.close();
 			}
 		});
 		
