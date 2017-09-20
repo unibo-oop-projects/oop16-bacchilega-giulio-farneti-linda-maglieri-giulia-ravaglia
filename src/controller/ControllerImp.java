@@ -7,12 +7,15 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+
+import javafx.stage.Stage;
 import model.Chessboard;
 import model.GameLogic;
 import model.Movement;
 import utilities.Castling;
 import utilities.Pair;
 import utilities.Players;
+import view.BoardLayout;
 import view.Chess;
 import view.PawnsRemoved;
 import model.utilities.pawns.*;
@@ -76,7 +79,8 @@ public class ControllerImp implements Controller{
 	}
 	
 	public void gameStart(){/*metodo chiamato dalla view quando bisogna stampare i pezzi*/
-		VIEW.setPawnsIntoChessBoard(CH.getMapOfPlayers());
+		//VIEW.setPawnsIntoChessBoard(CH.getMapOfPlayers());
+		BoardLayout.getLog().start(new Stage());
 	}
 	
 	public void onChessboardHit(Pair<Integer,Integer> hit){
