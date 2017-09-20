@@ -58,7 +58,7 @@ public class SideMenu {
 		break;
 		case 2 :  {System.out.println("Vai al pannello impostazioni..."); options.start(options.getPrimaryStage());}
 		break;
-		case 3 : System.out.println("Guarda le regole principali..."); rules.start(rules.getPrimaryStage());
+		case 3 : System.out.println("Guarda le regole principali..."); /*rules.start(rules.getPrimaryStage())*/;
 		break;
 		case 4 : System.out.println("Torna indietro di una mossa...");
 		break;
