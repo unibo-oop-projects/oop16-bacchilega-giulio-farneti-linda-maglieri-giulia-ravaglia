@@ -45,7 +45,7 @@ public class SideMenu {
 	
 	sideMenu.setAlignment(Pos.CENTER);
 	scene = new Scene(sideMenu, Utilities.VBOX_WIDTH, Utilities.BOARDSCENE_HEIGHT);
-	scene.getStylesheets().addAll(SideMenu.class.getResource("brownBoard.css").toExternalForm());
+	scene.getStylesheets().addAll(BoardLayout.class.getResource("brownBoard.css").toExternalForm());
 	return sideMenu;
 	}
 	

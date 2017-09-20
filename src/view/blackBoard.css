@@ -33,6 +33,13 @@
 	
 }
 
+.label {
+	-fx-font-size: 30px;
+	-fx-font-family: "Kristen ITC";
+	-fx-text-fill: "#FFFFFF";
+	-fx-font-weight: bold;
+}
+
 #button-allowedMoves{
 	-fx-background-color : "#66FF66";
 	-fx-border-color : "#003300" ;

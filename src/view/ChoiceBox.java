@@ -13,6 +13,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 import model.utilities.pawns.PawnTypes;
 import utilities.Players;
 import utilitiesView.Utilities;
@@ -21,9 +22,8 @@ public class ChoiceBox  {
 	List<Button> buttons;
 	Button btn;
 	private static final int DIMENSION = 40;
-	
-	
-	public void show(Players p){
+	public  void show(){
+		
 		Stage stage = new Stage();
 		Scene scene;
 		StackPane anchor = new StackPane();
@@ -34,7 +34,7 @@ public class ChoiceBox  {
 		/* inserisco i bottoni*/
 		
 		String s = p.equals(Players.playerWhite) ? "w" : "b" ;
-		String path = "/Pawn/Standard/"+s;
+		String path = "/Pawns/Standard/"+s;
 				
 		
 		for(int i = 0 ; i < 4 ; i++){
@@ -57,7 +57,9 @@ public class ChoiceBox  {
 			btn.setOnAction(e -> {
 				
 				this.actionPerformed(e);
-				//ControllerImp.getLog().promotionPawn(type);
+				ControllerImp.getLog().promotionPawn(type);
+				stage.close();
+				
 			});
 			
 			
@@ -65,12 +67,14 @@ public class ChoiceBox  {
 		
 	
 		anchor.getChildren().add(choosePawns);
+		scene.getStylesheets().addAll(ChoiceBox.class.getResource("choice.css").toExternalForm());
 		stage.setScene(scene);
 		stage.initModality(Modality.WINDOW_MODAL);
+		stage.initStyle(StageStyle.UNDECORATED);
 		stage.showAndWait();
 	}
 	
-	public PawnTypes actionPerformed(ActionEvent e){
+	public void actionPerformed(ActionEvent e){
 		int idx = buttons.indexOf(e.getSource());
 		switch(idx){
 		case 0 : ControllerImp.getLog().pawnPromotion(PawnTypes.Rook);

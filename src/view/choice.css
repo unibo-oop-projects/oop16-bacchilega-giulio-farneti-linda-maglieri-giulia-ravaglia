@@ -1,0 +1,12 @@
+.root {
+	-fx-background-color : linear-gradient(#FFFF99 , #994C00);
+	-fx-border-color: "#331900";
+	-fx-border-width: 3;
+}
+
+.button {
+	-fx-background-color :"#EBDDE2"  ;
+	-fx-border-color :"#483C32" ; 
+	-fx-border-width : 1.5 ;
+	
+}

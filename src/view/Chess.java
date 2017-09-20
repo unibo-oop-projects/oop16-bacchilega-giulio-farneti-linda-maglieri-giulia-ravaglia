@@ -128,7 +128,7 @@ public class Chess  {
 	private ImageView getGraphic(Players p, PawnTypes type ){
 		String s = p.equals(Players.playerWhite) ? "w_"+type+".png" : "b_"+type+".png"; 
 		String path = "/Pawns/Standard/"+s;
-		ImageView iv = new ImageView(new Image(Chess.class.getResource(path).toExternalForm()));
+		ImageView iv = new ImageView(new Image(BoardLayout.class.getResource(path).toExternalForm()));
 		iv.setFitWidth(DIMENSION);
 		iv.setFitHeight(DIMENSION);
 		return iv;
@@ -173,16 +173,16 @@ public class Chess  {
 		choice.show(this.actualPlayer);
 	}
 	
-	public String actualTurn(/*Players p*/){
-		/*if(p.equals(Players.playerWhite)){
+	public String actualTurn(Players p){
+		if(p.equals(Players.playerWhite)){
 			this.actualPlayer = p;
 			return  "White";
 		
 		}else{
 			this.actualPlayer = p;
 			return "Black";
-		}*/
-		return "White";
+		}
+		//return "White";
 	}
 	
 	public Players getActualPlayer(){
