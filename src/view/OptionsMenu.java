@@ -82,7 +82,6 @@ public class OptionsMenu extends Application {
 		
 		
 		final ToggleGroup pawnsGroup = new ToggleGroup();
-		
 		ImageView pawnsStandard = new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Pawns/Standard/b_Knight.png"), 80, 80, true, true));
 		gridPawns.add(pawnsStandard, 0, 0);
 		ImageView pawnsShadow = new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Pawns/Shadow/b_Knight.png"), 80, 80, true, true));
@@ -96,11 +95,11 @@ public class OptionsMenu extends Application {
 		shadowChoice.setToggleGroup(pawnsGroup);
 		
 		final ToggleGroup boardsGroup = new ToggleGroup();
-		
-		ImageView brownBoard = new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Menu/chessIcon.png"), 80, 80, true, true));
+		gridBoards.setVgap(3);
+		ImageView brownBoard = new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Menu/blackBoard.png"), 80, 80, true, true));
 		gridBoards.add(brownBoard, 0, 0);
-		ImageView blackBoard = new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Menu/chessIcon.png"), 80, 80, true, true));
-		gridBoards.add(blackBoard, 1, 0);
+		ImageView blackBoard = new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Menu/brownBoard.png"), 80, 80, true, true));
+		gridBoards.add(blackBoard, 2, 0);
 		RadioButton brownChoice = new RadioButton();
 		gridBoards.add(brownChoice, 0, 1);
 		brownChoice.setToggleGroup(boardsGroup);

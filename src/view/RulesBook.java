@@ -19,7 +19,7 @@ public class RulesBook extends Application {
 	public void start(Stage primaryStage) {
 		try {
 			stage = primaryStage;
-			root = (AnchorPane)FXMLLoader.load(getClass().getResource("Index.fxml"));
+			root = (AnchorPane)FXMLLoader.load(getClass().getResource("/Capters/Index.fxml"));
 			scene = new Scene(root);
 			scene.getStylesheets().add(getClass().getResource("application.css").toExternalForm());
 			stage.setScene(scene);
@@ -27,11 +27,6 @@ public class RulesBook extends Application {
 		} catch(Exception e) {
 			e.printStackTrace();
 		}
-	}
-	
-	
-	public Stage getPrimaryStage(){
-		return this.stage;
 	}
 	
 	public static void main(String[] args) {
@@ -99,11 +94,12 @@ public class RulesBook extends Application {
 	    	}
 	    	
 	    	try {
-	    		RulesBook.getLog().root = (AnchorPane)FXMLLoader.load(getClass().getResource(capterName + ".fxml"));
+	    		RulesBook.getLog().root = (AnchorPane)FXMLLoader.load(getClass().getResource("/Capters/" + capterName + ".fxml"));
 	    	    RulesBook.getLog().scene = new Scene(RulesBook.getLog().root);
 	    	    Stage primaryStage = new Stage();
 	    	    primaryStage.setScene(RulesBook.getLog().scene);
 	    	    primaryStage.show();
+	    	    
 	    	} catch (Exception e) {
 	    		e.printStackTrace();
 	    	}
