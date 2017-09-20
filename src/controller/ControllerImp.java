@@ -128,8 +128,9 @@ public class ControllerImp implements Controller{
 						
 			}
 			
-			if(GL.isCheckMate()){
+			if(GL.isCheckMate()){/*ti dice se il giocatore attuale è sotto scacco*//*va contollato dopo che cambio il turno*/
 				VIEW.checkMate(GL.getActualPlayer());
+				
 			}
 			changeTurn();
 		}else{
@@ -219,7 +220,7 @@ public class ControllerImp implements Controller{
 		
 		eatenPawn.get(Players.opposite() ).add(eaten); /*aggiungo il pezzo mangiato nella lista dei pezzi mangiati*/
 		
-		PawnsRemoved.getLog().pawnsDisplay(eatenPawn);
+		//PawnsRemoved.getLog().pawnsDisplay(eatenPawn);
 		
 		CH.removePawn(endPosition, Players.opposite());//notifico il model
 		
@@ -241,7 +242,8 @@ public class ControllerImp implements Controller{
 		
 		
 		if(GL.isOppositePlayerUnderCheck()){
-			/*VIEW.checkMated();*/
+			VIEW.checkMate(Players.opposite());
+			//VIEW.checkMated(p);
 		}
 
 		GL.changePlayer();
@@ -249,7 +251,7 @@ public class ControllerImp implements Controller{
 		/*salvo l immagine dell'altro giocatore allo stesso turno*/
 		imm.get(turno).put( GL.getActualPlayer(), new Pair( CH.getMapOfPlayers().get(GL.getActualPlayer()) , eatenPawn.get(GL.getActualPlayer()) ) );
 		
-		System.out.println(imm.get(turno));
+		//System.out.println(imm.get(turno));
 		
 		
 		this.turno++;
