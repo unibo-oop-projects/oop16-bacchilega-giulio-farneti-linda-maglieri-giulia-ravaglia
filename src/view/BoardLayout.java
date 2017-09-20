@@ -13,9 +13,11 @@ public class BoardLayout extends Application {
 	Scene scene;
 	/* principal panel*/
 	BorderPane b = new BorderPane();
+	private static BoardLayout board;
 	private static Chess C = Chess.getLog(); 
 	Label turn = new Label();
-	private static BoardLayout board ;
+	Players actualPlayer;
+	private String color = "brown";
 	
 	
 	SideMenu verticalBox;
@@ -39,23 +41,39 @@ public class BoardLayout extends Application {
 			e.printStackTrace();
 		}
 		
-		turn.setText("Player "+C.getActualPlayer());
+		//String s = actualPlayer == Players.playerWhite ? "Player White:"  : "Player Black:" ;
+		//turn.setText(s);
+		//String s = OptionsMenu.getLog().boardChoice();
+		//System.out.println(s);
 		b.setTop(turn);
 		turn.setAlignment(Pos.TOP_LEFT);
 		b.setLeft(PawnsRemoved.getLog().getPane());
 		scene = new Scene(b, ScreenDim.getWidth(), ScreenDim.getHeight());
-		scene.getStylesheets().addAll(BoardLayout.class.getResource("brownBoard.css").toExternalForm());
+		if (this.color == null){
+			this.color = "brown";
+		}
+		String path = this.color.concat("Board.css");
+		System.out.println("COLOR: "+path);
+		scene.getStylesheets().addAll(BoardLayout.class.getResource(path).toExternalForm());
 		stage.setScene(scene);
 		stage.setResizable(false);
 		stage.show();
 		
 	}
 	
-public void refresh(Players actualPlayer){
-		System.out.println("regreshing");
-		turn.setText("");	
+		public void refresh(Players actualPlayer){
+		if(actualPlayer.equals(Players.playerWhite)) {
+		turn.setText("Player White:");	
+		} else {
+		turn.setText("Player Black:");	
+		}
 		
 	}
+		public void setColor (String s){
+			System.out.println("COLOR : " + s);
+			this.color = s;
+		}
+		
 	
 	
 	public static BoardLayout getLog(){

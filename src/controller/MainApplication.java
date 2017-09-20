@@ -10,12 +10,10 @@ import view.SplashScreenLoader;
 
 public class MainApplication {
 	
-	public MainApplication(){}
+	//public MainApplication(){}
 	
 	public static void main(String[] args) {
-		LauncherImpl.launchApplication(MainMenu.class,SplashScreenLoader.class,args);
-		//Application.launch(BoardLayout.class);
-		
+		//LauncherImpl.launchApplication(MainMenu.class,SplashScreenLoader.class,args);
+		Application.launch(BoardLayout.class);
 	}
-	
 }

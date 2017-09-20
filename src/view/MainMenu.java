@@ -16,6 +16,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import controller.Controller;
 import controller.ControllerImp;
+import controller.MainApplication;
 
 
 public class MainMenu extends Application {

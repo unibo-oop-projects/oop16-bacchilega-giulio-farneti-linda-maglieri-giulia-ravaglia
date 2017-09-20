@@ -20,7 +20,7 @@ public class TopBox {
 		topBox.setAlignment(Pos.TOP_RIGHT);
 		topBox.setId("top-box");
 		scene = new Scene(topBox, ScreenDim.getWidth(), Utilities.HBOX_HEIGHT);
-		scene.getStylesheets().addAll(BoardLayout.class.getResource("brownBoard.css").toExternalForm());
+		//scene.getStylesheets().addAll(BoardLayout.class.getResource(OptionsMenu.getLog().boardChoice()+"Board.css").toExternalForm());
 		return topBox;
 	}
 

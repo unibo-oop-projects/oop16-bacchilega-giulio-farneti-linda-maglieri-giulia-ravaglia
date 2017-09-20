@@ -34,7 +34,7 @@ public class Chess  {
 	private ChoiceBox choice = new ChoiceBox();
 	private final static ControllerImp C = ControllerImp.getLog();
 	Players actualPlayer = null;
-
+	private String style;
 	
 
 	public Node display(String title) throws Exception {
@@ -85,7 +85,7 @@ public class Chess  {
 		g.setAlignment(Pos.CENTER);
 		s.getChildren().add(g);
 		scene = new Scene(s,Utilities.WIDTH_CHESSBOARD, Utilities.HEIGHT_CHESSBOARD);
-		scene.getStylesheets().addAll(BoardLayout.class.getResource("brownBoard.css").toExternalForm());
+		scene.getStylesheets().addAll(BoardLayout.class.getResource(OptionsMenu.getLog().boardChoice()+"Board.css").toExternalForm());
 		this.setPawn();
 		//stage.setScene(scene);
 		//stage.show();
@@ -125,10 +125,23 @@ public class Chess  {
 		
 	}
 	
+	public void setPawnsStyle(String s){
+		System.out.println(s);
+		this.style = s;
+	}
+	
+	public String getPawnStyle(){
+		if (this.style == null){
+			this.style = "Standard";
+		}
+		return this.style;
+	}
+	
 	private ImageView getGraphic(Players p, PawnTypes type ){
-		String s = p.equals(Players.playerWhite) ? "w_"+type+".png" : "b_"+type+".png"; 
-		String path = "/Pawns/Standard/"+s;
-		ImageView iv = new ImageView(new Image(Chess.class.getResource(path).toExternalForm()));
+		String v = "/Pawns/"+this.getPawnStyle()+"/";
+		String s =p.equals(Players.playerWhite) ? "w_"+type+".png" : "b_"+type+".png"; 
+		v = v.concat(s);
+		ImageView iv = new ImageView(new Image(Chess.class.getResource(v).toExternalForm()));
 		iv.setFitWidth(DIMENSION);
 		iv.setFitHeight(DIMENSION);
 		return iv;

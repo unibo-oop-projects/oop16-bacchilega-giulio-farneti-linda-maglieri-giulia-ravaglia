@@ -1,6 +1,7 @@
 package view;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 import javafx.event.ActionEvent;
@@ -11,6 +12,7 @@ import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 import utilitiesView.ScreenDimension.ScreenDim;
 import utilitiesView.Utilities;
 
@@ -18,12 +20,12 @@ public class SideMenu {
 	List<Button> buttons;
 	ImageView iv ;
 	Scene scene;
-	/* create object OptionsMenu*/
-	OptionsMenu options = new OptionsMenu();
 	/* create object RulesBook*/
 	RulesBook rules = new RulesBook();
 	/* create object MainMenu*/
 	MainMenu main = new MainMenu();
+OptionsGame options = new OptionsGame();
+	
 	
 	public Node display(String title) {
 		
@@ -43,10 +45,10 @@ public class SideMenu {
 			this.menuDecorator(btn);
 		}
 	
-	sideMenu.setAlignment(Pos.CENTER);
-	scene = new Scene(sideMenu, Utilities.VBOX_WIDTH, Utilities.BOARDSCENE_HEIGHT);
-	scene.getStylesheets().addAll(SideMenu.class.getResource("brownBoard.css").toExternalForm());
-	return sideMenu;
+		sideMenu.setAlignment(Pos.CENTER);
+		scene = new Scene(sideMenu, Utilities.VBOX_WIDTH, Utilities.BOARDSCENE_HEIGHT);
+		scene.getStylesheets().addAll(this.getClass().getResource(/*OptionsMenu.getLog().boardChoice()*/  "blackBoard.css").toExternalForm());
+		return sideMenu;
 	}
 	
 	public void actionPerformed(ActionEvent e){
@@ -54,17 +56,17 @@ public class SideMenu {
 		switch(idx) {
 		case 0: System.out.println("Gestisci suoni");
 		break;
-		case 1 : { System.out.println("Gestisci i suoni..."); main.start(main.getPrimaryStage()); }
+		case 1 :  main.start(new Stage()); 
 		break;
-		case 2 :  {System.out.println("Vai al pannello impostazioni..."); options.start(options.getPrimaryStage());}
+		case 2 : options.start(new Stage());
 		break;
-		case 3 : System.out.println("Guarda le regole principali..."); /*rules.start(rules.getPrimaryStage())*/;
+		case 3 :  rules.start(new Stage());
 		break;
-		case 4 : System.out.println("Torna indietro di una mossa...");
+		case 4 : //undoMove();
 		break;
-		case 5 : System.out.println("Avanza  di una mossa...");
+		case 5 : //redoMove();
 		break;
-		default : System.out.println("D");
+		default : break;
 		}
 }
 	public void menuDecorator(Button btn){

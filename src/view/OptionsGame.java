@@ -75,6 +75,7 @@ public class OptionsGame extends Application {
 				if (cbSounds.isSelected()) {
 					ControllerImp.getLog().soundsCheck();
 				}
+				primaryStage.close();
 				//Apri la scacchiera
 			}
 			

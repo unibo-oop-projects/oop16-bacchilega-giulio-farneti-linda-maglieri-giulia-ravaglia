@@ -34,8 +34,8 @@ public class ChoiceBox  {
 		/* inserisco i bottoni*/
 		
 		String s = p.equals(Players.playerWhite) ? "w" : "b" ;
-		String path = "/Pawns/Standard/"+s;
-				
+		//String path =OptionsMenu.getLog().boardChoice()+"Board.css"+s;
+		String path = "/Pawns/"+this.getStyle()+"/"+s;		
 		
 		for(int i = 0 ; i < 4 ; i++){
 			btn = new Button();
@@ -71,6 +71,10 @@ public class ChoiceBox  {
 		stage.initModality(Modality.WINDOW_MODAL);
 		stage.initStyle(StageStyle.UNDECORATED);
 		stage.showAndWait();
+	}
+	
+	public String getStyle(){
+		return Chess.getLog().getPawnStyle();
 	}
 	
 	public void actionPerformed(ActionEvent e){
