@@ -31,7 +31,12 @@ public class ControllerImp implements Controller{
 	private Castling type;
 	private int turnoAttuale=1;/*il massimo turno al quale si è arrivati*/
 	private int turno=1;/*il turno con il quale si naviga tra i turni passati*/
-			
+	
+	private boolean seePossibleMove=false; /*campi per vedere se è attivo il tempo/le mosse possibili/pedine minacciate/suoni*/
+	private boolean seeThreatPawn=false;
+	private boolean sounds =false;
+	private boolean timeGame=true;
+	
 	private ControllerImp(){/*costruttore privato*/
 		GL.setKingObservers();
 		
@@ -46,13 +51,29 @@ public class ControllerImp implements Controller{
 		//gameStart();
 	}
 	
-	public void timeCheck(){}
+	public void timeCheck(){
+		activeDeactive(this.timeGame);
+	}
 	
-	public void movesCheck(){}
+	public void movesCheck(){
+		activeDeactive(this.seePossibleMove);
+	}
 	
-	public void soundsCheck(){}
+	public void soundsCheck(){
+		activeDeactive(this.sounds);
+	}
 	
-	public void threatCheck(){}
+	public void threatCheck(){
+		activeDeactive(this.seeThreatPawn);
+	}
+	
+	private void activeDeactive(boolean b){
+		if(b){
+			b=true;
+		}else{
+			b=false;
+		}
+	}
 	
 	public void gameStart(){/*metodo chiamato dalla view quando bisogna stampare i pezzi*/
 		VIEW.setPawnsIntoChessBoard(CH.getMapOfPlayers());
@@ -70,7 +91,7 @@ public class ControllerImp implements Controller{
 					this.selectedPawn=CH.getPawnByCoordinate(hit); /*lo seleziono*/
 					
 					getPossibleMoves(hit); /*ritorno le mosse possibili*/
-					//System.out.println(this.possibleMoves);
+					
 					VIEW.showAllowedMoves(this.possibleMoves); /*fa mostrare alla view le mosse possibili*/
 				}
 			}else{ /*la caselle non contiene un pezzo*/
@@ -147,7 +168,7 @@ public class ControllerImp implements Controller{
 		}
 		
 		VIEW.setPawnsIntoChessBoard(pawnOnChessboard);
-		//PawnsRemoved.getLog().pawnsDisplay(pawnEaten);
+		PawnsRemoved.getLog().pawnsDisplay(pawnEaten);
 		
 		
 	}
@@ -194,7 +215,7 @@ public class ControllerImp implements Controller{
 		
 		eatenPawn.get(Players.opposite() ).add(eaten); /*aggiungo il pezzo mangiato nella lista dei pezzi mangiati*/
 		
-		//PawnsRemoved.getLog().pawnsDisplay(eatenPawn);
+		PawnsRemoved.getLog().pawnsDisplay(eatenPawn);
 		
 		CH.removePawn(endPosition, Players.opposite());//notifico il model
 		
