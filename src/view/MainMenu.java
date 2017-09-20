@@ -52,7 +52,7 @@ public class MainMenu extends Application {
 		
 		bPlay.setOnAction(new EventHandler<ActionEvent>() {
 	        public void handle(ActionEvent e) {
-			    //ControllerImp.getLog().gameStart();
+			    ControllerImp.getLog().gameStart();
 			    primaryStage.close();
 			}
 		});

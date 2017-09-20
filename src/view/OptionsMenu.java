@@ -74,64 +74,7 @@ public class OptionsMenu extends Application {
 		CheckBox cbSounds = new CheckBox();
 		cbSounds.setSelected(false);
 		gridOptions.add(cbSounds, 1, 3);
-		
-<<<<<<< HEAD
-	
-		
-		
-		final ToggleGroup pawnsGroup = new ToggleGroup();
-		ImageView pawnsStandard = new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Pawns/Standard/b_Knight.png"), 80, 80, true, true));
-		gridPawns.add(pawnsStandard, 0, 0);
-		ImageView pawnsShadow = new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Pawns/Shadow/b_Knight.png"), 80, 80, true, true));
-		gridPawns.add(pawnsShadow, 1, 0);
-		standardChoice = new RadioButton();
-		gridPawns.add(standardChoice, 0, 1);
-		standardChoice.setToggleGroup(pawnsGroup);
-		standardChoice.setSelected(true);
-		shadowChoice = new RadioButton();
-		gridPawns.add(shadowChoice, 1, 1);
-		shadowChoice.setToggleGroup(pawnsGroup);
-		
-		final ToggleGroup boardsGroup = new ToggleGroup();
-		gridBoards.setVgap(3);
-		ImageView brownBoard = new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Menu/blackBoard.png"), 80, 80, true, true));
-		gridBoards.add(brownBoard, 0, 0);
-		ImageView blackBoard = new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Menu/brownBoard.png"), 80, 80, true, true));
-		gridBoards.add(blackBoard, 2, 0);
-		brownChoice = new RadioButton();
-		gridBoards.add(brownChoice, 0, 1);
-		brownChoice.setToggleGroup(boardsGroup);
-		brownChoice.setSelected(true);
-		blackChoice = new RadioButton();
-		gridBoards.add(blackChoice, 1, 1);
-		blackChoice.setToggleGroup(boardsGroup);
-		
-		Button home = new Button();
-		home.setGraphic(new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Menu/home.png"), 40, 40, true, true)));
-		gridBase.add(home, 1, 0);
-		home.setOnAction(new EventHandler<ActionEvent> () {
-			public void handle(ActionEvent e) {
-				if (cbTimer.isSelected()) {
-					ControllerImp.getLog().timeCheck();
-				}
-				if (cbMoves.isSelected()) {
-					ControllerImp.getLog().movesCheck();
-				}
-				if (cbThreat.isSelected()) {
-					ControllerImp.getLog().threatCheck();
-				}
-				if (cbSounds.isSelected()) {
-					ControllerImp.getLog().soundsCheck();
-				}
-				pawnsChoice();
-				boardChoice();
-				MainMenu mainMenuInterface = new MainMenu();
-				mainMenuInterface.start(primaryStage);
-			}
 			
-		});
-		
-=======
 		
 		final ToggleGroup pawnsGroup = new ToggleGroup();
 		ImageView pawnsStandard = new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Pawns/Standard/b_Knight.png"), 80, 80, true, true));
@@ -182,7 +125,6 @@ public class OptionsMenu extends Application {
 			
 		});
 		
->>>>>>> master
 		Scene scene = new Scene(gridBase, 900, 550);
 		stage.setScene(scene);
 		

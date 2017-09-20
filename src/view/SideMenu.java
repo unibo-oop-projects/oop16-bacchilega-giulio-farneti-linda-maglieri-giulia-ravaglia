@@ -62,9 +62,9 @@ OptionsGame options = new OptionsGame();
 		break;
 		case 3 :  rules.start(new Stage());
 		break;
-		case 4 : undoMove();
+		case 4 : //undoMove();
 		break;
-		case 5 : redoMove();
+		case 5 : //redoMove();
 		break;
 		default : break;
 		}
