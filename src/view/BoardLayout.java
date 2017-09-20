@@ -37,7 +37,7 @@ public class BoardLayout extends Application {
 			e.printStackTrace();
 		}
 		turn.setAlignment(Pos.BOTTOM_LEFT);
-		turn.setText("Player "+C.actualTurn(/*p*/));
+		//turn.setText("Player "+C.actualTurn(/*p*/));
 		b.setBottom(turn);
 		//b.setLeft(removedBox.getPane());
 		scene = new Scene(b, ScreenDim.getWidth(), ScreenDim.getHeight());

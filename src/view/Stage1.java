@@ -13,15 +13,15 @@ public class Stage1 extends Application {
 	BorderPane b = new BorderPane();
 	Button b1 = new Button("Win!");
 	ChoiceBox c = new ChoiceBox();
+	ChessBox c1 = new ChessBox();
 
 	@Override
 	public void start(Stage arg0) throws Exception {
-		// TODO Auto-generated method stub
 		
 	
 		this.stage = arg0;
 		b.setCenter(b1);
-		b1.setOnAction(e -> {this.stage.close(); c.show();});
+		b1.setOnAction(e -> {this.stage.close(); ChessBox.show();});
 		
 		scene = new Scene(b, 400, 400);
 		this.stage.setScene(scene);
