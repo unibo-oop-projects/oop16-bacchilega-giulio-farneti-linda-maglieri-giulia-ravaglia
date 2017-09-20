@@ -56,7 +56,7 @@ public class SideMenu {
 		break;
 		case 1 : { System.out.println("Gestisci i suoni..."); main.start(main.getPrimaryStage()); }
 		break;
-		case 2 :  {System.out.println("Vai al pannello impostazioni..."); options.start(options.getPrimaryStage());}
+		case 2 :  {System.out.println("Vai al pannello impostazioni...");/* OptionsGame.start();*/}
 		break;
 		case 3 : System.out.println("Guarda le regole principali..."); /*rules.start(rules.getPrimaryStage())*/;
 		break;

@@ -16,6 +16,7 @@ public class BoardLayout extends Application {
 	private static Chess C = Chess.getLog(); 
 	Label turn = new Label();
 	private static BoardLayout board ;
+	Players actualPlayer;
 	
 	
 	SideMenu verticalBox;
@@ -39,10 +40,11 @@ public class BoardLayout extends Application {
 			e.printStackTrace();
 		}
 		
-		turn.setText("Player "+C.getActualPlayer());
+		//String s = actualPlayer == Players.playerWhite ? "Player White:"  : "Player Black:" ;
+		//turn.setText(s);
 		b.setTop(turn);
 		turn.setAlignment(Pos.TOP_LEFT);
-		b.setLeft(PawnsRemoved.getLog().getPane());
+		//b.setLeft(PawnsRemoved.getLog().getPane());
 		scene = new Scene(b, ScreenDim.getWidth(), ScreenDim.getHeight());
 		scene.getStylesheets().addAll(BoardLayout.class.getResource("brownBoard.css").toExternalForm());
 		stage.setScene(scene);
@@ -51,9 +53,12 @@ public class BoardLayout extends Application {
 		
 	}
 	
-public void refresh(Players actualPlayer){
-		System.out.println("regreshing");
-		turn.setText("");	
+		public void refresh(Players actualPlayer){
+		if(actualPlayer.equals(Players.playerWhite)) {
+		turn.setText("Player White:");	
+		} else {
+		turn.setText("Player Black:");	
+		}
 		
 	}
 	
