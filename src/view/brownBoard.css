@@ -23,6 +23,12 @@
 	
 }
 
+#pawns-removed {
+	-fx-background-color : "#FFFFCC" ;
+	-fx-border-color : "#994C00" ;
+	-fx-border-width : 10 ;
+
+}
 #button-listener {
 	
 	-fx-background-color : linear-gradient(#FFFF99 , #331900);

@@ -33,7 +33,7 @@ OptionsGame options = new OptionsGame();
 		sideMenu.setPrefWidth(Utilities.VBOX_WIDTH);
 		sideMenu.setId("vertical-menu");
 		buttons = new ArrayList<>();
-		for(int i = 0 ; i < 6 ; i++){
+		for(int i = 0 ; i < 7 ; i++){
 			Button btn = new Button();
 			buttons.add(btn);
 			btn.setPrefSize(Utilities.BTN_WIDTH, Utilities.BTN_HEIGHT);
@@ -46,7 +46,7 @@ OptionsGame options = new OptionsGame();
 		}
 	
 		sideMenu.setAlignment(Pos.CENTER);
-		scene = new Scene(sideMenu, Utilities.VBOX_WIDTH, Utilities.BOARDSCENE_HEIGHT);
+		scene = new Scene(sideMenu, Utilities.VBOX_WIDTH, ScreenDim.getHeight());
 		scene.getStylesheets().addAll(this.getClass().getResource(/*OptionsMenu.getLog().boardChoice()*/  "blackBoard.css").toExternalForm());
 		return sideMenu;
 	}
@@ -66,6 +66,8 @@ OptionsGame options = new OptionsGame();
 		break;
 		case 5 : //redoMove();
 		break;
+		case 6 :  ConfirmBox.display("Confirm", "Are you sure you want to close the application?");
+		break ;
 		default : break;
 		}
 }

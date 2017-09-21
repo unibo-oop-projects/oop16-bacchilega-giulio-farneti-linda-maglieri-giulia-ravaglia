@@ -1,5 +1,5 @@
 .root {
-	-fx-background-image: url("/Menu/wallpaperblack.png");
+	-fx-background-image: url("/Menu/blueWallpaper.jpg");
 	
 }
 #button {
@@ -9,12 +9,12 @@
 	
 }
 #light-chess-button {
-	-fx-background-color : "#FFFFFF";
+	-fx-background-color : "#CCE5FF";
 	
 }
 
 #dark-chess-button {
-	-fx-background-color : "#000000";
+	-fx-background-color : "#003366";
 }
 
 #vertical-menu {
@@ -23,8 +23,15 @@
 	
 }
 
+#pawns-removed {
+	-fx-background-color : "#CCE5FF" ;
+	-fx-border-color : "#003366" ;
+	-fx-border-width : 10 ;
+
+}
+
 #button-listener {
-	-fx-background-color : linear-gradient(#FFFF66 , #331900);
+	-fx-background-color : linear-gradient(#CCFFFF , #000066);
 	-fx-background-radius: 50 ;
 	-fx-border-radius: 50;
 	-fx-border-color: "#000000";
