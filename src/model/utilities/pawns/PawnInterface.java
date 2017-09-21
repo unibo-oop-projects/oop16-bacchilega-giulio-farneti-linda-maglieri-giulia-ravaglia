@@ -35,14 +35,9 @@ public interface PawnInterface {
     Pair<Integer, Integer> getActualPosition();
 
     /**
-     * set the state of the variable 'isMoved' false.
+     * Decrement the number of moves of the pawn, after the reset-move command by Controller.
      */
-    void resetMove();
-
-    /**
-     * set the state if the variable 'isMoved' true.
-     */
-    void setMoved();
+    void decrementMoves();
 
     /**
      * Return the actual value of the variable 'isMoved'.

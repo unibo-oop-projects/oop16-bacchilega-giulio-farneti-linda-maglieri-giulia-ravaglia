@@ -12,7 +12,7 @@ import org.junit.Test;
 
 import model.Chessboard;
 import model.utilities.pawns.PawnTypes;
-import model.utilities.pawns.PawnFactory;
+import model.utilities.pawns.PawnGenerator;
 import utilities.Pair;
 import utilities.Players;
 
@@ -23,7 +23,7 @@ import utilities.Players;
  */
 public class TestChessboard {
     private static final Chessboard C = Chessboard.getLog();
-    PawnFactory factory = new PawnFactory();
+    PawnGenerator factory = new PawnGenerator();
     /**
      * Test Chessboard class.
      */

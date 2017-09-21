@@ -14,7 +14,7 @@ public abstract class Pawn implements PawnInterface {
     private final PawnTypes name;
     private final Players player;
     private Pair<Integer, Integer> actualPosition;
-    private boolean moved;
+    private Integer counterMoves;
 
     /**
      * Contructor of this class.
@@ -26,7 +26,7 @@ public abstract class Pawn implements PawnInterface {
         this.name = type;
         this.player = p;
         this.actualPosition = actualPosition;
-        this.moved = false;
+        this.counterMoves = 0;
     }
 
     /**
@@ -34,7 +34,7 @@ public abstract class Pawn implements PawnInterface {
      */
     public void setNewPosition(final Pair<Integer, Integer> next) {
         this.actualPosition = next;
-        this.setMoved();
+        this.counterMoves++;
     }
 
     /**
@@ -58,25 +58,19 @@ public abstract class Pawn implements PawnInterface {
         return this.actualPosition;
     }
 
-    /**
-     * 
-     */
-    public void resetMove() {
-        this.moved = false;
-    }
-
-    /**
-     * 
-     */
-    public void setMoved() {
-        this.moved = true;
-    }
 
     /**
      * @return true if the pawn has been moved, false otherwise
      */
     public boolean isMoved() {
-        return this.moved;
+        return this.counterMoves > 0;
+    }
+
+    /**
+     * Decrement the counter of moves.
+     */
+    public void decrementMoves() {
+        this.counterMoves -= 2;
     }
 
     /**
