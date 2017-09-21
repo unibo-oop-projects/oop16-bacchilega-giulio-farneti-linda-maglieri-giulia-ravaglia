@@ -4,6 +4,7 @@ import javafx.application.Application;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.geometry.Pos;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 import view.OptionsMenu;
 import javafx.scene.Scene;
@@ -14,6 +15,10 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
+
+import java.util.ArrayList;
+import java.util.List;
+
 import controller.Controller;
 import controller.ControllerImp;
 import controller.MainApplication;
@@ -21,7 +26,9 @@ import controller.MainApplication;
 
 public class MainMenu extends Application {
 	
-	Stage stage;
+	private Stage stage;
+	private List<Button> buttons = new ArrayList<>();
+	
     @Override
     public void start(Stage primaryStage) {
     	this.stage = primaryStage;
@@ -43,38 +50,60 @@ public class MainMenu extends Application {
 		vBtn.setPrefSize(160, 60);
 		vBtn.setAlignment(Pos.BOTTOM_CENTER);
 		
-		Button bPlay = new Button("Play");
-		bPlay.setMinSize(vBtn.getPrefWidth(), vBtn.getPrefHeight());
-		Button bOptions = new Button("Options");
-		bOptions.setMinSize(vBtn.getPrefWidth(), vBtn.getPrefHeight());
-		Button bCredits = new Button("Credits");
-		bCredits.setMinSize(vBtn.getPrefWidth(), vBtn.getPrefHeight());
-		
-		bPlay.setOnAction(new EventHandler<ActionEvent>() {
-	        public void handle(ActionEvent e) {
-			    ControllerImp.getLog().gameStart();
-			    primaryStage.close();
+		for (int i = 0; i < 3; i++) {
+			Button btn = new Button();
+			btn.setMinSize(vBtn.getPrefWidth(), vBtn.getPrefHeight());
+			switch(i) {
+				case 0:
+					btn.setText("Play");
+					break;
+				case 1:
+					btn.setText("Options");
+					break;
+				case 2:
+					btn.setText("Credits");
+					break;
+				default:
+					btn.setText("");
 			}
-		});
+			buttons.add(btn);
+			
+			btn.setOnAction(new EventHandler<ActionEvent>() {
+				@Override
+				public void handle(ActionEvent event) {
+					int idx = buttons.indexOf(event.getSource());
+					switch(idx) {
+						case 0: 
+							ControllerImp.getLog().gameStart();
+							primaryStage.close();
+							break;
+						case 1:
+							OptionsMenu optionInterface = new OptionsMenu();
+							optionInterface.start(primaryStage);
+							break;
+						case 2:
+							Credits creditsInterface = new Credits();
+							creditsInterface.start(primaryStage);
+							break;
+					}
+				}
+			});
+		}
 		
-		bOptions.setOnAction(new EventHandler<ActionEvent>() {
-	        public void handle(ActionEvent e) {
-			        OptionsMenu optionInterface = new OptionsMenu();
-			        optionInterface.start(primaryStage);
+		vBtn.getChildren().addAll(buttons);
+		border.setCenter(vBtn);
+		
+	
+		Button close = new Button();
+		close.setGraphic(new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Menu/close.png"), 40, 40, true, true)));
+		border.setBottom(close);
+		BorderPane.setAlignment(close, Pos.BOTTOM_LEFT);
+		close.setOnAction(new EventHandler<ActionEvent> () {
+			public void handle(ActionEvent e) {
+				primaryStage.close();
 			}
+			
 		});
-		
-		bCredits.setOnAction(new EventHandler<ActionEvent>() {
-	        public void handle(ActionEvent e) {
-			        Credits creditsInterface = new Credits();
-			        creditsInterface.start(primaryStage);
-			}
-		});
-		
-		vBtn.getChildren().add(bPlay);
-		vBtn.getChildren().add(bOptions);
-		vBtn.getChildren().add(bCredits);
-		border.setRight(vBtn);
 		
 		ImageView chessImage = new ImageView(new Image(getClass().getResource("/menu/chessImage.jpg").toExternalForm()));
 		chessImage.setFitHeight(300);

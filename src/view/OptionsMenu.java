@@ -20,11 +20,11 @@ import javafx.scene.text.Text;
 
 public class OptionsMenu extends Application {
 	
-	Stage stage;
-	RadioButton standardChoice = new RadioButton();
-	RadioButton shadowChoice = new RadioButton();
-	RadioButton brownChoice = new RadioButton();
-	RadioButton blackChoice = new RadioButton();
+	private Stage stage;
+	private RadioButton standardChoice = new RadioButton();
+	private RadioButton shadowChoice = new RadioButton();
+	private RadioButton brownChoice = new RadioButton();
+	private RadioButton blueChoice = new RadioButton();
 	
 	private static OptionsMenu OPTIONSMENU;
 	
@@ -90,13 +90,13 @@ public class OptionsMenu extends Application {
 		
 		final ToggleGroup boardsGroup = new ToggleGroup();
 		gridBoards.setVgap(3);
-		ImageView blackBoard = new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Menu/blackBoard.png"), 80, 80, true, true));
-		gridBoards.add(blackBoard, 0, 0);
+		ImageView blueBoard = new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Menu/blueBoard.png"), 80, 80, true, true));
+		gridBoards.add(blueBoard, 0, 0);
 		ImageView brownBoard = new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Menu/brownBoard.png"), 80, 80, true, true));
 		gridBoards.add(brownBoard, 2, 0);
-		gridBoards.add(blackChoice, 0, 1);
-		blackChoice.setToggleGroup(boardsGroup);
-		blackChoice.setSelected(true);
+		gridBoards.add(blueChoice, 0, 1);
+		blueChoice.setToggleGroup(boardsGroup);
+		blueChoice.setSelected(true);
 		gridBoards.add(brownChoice, 1, 1);
 		brownChoice.setToggleGroup(boardsGroup);
 		

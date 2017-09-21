@@ -5,6 +5,7 @@ import javafx.application.Application;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.geometry.Pos;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import javafx.scene.Scene;
@@ -21,7 +22,7 @@ import javafx.scene.text.Text;
 
 public class OptionsGame extends Application {
 	
-	Stage stage;
+	private Stage stage;
 	
 	@Override
 	public void start(Stage primaryStage) {
@@ -29,6 +30,7 @@ public class OptionsGame extends Application {
 		stage.setTitle("CheckMate!");
 		stage.initStyle(StageStyle.UNDECORATED);
 		stage.getIcons().add(new Image(getClass().getResourceAsStream("/Menu/chessIcon.png")));
+		stage.initModality(Modality.APPLICATION_MODAL);
 		
 		GridPane gridBase = new GridPane();
 		gridBase.setId("game-root");
@@ -47,6 +49,7 @@ public class OptionsGame extends Application {
 		gridOptions.setAlignment(Pos.TOP_LEFT);
 		gridOptions.setHgap(3);
 		gridOptions.setVgap(2);
+		
 		Label lMoves = new Label("Possible moves: ");
 		gridOptions.add(lMoves, 0, 1);
 		CheckBox cbMoves = new CheckBox();
@@ -82,6 +85,7 @@ public class OptionsGame extends Application {
 		});
 		
 		Scene scene = new Scene(gridBase, 600, 450);
+		stage.initModality(Modality.APPLICATION_MODAL);
 		stage.setScene(scene);
 		
 		scene.getStylesheets().add(MainMenu.class.getResource("InitialMenu.css").toExternalForm());

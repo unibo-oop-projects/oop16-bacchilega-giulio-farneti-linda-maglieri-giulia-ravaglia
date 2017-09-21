@@ -1,5 +1,7 @@
 package view;
 	
+import java.net.URL;
+
 import javafx.application.Application;
 import javafx.stage.Stage;
 import javafx.scene.Parent;
@@ -16,10 +18,12 @@ public class RulesBook extends Application {
 	private static RulesBook RULESBOOK;
 
 	public void start(Stage primaryStage) {
-		this.stage = primaryStage;
+		//this.stage = primaryStage;
 		try {
 			stage = primaryStage;
-            root = FXMLLoader.load(this.getClass().getClassLoader().getResource("Index.fxml"));			
+			System.out.println(this.getClass().getClassLoader().getResource("Index.fxml"));
+           String s = this.getClass().getClassLoader().getResource("Index.fxml").toString();
+			root = FXMLLoader.Load(s);
 			scene = new Scene(root);
 			scene.getStylesheets().add(getClass().getResource("application.css").toExternalForm());
 			stage.setScene(scene);
