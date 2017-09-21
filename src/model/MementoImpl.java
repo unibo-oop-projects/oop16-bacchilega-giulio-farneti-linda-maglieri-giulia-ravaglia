@@ -33,7 +33,6 @@ public class MementoImpl implements Memento {
     @Override
     public void setNewRemoved(final Pawn removed, final Pair<Integer, Integer> position) {
         this.removedPawn.put(this.counter, new Pair<>(removed, position));
-        System.out.println(this.removedPawn);
     }
 
     @Override
