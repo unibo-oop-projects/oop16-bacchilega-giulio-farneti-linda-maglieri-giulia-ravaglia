@@ -36,9 +36,6 @@ public class TestPawns {
         king.setNewPosition(new Pair<Integer, Integer>(1, 1));
         assertTrue(king.isMoved());
 
-        king.resetMove();
-        assertFalse(king.isMoved());
-
         Pawn sp = new SimplePawn(PawnTypes.SimplePawn, Players.playerWhite, new Pair<>(0, 1));
         sp.setAfterCreation();
         assertTrue(sp.getPossibleMoves().containsAll(Arrays.asList(new Pair<>(0, 2), 
