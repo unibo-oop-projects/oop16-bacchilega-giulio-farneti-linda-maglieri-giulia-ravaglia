@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
+import controller.ControllerImp;
 import javafx.event.ActionEvent;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -33,7 +34,7 @@ OptionsGame options = new OptionsGame();
 		sideMenu.setPrefWidth(Utilities.VBOX_WIDTH);
 		sideMenu.setId("vertical-menu");
 		buttons = new ArrayList<>();
-		for(int i = 0 ; i < 7 ; i++){
+		for(int i = 0 ; i < 6 ; i++){
 			Button btn = new Button();
 			buttons.add(btn);
 			btn.setPrefSize(Utilities.BTN_WIDTH, Utilities.BTN_HEIGHT);
@@ -47,7 +48,7 @@ OptionsGame options = new OptionsGame();
 	
 		sideMenu.setAlignment(Pos.CENTER);
 		scene = new Scene(sideMenu, Utilities.VBOX_WIDTH, ScreenDim.getHeight());
-		scene.getStylesheets().addAll(this.getClass().getResource(/*OptionsMenu.getLog().boardChoice()*/  "blackBoard.css").toExternalForm());
+		scene.getStylesheets().addAll(this.getClass().getResource( "blackBoard.css").toExternalForm());
 		return sideMenu;
 	}
 	
@@ -62,11 +63,9 @@ OptionsGame options = new OptionsGame();
 		break;
 		case 3 :  rules.start(new Stage());
 		break;
-		case 4 : //undoMove();
+		case 4 : ControllerImp.getLog().undoMove();
 		break;
-		case 5 : //redoMove();
-		break;
-		case 6 :  ConfirmBox.display("Confirm", "Are you sure you want to close the application?");
+		case 5 :  ConfirmBox.display("Confirm", "Are you sure you want to close the application?");
 		break ;
 		default : break;
 		}
