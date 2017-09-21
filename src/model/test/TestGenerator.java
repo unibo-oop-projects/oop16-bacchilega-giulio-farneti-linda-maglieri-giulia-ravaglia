@@ -19,7 +19,7 @@ import utilities.Players;
  * @author : Giulio Bacchilega
  *
  */
-public class TestFactory {
+public class TestGenerator {
 
     /**
      * Test PawnFactory class.
