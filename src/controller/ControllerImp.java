@@ -26,6 +26,8 @@ public class ControllerImp implements Controller{
 	private static final GameLogic GL = GameLogic.getLog();
 	private static final Chessboard CH = Chessboard.getLog();
 	private static final Chess VIEW = Chess.getLog();
+	private  PossibleMoves absMove ;
+	
 	private Set<Pair<Integer,Integer>> possibleMoves;
 	private Map<Players,List<Pawn>> eatenPawn = new HashMap<>(); //associa a ogni giocatore la lista dei suoi pezzi mangiati
 	private List<Map<Players , Pair<List<Pawn>,List<Pawn>> > > imm = new ArrayList<>(); //in each position in this list there is a map that rappresent the image of the game at
@@ -60,6 +62,12 @@ public class ControllerImp implements Controller{
 	
 	public void movesCheck(){
 		activeDeactive(this.seePossibleMove);
+		
+		if(this.seePossibleMove){ /*istanzio l oggetto giusto in funzione delle impostazioni*/
+			absMove= new MovesActive();
+		}else{
+			absMove= new MovesDisabled();
+		}
 	}
 	
 	public void soundsCheck(){
@@ -68,13 +76,19 @@ public class ControllerImp implements Controller{
 	
 	public void threatCheck(){
 		activeDeactive(this.seeThreatPawn);
+		
+		if(this.seeThreatPawn){
+			AbsThreat=new ThreatActive();
+		}else{
+			AbsThreat= new ThreatActive();
+		}
 	}
 	
 	private void activeDeactive(boolean b){
 		if(b){
-			b=true;
-		}else{
 			b=false;
+		}else{
+			b=true;
 		}
 	}
 	
@@ -128,7 +142,7 @@ public class ControllerImp implements Controller{
 						
 			}
 			
-			if(GL.isCheckMate()){/*ti dice se il giocatore attuale è sotto scacco*//*va contollato dopo che cambio il turno*/
+			if(GL.isCheckMate()){  /*ti dice se il giocatore attuale è sotto scacco*//*va contollato dopo che cambio il turno*/
 				VIEW.checkMate(GL.getActualPlayer());
 				
 			}
@@ -221,7 +235,7 @@ public class ControllerImp implements Controller{
 		eatenPawn.get(Players.opposite() ).add(eaten); /*aggiungo il pezzo mangiato nella lista dei pezzi mangiati*/
 		
 		System.out.println(eatenPawn);
-		//PawnsRemoved.getLog().pawnsDisplay(eatenPawn);
+		PawnsRemoved.getLog().pawnsDisplay(eatenPawn);
 		
 		CH.removePawn(endPosition, Players.opposite());//notifico il model
 		
