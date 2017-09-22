@@ -11,6 +11,8 @@ import java.util.Set;
 import javafx.stage.Stage;
 import model.Chessboard;
 import model.GameLogic;
+import model.Memento;
+import model.MementoImpl;
 import model.Movement;
 import utilities.Castling;
 import utilities.Pair;
@@ -26,16 +28,22 @@ public class ControllerImp implements Controller{
 	private static final GameLogic GL = GameLogic.getLog();
 	private static final Chessboard CH = Chessboard.getLog();
 	private static final Chess VIEW = Chess.getLog();
+	private static final Memento MEM = MementoImpl.getLog();
 	private PossibleMoves absMove = new MovesDisabled();
-	private ThreatPawns absThreat;
+	private ThreatPawns absThreat = new ThreatDisabled();
+	
 	private Set<Pair<Integer,Integer>> possibleMoves;
 	private Map<Players,List<Pawn>> eatenPawn = new HashMap<>(); //associa a ogni giocatore la lista dei suoi pezzi mangiati
-	private List<Map<Players , Pair<List<Pawn>,List<Pawn>> > > imm = new ArrayList<>(); //in each position in this list there is a map that rappresent the image of the game at
+	//private List<Map<Players , Pair<List<Pawn>,List<Pawn>> > > imm = new ArrayList<>(); //in each position in this list there is a map that rappresent the image of the game at
 	//the game for each player in each turn. there are 2 list for each Player, the first rapresent his Pawn on chessboard and the second list rapresent his eaten Pawn
 	private Pawn selectedPawn ;
 	private Castling type;
 	private int turnoAttuale=1;/*il massimo turno al quale si è arrivati*/
 	private int turno=1;/*il turno con il quale si naviga tra i turni passati*/
+	
+	private Rook storedRook;
+	private List<Pair<Pawn, Pair<Integer,Integer>>> storedList = new ArrayList<>();
+    private Pair<Integer, Integer> storedRookPosition;
 	
 	private boolean seePossibleMove=false; /*campi per vedere se è attivo il tempo/le mosse possibili/pedine minacciate/suoni*/
 	private boolean seeThreatPawn=false;
@@ -47,12 +55,12 @@ public class ControllerImp implements Controller{
 		
 		eatenPawn.put(GL.getActualPlayer(), new ArrayList<>() );
 		eatenPawn.put(Players.opposite() , new ArrayList<>() );
-		
-		Map<Players,Pair<List<Pawn>,List<Pawn>>> imageTurn = new HashMap(); /*salvo l'immagine del giocatore1 alla partenza*/		
+		/*
+		Map<Players,Pair<List<Pawn>,List<Pawn>>> imageTurn = new HashMap(); salvo l'immagine del giocatore1 alla partenza	
 		imageTurn.put( GL.getActualPlayer() , new Pair( CH.getMapOfPlayers().get(GL.getActualPlayer()) , eatenPawn.get(GL.getActualPlayer()) ) );
 		imm.add(imageTurn);
 		imm.get(0).put( GL.getActualPlayer(), new Pair( CH.getMapOfPlayers().get(GL.getActualPlayer()) , eatenPawn.get(GL.getActualPlayer()) ) );
-		
+		*/
 		//gameStart();
 	}
 	
@@ -61,11 +69,10 @@ public class ControllerImp implements Controller{
 	}
 	
 	public void movesCheck(){
-		//System.out.println("AAAAAAAAAAAAAAAAAAA");
 		
-		seePossibleMove= activeDeactive(this.seePossibleMove);
+		seePossibleMove=activeDeactive(this.seePossibleMove);
 		
-		if(this.seePossibleMove){ /*istanzio l oggetto giusto in funzione delle impostazioni*/
+		if(this.seePossibleMove){ 
 			absMove= new MovesActive();
 		}else{
 			absMove= new MovesDisabled();
@@ -129,6 +136,13 @@ public class ControllerImp implements Controller{
 				
 				VIEW.setNextMove(selectedPawn, selectedPawn.getActualPosition() , endPosition);// fa muovere la pedina nella view
 				VIEW.repaintTable();
+				
+				//List<Pair<Pawn,Pair<Integer,Integer>>> mem = new ArrayList<>();
+				//Mem.add(new Pair(selectedPawn, selectedPawn.getActualPosition()));
+				this.storedList.add(new Pair<>(selectedPawn, selectedPawn.getActualPosition()));
+				System.out.println(this.storedList);
+				MEM.setNewMovements(this.storedList); //tiene traccia nel memento
+				
 				GL.setNextMove(selectedPawn, endPosition);//muove la pedina nel model
 				
 				if(isPawnOnLimit()){
@@ -159,12 +173,29 @@ public class ControllerImp implements Controller{
 	}
 	
 	public void undoMove(){
-		if(turno>0){
-			turno--;
-			restoreTurn(this.turno);
-		}
+		Pair<Pawn, Pair<Integer, Integer>> removedPawn = null;
+	    List<Pair<Pawn, Pair<Pair<Integer,Integer>, Pair<Integer,Integer>>>> lastMoved = MEM.getLast();
+	    removedPawn = MEM.getRemovedPawn();
+	     
+	    for (Pair<Pawn, Pair<Pair<Integer,Integer>, Pair<Integer,Integer>>> p : lastMoved){
+	    	VIEW.setNextMove(p.getX(), p.getX().getActualPosition(), p.getY().getX());
+	        GL.restoreMoves(p.getX(), p.getY().getX());
+	    }
+	    if (removedPawn != null){
+	    	GL.putRemovedPawn(removedPawn.getX(), removedPawn.getY());
+	    	eatenPawn.get(GL.getActualPlayer()).remove(removedPawn.getX());
+	    	PawnsRemoved.getLog().pawnsDisplay(eatenPawn);
+	    }
+	    GL.changePlayer();
+	    VIEW.setPawnsIntoChessBoard(CH.getMapOfPlayers());
+	    
+	    
+	    this.storedList = new ArrayList<>();
+	    this.storedRook = null;
+	    this.storedRookPosition = null;
+		
 	}
-	
+	/*
 	public void redoMove(){
 		if(turnoAttuale>turno){
 			turno++;
@@ -188,7 +219,7 @@ public class ControllerImp implements Controller{
 		PawnsRemoved.getLog().pawnsDisplay(pawnEaten);
 		
 		
-	}
+	}*/
 	
 	private boolean isPawnOnLimit(){
 		if (selectedPawn.compare(PawnTypes.SimplePawn)){
@@ -201,6 +232,13 @@ public class ControllerImp implements Controller{
 	}
 	
 	private void castling(Pair<Integer,Integer> endPosition){
+		
+		this.storedRook=(Rook) CH.getPawnByCoordinate(((King)selectedPawn).getCastlingReference().get(GL.getCastlingMoves(selectedPawn.getPlayer()).get(endPosition)).getY());
+		this.storedRookPosition = this.storedRook.getActualPosition();
+		this.storedList.add(new Pair<>(selectedPawn,selectedPawn.getActualPosition()));
+		this.storedList.add(new Pair<>(this.storedRook,storedRookPosition));
+		MEM.setNewMovements(storedList);
+		
 		GL.setCastling(this.type, (King)selectedPawn);
 		GL.setNextMove(selectedPawn, endPosition);
 		
@@ -239,20 +277,22 @@ public class ControllerImp implements Controller{
 		
 		VIEW.removePawn(endPosition);//notifico la view
 		
+		MEM.setNewRemoved(CH.getPawnByCoordinate(endPosition), endPosition);
 		
 	}
 	
 
 	
 	private void changeTurn(){
+		/*
 		if(this.turno != this.turnoAttuale){
 			this.turnoAttuale=this.turno;	
 		}
-		
-		Map<Players,Pair<List<Pawn>,List<Pawn>>> imageTurn = new HashMap(); /*salvo l'immagine del giocatore1 */		
+		*//*
+		Map<Players,Pair<List<Pawn>,List<Pawn>>> imageTurn = new HashMap(); salvo l'immagine del giocatore1 	
 		imageTurn.put( GL.getActualPlayer() , new Pair( CH.getMapOfPlayers().get(GL.getActualPlayer()) , eatenPawn.get(GL.getActualPlayer()) ) )  ;
 		imm.add(imageTurn);
-		
+		*/
 		
 		if(GL.isOppositePlayerUnderCheck()){
 			//VIEW.checkMate(Players.opposite());
@@ -262,17 +302,17 @@ public class ControllerImp implements Controller{
 		GL.changePlayer();
 		
 		/*salvo l immagine dell'altro giocatore allo stesso turno*/
-		imm.get(turno).put( GL.getActualPlayer(), new Pair( CH.getMapOfPlayers().get(GL.getActualPlayer()) , eatenPawn.get(GL.getActualPlayer()) ) );
-		
-		//System.out.println(imm.get(turno));
-		
-		
+		//imm.get(turno).put( GL.getActualPlayer(), new Pair( CH.getMapOfPlayers().get(GL.getActualPlayer()) , eatenPawn.get(GL.getActualPlayer()) ) );
+		//System.out.println(imm.get(turno));	
+		/*
 		this.turno++;
 		this.turnoAttuale++;
+		*/
 		
 		VIEW.actualTurn(GL.getActualPlayer());
 		
-		VIEW.showThreatenedPawns(CH.threatenedPawnsInCoordinates());
+		absThreat.viewThreatPawn(CH.threatenedPawnsInCoordinates());//eventualmente da aggiungere anche nel onChessboardHit
+		
 		
 		this.selectedPawn = null;	
 	}
