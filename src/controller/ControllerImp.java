@@ -26,7 +26,7 @@ public class ControllerImp implements Controller{
 	private static final GameLogic GL = GameLogic.getLog();
 	private static final Chessboard CH = Chessboard.getLog();
 	private static final Chess VIEW = Chess.getLog();
-	private PossibleMoves absMove;
+	private PossibleMoves absMove = new MovesDisabled();
 	private ThreatPawns absThreat;
 	private Set<Pair<Integer,Integer>> possibleMoves;
 	private Map<Players,List<Pawn>> eatenPawn = new HashMap<>(); //associa a ogni giocatore la lista dei suoi pezzi mangiati
@@ -61,7 +61,9 @@ public class ControllerImp implements Controller{
 	}
 	
 	public void movesCheck(){
-		activeDeactive(this.seePossibleMove);
+		//System.out.println("AAAAAAAAAAAAAAAAAAA");
+		
+		seePossibleMove= activeDeactive(this.seePossibleMove);
 		
 		if(this.seePossibleMove){ /*istanzio l oggetto giusto in funzione delle impostazioni*/
 			absMove= new MovesActive();
@@ -84,12 +86,8 @@ public class ControllerImp implements Controller{
 		}
 	}
 	
-	private void activeDeactive(boolean b){
-		if(b){
-			b=false;
-		}else{
-			b=true;
-		}
+	private boolean activeDeactive(boolean b){
+		return !b;
 	}
 	
 	public void gameStart(){/*metodo chiamato dalla view quando bisogna stampare i pezzi*/
@@ -234,7 +232,7 @@ public class ControllerImp implements Controller{
 		
 		eatenPawn.get(Players.opposite() ).add(eaten); /*aggiungo il pezzo mangiato nella lista dei pezzi mangiati*/
 		
-		System.out.println(eatenPawn);
+		//System.out.println(eatenPawn);
 		PawnsRemoved.getLog().pawnsDisplay(eatenPawn);
 		
 		CH.removePawn(endPosition, Players.opposite());//notifico il model
