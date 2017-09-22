@@ -1,17 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.*?>
-<?import javafx.scene.image.*?>
-<?import javafx.scene.text.*?>
-<?import javafx.scene.control.*?>
 <?import java.lang.*?>
+<?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.IndexController">
+<AnchorPane xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/8">
 	<children>
-		<fx:include fx:id="base" source="RulesBook.fxml" />
-      <VBox layoutX="71.0" layoutY="53.0" prefHeight="545.0" prefWidth="443.0">
+		<fx:include fx:id="base" source="RuleBase.fxml" />
+      <VBox layoutX="81.0" layoutY="63.0" prefHeight="545.0" prefWidth="443.0">
          <children>
             <Label text="Control the Center of the Chessboard">
                <font>
@@ -35,13 +34,13 @@
             </Label>
          </children>
       </VBox>
-      <Button layoutX="724.0" layoutY="268.0" mnemonicParsing="false" prefHeight="116.0" prefWidth="166.0" style="-fx-background-color: transparent;" text="Play now!">
-         <font>
-            <Font name="Kristen ITC" size="26.0" />
-         </font>
+      <Button layoutX="744.0" layoutY="288.0" mnemonicParsing="false" prefHeight="116.0" prefWidth="166.0" style="-fx-background-color: transparent;" text="Play now!">
          <cursor>
             <Cursor fx:constant="HAND" />
          </cursor>
+         <font>
+            <Font name="Kristen ITC" size="26.0" />
+         </font>
       </Button>
 	</children>
 </AnchorPane>

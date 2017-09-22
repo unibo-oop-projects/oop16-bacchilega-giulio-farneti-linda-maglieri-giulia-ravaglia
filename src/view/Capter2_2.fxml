@@ -1,22 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.image.*?>
-<?import javafx.scene.text.*?>
-<?import javafx.scene.control.*?>
 <?import java.lang.*?>
+<?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.IndexController">
+<AnchorPane xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/8">
 	<children>
-		<fx:include fx:id="base" source="RulesBook.fxml" />
-      <BorderPane layoutX="32.0" layoutY="9.0" prefHeight="671.0" prefWidth="530.0">
-         <top>
-            <Label alignment="BOTTOM_CENTER" contentDisplay="TOP" prefHeight="115.0" prefWidth="530.0" text="2.2 How to Move the Queen in Chess" BorderPane.alignment="CENTER">
-               <font>
-                  <Font name="Kristen ITC" size="26.0" />
-               </font></Label>
-         </top>
+		<fx:include fx:id="base" source="RuleBase.fxml" />
+      <BorderPane layoutX="42.0" layoutY="19.0" prefHeight="671.0" prefWidth="530.0">
          <center>
             <Label alignment="TOP_CENTER" prefHeight="446.0" prefWidth="413.0" text="The queen is the most powerful piece.&#10;She can move in any one straight direction -&#10;forward, backward, sideways, or diagonally -&#10;as far as possible as long as she does not&#10;move through any of her own pieces.&#10;And, like with all pieces, if the queen&#10;captures an opponent's piece her move is over.&#10;Notice how the white queen captures the&#10;blackqueen and then the black king is &#10;forced to move." BorderPane.alignment="CENTER">
                <font>
@@ -24,10 +18,17 @@
                </font>
             </Label>
          </center>
+         <top>
+            <Label alignment="BOTTOM_CENTER" contentDisplay="TOP" prefHeight="115.0" prefWidth="530.0" text="2.2 How to Move the Queen in Chess" BorderPane.alignment="CENTER">
+               <font>
+                  <Font name="Kristen ITC" size="26.0" />
+               </font>
+            </Label>
+         </top>
       </BorderPane>
-      <ImageView fitHeight="330.0" fitWidth="330.0" layoutX="650.0" layoutY="175.0" pickOnBounds="true" preserveRatio="true" AnchorPane.rightAnchor="120.0">
+      <ImageView fitHeight="330.0" fitWidth="330.0" layoutX="670.0" layoutY="195.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../../CheckMate_Repository/image/RulesBook/cap2_2.gif" />
+            <Image url="@../../image/RulesBook/cap2_2.gif" />
          </image>
       </ImageView>
 	</children>

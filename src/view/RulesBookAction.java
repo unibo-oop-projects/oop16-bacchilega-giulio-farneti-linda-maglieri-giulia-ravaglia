@@ -3,13 +3,10 @@ package view;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-import controller.BookControl;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
-
-import controller.BookControl;
 
 public class RulesBookAction {
 	
@@ -36,13 +33,13 @@ public class RulesBookAction {
     @FXML
     void doButtonNext(ActionEvent event) {
     	System.out.println("Next page");
-    	BookControl.getLog().nextPage();
+    	//BookControl.getLog().nextPage();	
     }
     
     @FXML
     void doButtonPrevious(ActionEvent event) {
     	System.out.println("Previous page");
-        BookControl.getLog().previousPage();
+        //BookControl.getLog().previousPage();
     }
     
 }
