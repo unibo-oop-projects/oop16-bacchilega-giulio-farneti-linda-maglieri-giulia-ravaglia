@@ -1,0 +1,108 @@
+package controller;
+
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.text.SimpleDateFormat;
+
+import javax.swing.Timer;
+
+
+public abstract class Time {
+	private static final int MINUTI = 5;
+	private static final int DURATION = 60000 * MINUTI;
+	
+	protected Timer t1;
+	protected Timer t2;
+	private long duration = DURATION;
+	
+	private long startTime1=-1; 
+	private boolean init1=true;
+	private long now1;
+	private long clockTime1;
+	private long stop1;
+	
+	private long startTime2=-1; 
+	private boolean init2=true;
+	private long now2;
+	private long clockTime2;
+	private long stop2;
+	
+	public Time(){
+		t1 = new Timer(100,new ActionListener(){
+        	public void actionPerformed(ActionEvent e){
+        		if(startTime1<0){
+        			startTime1 = System.currentTimeMillis();
+        		}
+        		now1 = System.currentTimeMillis();
+        		clockTime1 = now1 - startTime1;       		
+        		if(clockTime1 >= duration){
+        			clockTime1=duration;
+        			t1.stop();
+        			//VIEW O CONTROLLARE /*MESAGGIO SCONFITTA*/
+        		}
+        		SimpleDateFormat df = new SimpleDateFormat("mm:ss");
+        		//VIEW.setText(df.format(duration - clockTime1));		
+        	}       		
+		});	
+		t2 = new Timer(100,new ActionListener(){
+        	public void actionPerformed(ActionEvent e){
+        		if(startTime2<0){
+        			startTime2 = System.currentTimeMillis();
+        		}
+        		now2 = System.currentTimeMillis();
+        		clockTime2 = now2 - startTime2;
+        		if(clockTime2 >= duration){
+        			clockTime2=duration;
+        			t2.stop();
+        			//VIEW O CONTROLLARE /*MESAGGIO SCONFITTA*/
+        			
+        		}
+        		SimpleDateFormat df = new SimpleDateFormat("mm:ss");     
+        		//VIEW.setText(df.format(duration - clockTime));
+        	}
+		});	
+	}
+	abstract void startTimer();
+	
+	abstract void stopTimer();
+	
+	
+	
+	protected void startTimer1(){
+		if(!t1.isRunning() && init1){
+			init1=false;
+			startTime1=-1;
+			t1.start();
+		}else{
+			startTime1 = System.currentTimeMillis() - stop1 + startTime1;
+			t1.start();
+		}
+	}
+	
+	protected void startTimer2(){
+		if(!t2.isRunning() && init2){
+			init2=false;
+			startTime2=-1;
+			t2.start();
+		}else{
+			startTime2 = System.currentTimeMillis() - stop2 + startTime2;
+			t2.start();
+		}	
+	}
+	
+	protected void stopTimer1(){
+		stop1=System.currentTimeMillis();
+		t1.stop();
+		startTimer2();
+	}
+	
+	protected void stopTimer2(){
+		stop2=System.currentTimeMillis();
+		t2.stop();
+		startTimer1();
+	}
+	
+	
+	
+
+}
