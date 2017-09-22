@@ -26,8 +26,8 @@ public class ControllerImp implements Controller{
 	private static final GameLogic GL = GameLogic.getLog();
 	private static final Chessboard CH = Chessboard.getLog();
 	private static final Chess VIEW = Chess.getLog();
-	private  PossibleMoves absMove ;
-	
+	private PossibleMoves absMove;
+	private ThreatPawns absThreat;
 	private Set<Pair<Integer,Integer>> possibleMoves;
 	private Map<Players,List<Pawn>> eatenPawn = new HashMap<>(); //associa a ogni giocatore la lista dei suoi pezzi mangiati
 	private List<Map<Players , Pair<List<Pawn>,List<Pawn>> > > imm = new ArrayList<>(); //in each position in this list there is a map that rappresent the image of the game at
@@ -78,9 +78,9 @@ public class ControllerImp implements Controller{
 		activeDeactive(this.seeThreatPawn);
 		
 		if(this.seeThreatPawn){
-			AbsThreat=new ThreatActive();
+			absThreat= new ThreatActive();
 		}else{
-			AbsThreat= new ThreatActive();
+			absThreat= new ThreatDisabled();
 		}
 	}
 	
