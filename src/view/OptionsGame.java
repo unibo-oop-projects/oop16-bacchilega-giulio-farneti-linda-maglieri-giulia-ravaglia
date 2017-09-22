@@ -30,7 +30,6 @@ public class OptionsGame extends Application {
 		stage.setTitle("CheckMate!");
 		stage.initStyle(StageStyle.UNDECORATED);
 		stage.getIcons().add(new Image(getClass().getResourceAsStream("/Menu/chessIcon.png")));
-		stage.initModality(Modality.APPLICATION_MODAL);
 		
 		GridPane gridBase = new GridPane();
 		gridBase.setId("game-root");

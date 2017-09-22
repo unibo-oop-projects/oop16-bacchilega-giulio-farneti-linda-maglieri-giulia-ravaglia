@@ -56,7 +56,7 @@ public class BoardLayout extends Application {
 		System.out.println("COLOR: "+path);
 		scene.getStylesheets().addAll(BoardLayout.class.getResource(path).toExternalForm());
 		stage.setScene(scene);
-		stage.setResizable(false);
+		//stage.setResizable(false);
 		stage.show();
 		
 	}
