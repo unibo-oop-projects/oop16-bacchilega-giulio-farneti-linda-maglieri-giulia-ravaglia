@@ -110,7 +110,7 @@ public class ControllerImp implements Controller{
 					
 					getPossibleMoves(hit); /*ritorno le mosse possibili*/
 					
-					VIEW.showAllowedMoves(this.possibleMoves); /*fa mostrare alla view le mosse possibili*/
+					absMove.checkPossibleMoves(this.possibleMoves);
 				}
 			}else{ /*la caselle non contiene un pezzo*/
 				selectedPawn=null;
@@ -205,7 +205,7 @@ public class ControllerImp implements Controller{
 	private void castling(Pair<Integer,Integer> endPosition){
 		GL.setCastling(this.type, (King)selectedPawn);
 		GL.setNextMove(selectedPawn, endPosition);
-		//VIEW.setNextMove(selectedPawn, selectedPawn.getActualPosition() , endPosition);
+		
 		VIEW.reset();
 		VIEW.repaintTable();
 		VIEW.setPawnsIntoChessBoard(CH.getMapOfPlayers());
@@ -257,8 +257,8 @@ public class ControllerImp implements Controller{
 		
 		
 		if(GL.isOppositePlayerUnderCheck()){
-			VIEW.checkMate(Players.opposite());
-			//VIEW.checkMated(p);
+			//VIEW.checkMate(Players.opposite());
+			VIEW.checkMated(GL.getActualPlayer());
 		}
 
 		GL.changePlayer();

@@ -1,11 +1,11 @@
 package controller;
 
+import java.util.Set;
+
+import utilities.Pair;
+
 public class MovesDisabled extends PossibleMoves{
 
-	
-	void getPossibleMoves() {
-		
-		
-	}
+	void checkPossibleMoves(Set<Pair<Integer, Integer>> possibleMoves) {}
 
 }

@@ -1,11 +1,13 @@
 package controller;
 
+import java.util.Set;
+import utilities.Pair;
+import view.Chess;
+
 public class MovesActive extends PossibleMoves{
 
-	@Override
-	void getPossibleMoves() {
-		
-		
+	void checkPossibleMoves(Set<Pair<Integer,Integer>> possibleMoves) {
+		VIEW.showAllowedMoves(possibleMoves); 
 	}
 
 }
