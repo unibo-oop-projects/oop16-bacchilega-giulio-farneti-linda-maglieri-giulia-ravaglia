@@ -9,7 +9,7 @@ import utilities.Players;
 /**
  * 
  */
-public class PawnFactory {
+public class PawnGenerator implements Generator {
 
     /**
      * Contructor of this class.

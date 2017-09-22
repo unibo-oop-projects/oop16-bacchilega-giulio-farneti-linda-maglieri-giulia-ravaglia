@@ -5,6 +5,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 import utilities.Players;
 import utilitiesView.ScreenDimension.ScreenDim;
 
@@ -56,7 +57,12 @@ public class BoardLayout extends Application {
 		System.out.println("COLOR: "+path);
 		scene.getStylesheets().addAll(BoardLayout.class.getResource(path).toExternalForm());
 		stage.setScene(scene);
+<<<<<<< HEAD
 		//stage.setResizable(false);
+=======
+		stage.setResizable(false);
+		stage.initStyle(StageStyle.UNDECORATED);
+>>>>>>> master
 		stage.show();
 		
 	}

@@ -14,6 +14,7 @@ import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import javafx.util.Duration;
 import utilities.Players;
+import utilitiesView.Utilities;
 public class VictoryPanel {
 	
 	
@@ -30,7 +31,7 @@ public class VictoryPanel {
 		Reflection reflection = new Reflection();
 		reflection.setFraction(0.8);
 		
-		scene = new Scene(s, 500,500);
+		scene = new Scene(s, Utilities.POPUP_WIDTH,Utilities.POPUP_HEIGHT);
 		Label label1 = new Label("Player");
 		label1.setEffect(reflection);
 		label1.setId("label1");

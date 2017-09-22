@@ -180,4 +180,16 @@ public final class GameLogic implements Logic {
         }
         return log;
     }
+
+    @Override
+    public void putRemovedPawn(final Pawn removed, final Pair<Integer, Integer> pair) {
+        C.putPawn(removed, pair, removed.getPlayer());
+        this.notifyObservers(removed, pair, pair);
+    }
+
+    @Override
+    public void restoreMoves(final Pawn pawn, final Pair<Integer, Integer> next) {
+        pawn.decrementMoves();
+        this.setNextMove(pawn, next);
+    }
 }

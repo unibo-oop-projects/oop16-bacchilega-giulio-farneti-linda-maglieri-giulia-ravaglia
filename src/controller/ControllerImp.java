@@ -220,7 +220,12 @@ public class ControllerImp implements Controller{
 		
 		eatenPawn.get(Players.opposite() ).add(eaten); /*aggiungo il pezzo mangiato nella lista dei pezzi mangiati*/
 		
+<<<<<<< HEAD
 		PawnsRemoved.getLog().pawnsDisplay(eatenPawn);
+=======
+		System.out.println(eatenPawn);
+		//PawnsRemoved.getLog().pawnsDisplay(eatenPawn);
+>>>>>>> master
 		
 		CH.removePawn(endPosition, Players.opposite());//notifico il model
 		

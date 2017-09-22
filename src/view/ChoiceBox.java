@@ -21,7 +21,6 @@ import utilitiesView.Utilities;
 public class ChoiceBox  {
 	List<Button> buttons;
 	Button btn;
-	private static final int DIMENSION = 40;
 	public  void show(Players p){
 		
 		Stage stage = new Stage();
@@ -30,7 +29,7 @@ public class ChoiceBox  {
 		HBox choosePawns = new HBox(10);
 		choosePawns.setAlignment(Pos.CENTER);
 		buttons = new ArrayList<>();
-		scene = new Scene(anchor,500,300);
+		scene = new Scene(anchor,Utilities.POPUP_WIDTH,Utilities.POPUP_HEIGHT);
 		/* inserisco i bottoni*/
 		
 		String s = p.equals(Players.playerWhite) ? "w" : "b" ;
@@ -42,13 +41,13 @@ public class ChoiceBox  {
 			buttons.add(btn);
 			choosePawns.getChildren().add(btn);
 			switch(i){
-			case 0 : btn.setGraphic(new ImageView(new Image(ChoiceBox.class.getResource(path+"_Rook.png").toExternalForm(),DIMENSION,DIMENSION,true,true)));
+			case 0 : btn.setGraphic(new ImageView(new Image(ChoiceBox.class.getResource(path+"_Rook.png").toExternalForm(),Utilities.DIMENSION,Utilities.DIMENSION,true,true)));
 				break;
-			case 1 : btn.setGraphic(new ImageView(new Image(ChoiceBox.class.getResource(path+"_Knight.png").toExternalForm(),DIMENSION,DIMENSION,true,true)));
+			case 1 : btn.setGraphic(new ImageView(new Image(ChoiceBox.class.getResource(path+"_Knight.png").toExternalForm(),Utilities.DIMENSION,Utilities.DIMENSION,true,true)));
 				break;
-			case 2 : btn.setGraphic(new ImageView(new Image(ChoiceBox.class.getResource(path+"_Bishop.png").toExternalForm(), DIMENSION, DIMENSION, true,true)));
+			case 2 : btn.setGraphic(new ImageView(new Image(ChoiceBox.class.getResource(path+"_Bishop.png").toExternalForm(), Utilities.DIMENSION,Utilities.DIMENSION, true,true)));
 				break;
-			case 3 : btn.setGraphic(new ImageView(new Image(ChoiceBox.class.getResource(path+"_Queen.png").toExternalForm(),DIMENSION, DIMENSION, true, true)));
+			case 3 : btn.setGraphic(new ImageView(new Image(ChoiceBox.class.getResource(path+"_Queen.png").toExternalForm(),Utilities.DIMENSION,Utilities.DIMENSION, true, true)));
 				break;
 			default : btn.setGraphic(null);
 			

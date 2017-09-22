@@ -9,7 +9,7 @@ import static org.junit.Assert.assertTrue;
 import org.junit.Test;
 
 import model.utilities.pawns.Pawn;
-import model.utilities.pawns.PawnFactory;
+import model.utilities.pawns.PawnGenerator;
 import model.utilities.pawns.PawnTypes;
 import utilities.Pair;
 import utilities.Players;
@@ -19,14 +19,14 @@ import utilities.Players;
  * @author : Giulio Bacchilega
  *
  */
-public class TestFactory {
+public class TestGenerator {
 
     /**
      * Test PawnFactory class.
      */
     @Test
     public void test() {
-        PawnFactory factory = new PawnFactory();
+        PawnGenerator factory = new PawnGenerator();
         Pawn pawn = factory.build(PawnTypes.Queen, Players.playerWhite, new Pair<Integer, Integer> (4, 4));
         assertTrue(pawn.compare(Players.playerWhite));
         assertTrue(pawn.compare(PawnTypes.Queen));

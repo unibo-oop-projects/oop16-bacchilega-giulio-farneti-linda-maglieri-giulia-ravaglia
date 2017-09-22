@@ -28,7 +28,7 @@ import utilitiesView.Utilities;
 public class Chess  {
 	
 	private static Chess chess = new Chess();
-	private final static int DIMENSION = 55;
+	
 	Map<Pair<Integer,Integer>, Button> coordinateMap;
 	Map<Button,Pair<Integer,Integer>> button;
 	private ChoiceBox choice = new ChoiceBox();
@@ -49,7 +49,7 @@ public class Chess  {
 		 //List<Piece> listOfPiece = new ArrayList<>();
 		 //Piece piece;
 		// Pair<Integer,Integer> pair = null;
-		Pair<Integer,Integer> stored = null;
+		//Pair<Integer,Integer> stored = null;
 		g.setPrefSize(Utilities.WIDTH_CHESSBOARD, Utilities.HEIGHT_CHESSBOARD);
 		
 		for(int column = (int) (Utilities.NUMBER_OF_TILE - 1) ; column >= 0 ; column--){
@@ -64,7 +64,7 @@ public class Chess  {
 				button.put(b, p);
 				this.coordinateMap.put(p, b);
 				b.setPrefSize(Utilities.WIDTH_TILE, Utilities.HEIGHT_TILE);
-				g.add(b, row, (int) (Utilities.HEIGHT_CHESSBOARD-column));
+				g.add(b, row, (int) (Utilities.NUMBER_OF_TILE-column));
 				b.setOnAction(new EventHandler<ActionEvent>() {
 
 					@Override
@@ -142,8 +142,8 @@ public class Chess  {
 		String s =p.equals(Players.playerWhite) ? "w_"+type+".png" : "b_"+type+".png"; 
 		v = v.concat(s);
 		ImageView iv = new ImageView(new Image(Chess.class.getResource(v).toExternalForm()));
-		iv.setFitWidth(DIMENSION);
-		iv.setFitHeight(DIMENSION);
+		iv.setFitWidth(Utilities.DIMENSION);
+		iv.setFitHeight(Utilities.DIMENSION);
 		return iv;
 	}
 
@@ -179,6 +179,11 @@ public class Chess  {
 	/* scacco matto*/
 	public void checkMate(Players p){
 		VictoryPanel.display("Victory Panel");
+	}
+	
+	/* pannello che compare quando il re è sotto scacco*/
+	public void checkMated(Players p){
+		ChessBox.show();
 	}
 	
 	/* mostra il pannello per scegliere una nuova pedina*/

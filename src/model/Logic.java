@@ -2,6 +2,8 @@ package model;
 
 import java.util.Map;
 
+
+
 import java.util.Set;
 
 import utilities.Castling;
@@ -105,4 +107,18 @@ public interface Logic {
      * @param next the next position
      */
     void setPawnInLimit(final Pawn pawn, final PawnTypes type, final Pair<Integer, Integer> next);
+
+    /**
+     * Put a removed pawn in the chessboard, updating KingObservers.
+     * @param removed the pawn that was removed
+     * @param pair the last position of the pawn
+     */
+    void putRemovedPawn(final Pawn removed, final Pair<Integer, Integer> pair);
+
+    /**
+     * Decrement the counter moves of the pawn.
+     * @param pawn the given pawn
+     * @param next the last position of the pawn
+     */
+    void restoreMoves(Pawn pawn, final Pair<Integer, Integer> next);
 }

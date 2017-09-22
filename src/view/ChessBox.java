@@ -14,6 +14,7 @@ import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import javafx.util.Duration;
 import utilities.Players;
+import utilitiesView.Utilities;
 
 public class ChessBox {
 	
@@ -23,7 +24,7 @@ public class ChessBox {
 		StackPane s = new StackPane();
 		HBox hbox = new HBox(5);
 		VBox vbox = new VBox(10);
-		scene = new Scene(s,600,200);
+		scene = new Scene(s,Utilities.POPUP_WIDTH,Utilities.POPUP_HEIGHT);
 		Label label1 = new Label("Player");
 		label1.setId("label1");
 		Label label2 = new Label();
@@ -58,7 +59,7 @@ public class ChessBox {
 		}else {
 			return "Black";
 		}
-		//return "black" ;
+		
 	}
 }
 
