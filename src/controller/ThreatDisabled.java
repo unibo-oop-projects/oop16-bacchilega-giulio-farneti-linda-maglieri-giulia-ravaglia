@@ -1,10 +1,14 @@
 package controller;
 
+import java.util.Set;
+
+import utilities.Pair;
+
 public class ThreatDisabled extends ThreatPawns{
 
 	
-	void viewThreatPawn() {
-		
-	}
+	public void viewThreatPawn(Set<Pair<Integer, Integer>> threatPanws){}
+
+
 
 }
