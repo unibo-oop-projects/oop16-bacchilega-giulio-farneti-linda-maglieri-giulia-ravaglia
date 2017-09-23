@@ -11,8 +11,8 @@ public abstract class Time {
 	private static final int MINUTI = 5;
 	private static final int DURATION = 60000 * MINUTI;
 	
-	protected Timer t1;
-	protected Timer t2;
+	private Timer t1;
+	private Timer t2;
 	private long duration = DURATION;
 	
 	private long startTime1=-1; 
@@ -41,7 +41,7 @@ public abstract class Time {
         			//VIEW O CONTROLLARE /*MESAGGIO SCONFITTA*/
         		}
         		SimpleDateFormat df = new SimpleDateFormat("mm:ss");
-        		//VIEW.setText(df.format(duration - clockTime1));		
+        		TopBox.getLog().setTextWhite(df.format(duration - clockTime1));		
         	}       		
 		});	
 		t2 = new Timer(100,new ActionListener(){
@@ -58,13 +58,14 @@ public abstract class Time {
         			
         		}
         		SimpleDateFormat df = new SimpleDateFormat("mm:ss");     
-        		//VIEW.setText(df.format(duration - clockTime));
+        		TopBox.getLog().setTextBlack(df.format(duration - clockTime2));
         	}
 		});	
 	}
 	abstract void startTimer();
 	
 	abstract void stopTimer();
+	
 	
 	
 	
@@ -100,6 +101,10 @@ public abstract class Time {
 		stop2=System.currentTimeMillis();
 		t2.stop();
 		startTimer1();
+	}
+	
+	protected boolean t1IsRunning(){
+		return t1.isRunning();
 	}
 	
 	

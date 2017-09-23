@@ -2,7 +2,7 @@ package controller.setting;
 
 public class TimeActive extends Time{
 
-	private static Time tActive;
+	//private static Time tActive;
 	
 	public TimeActive(){}
 	
@@ -11,7 +11,7 @@ public class TimeActive extends Time{
 	}
 	
 	public void stopTimer(){
-		if(t1.isRunning()){
+		if(t1IsRunning()){
 			stopTimer1();
 		}
 		else{
@@ -19,10 +19,10 @@ public class TimeActive extends Time{
 		}
 	}
 	
-	public static Time getLog(){
+	/*public static Time getLog(){
 		if(tActive==null){
 			tActive = new TimeActive();
 		}
 		return tActive;
-	}
+	}*/
 }

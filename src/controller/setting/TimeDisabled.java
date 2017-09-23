@@ -2,7 +2,7 @@ package controller.setting;
 
 public class TimeDisabled extends Time{
 
-	private static Time tDisabled;
+	//private static Time tDisabled;
 	
 	public TimeDisabled(){}
 	
@@ -10,10 +10,10 @@ public class TimeDisabled extends Time{
 		
 	public void stopTimer(){}
 	
-	public static Time getLog(){
+	/*public static Time getLog(){
 		if(tDisabled==null){
 			tDisabled = new TimeDisabled();
 		}
 		return tDisabled;
-	}
+	}*/
 }
