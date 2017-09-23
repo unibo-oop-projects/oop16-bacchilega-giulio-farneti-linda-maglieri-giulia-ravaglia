@@ -52,7 +52,7 @@ public class ChaptersController {
 	    	//RulesBook.getLog().openCapter(2);
 	    	//BookControl.getLog().setPage();
 	    	System.out.println("Bottone premuto");
-	    	RulesBookLoading.getLog().openChapter(2);
+	    	RulesBookLoading.getLog().openChapter(3);
 	    	
 	    }
 
