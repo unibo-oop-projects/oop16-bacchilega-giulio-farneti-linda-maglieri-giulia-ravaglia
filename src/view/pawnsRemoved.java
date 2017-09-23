@@ -42,7 +42,8 @@ public class PawnsRemoved {
 			String s = p.equals(Players.playerWhite) ? "w_" : "b_";
 			for (Pawn pw : map.get(p)) {
 				String path = new String();
-				path = "/Pawns/Standard/"+s + pw.getType().name() + ".png";
+				
+				path = "/Pawns/" + Chess.getLog().getPawnStyle() +"/"+s + pw.getType().name() + ".png";
 				System.out.println(path);
 				ImageView image = new ImageView(new Image(PawnsRemoved.class.getResourceAsStream(path), 60, 60, true, true));
 			    if (p.equals(Players.playerBlack))
