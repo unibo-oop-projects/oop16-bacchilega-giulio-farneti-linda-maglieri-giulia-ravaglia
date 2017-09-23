@@ -13,12 +13,17 @@ import utilities.Pair;
  * @author : Giulio Bacchilega
  *
  */
-public class MementoImpl implements Memento {
+public final class MementoImpl implements Memento {
 
     private static Memento memento;
     private Map<Integer, List<Pair<Pawn, Pair<Pair<Integer, Integer>, Pair<Integer, Integer>>>>> mementoMap = new HashMap<>();
     private Map<Integer, Pair<Pawn, Pair<Integer, Integer>>> removedPawn = new HashMap<>();
+    private Map<Integer, Pair<Pawn, Pair<Integer, Integer>>> addedPawn = new HashMap<>();
     private Integer counter;
+
+    private MementoImpl() {
+        this.counter = 0;
+    }
 
     @Override
     public void setNewMovements(final List<Pair<Pawn, Pair<Integer, Integer>>> list) {
@@ -33,6 +38,11 @@ public class MementoImpl implements Memento {
     @Override
     public void setNewRemoved(final Pawn removed, final Pair<Integer, Integer> position) {
         this.removedPawn.put(this.counter, new Pair<>(removed, position));
+    }
+
+    @Override
+    public void setNewPawnAdded(final Pawn added, final Pair<Integer, Integer> position) {
+        this.addedPawn.put(this.counter, new Pair<>(added, position));
     }
 
     @Override
@@ -52,6 +62,16 @@ public class MementoImpl implements Memento {
             this.removedPawn.remove(this.counter);
         }
         return removed;
+    }
+
+    @Override
+    public Pair<Pawn, Pair<Integer, Integer>> getAddedPawn() {
+        Pair<Pawn, Pair<Integer, Integer>> added  = null; 
+        if (this.addedPawn.containsKey(this.counter)) {
+            added = this.addedPawn.get(this.counter);
+            this.addedPawn.remove(this.counter);
+        }
+        return added;
     }
 
     /**
