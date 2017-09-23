@@ -8,6 +8,7 @@ import javafx.scene.Scene;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import utilitiesView.ScreenDimension;
+import view.MainMenu;
 
 public class RulesBookLoading extends Application {
 
