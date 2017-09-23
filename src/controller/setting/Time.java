@@ -10,7 +10,7 @@ import view.TopBox;
 
 
 public abstract class Time {
-	private static final int MINUTI = 5;
+	private static final int MINUTI = 1;
 	private static final long DURATION = (60000 * MINUTI);
 	
 	private Timer t1;
@@ -43,8 +43,8 @@ public abstract class Time {
         			//VIEW O CONTROLLARE /*MESAGGIO SCONFITTA*/
         		}
         		SimpleDateFormat df = new SimpleDateFormat("mm:ss");
-        		TopBox.getLog().setTextWhite(df.format(DURATION - clockTime1));	
-        		
+        		//TopBox.getLog().setTextWhite(df.format(DURATION - clockTime1));	
+        		System.out.println("P1 "+ df.format(DURATION - clockTime1));	
         	}       		
 		});	
 		t2 = new Timer(100,new ActionListener(){
@@ -61,8 +61,8 @@ public abstract class Time {
         			
         		}
         		SimpleDateFormat df = new SimpleDateFormat("mm:ss");     
-        		TopBox.getLog().setTextBlack(df.format(DURATION - clockTime2));
-        		
+        		//TopBox.getLog().setTextBlack(df.format(DURATION - clockTime2));
+        		System.out.println("P2 "+ df.format(DURATION - clockTime2));	
         	}
 		});	
 	}
