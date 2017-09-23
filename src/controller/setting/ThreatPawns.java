@@ -1,4 +1,4 @@
-package controller;
+package controller.setting;
 
 import java.util.Set;
 
@@ -9,5 +9,5 @@ public abstract class ThreatPawns {
 
 	protected static final Chess VIEW = Chess.getLog();
 	
-	abstract void viewThreatPawn(Set<Pair<Integer, Integer>> threatPawns);
+	public abstract void viewThreatPawn(Set<Pair<Integer, Integer>> threatPawns);
 }

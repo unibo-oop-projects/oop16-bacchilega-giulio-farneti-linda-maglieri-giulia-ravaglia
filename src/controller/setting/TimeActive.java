@@ -1,8 +1,10 @@
-package controller;
+package controller.setting;
 
 public class TimeActive extends Time{
 
 	private static Time tActive;
+	
+	public TimeActive(){}
 	
 	public void startTimer(){
 		startTimer2();

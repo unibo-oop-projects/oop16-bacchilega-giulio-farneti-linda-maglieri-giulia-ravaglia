@@ -8,6 +8,15 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import controller.setting.MovesActive;
+import controller.setting.MovesDisabled;
+import controller.setting.PossibleMoves;
+import controller.setting.ThreatActive;
+import controller.setting.ThreatDisabled;
+import controller.setting.ThreatPawns;
+import controller.setting.Time;
+import controller.setting.TimeActive;
+import controller.setting.TimeDisabled;
 import javafx.stage.Stage;
 import model.Chessboard;
 import model.GameLogic;
@@ -31,6 +40,7 @@ public class ControllerImp implements Controller{
 	private static final Memento MEM = MementoImpl.getLog();
 	private PossibleMoves absMove = new MovesDisabled();
 	private ThreatPawns absThreat = new ThreatDisabled();
+	private Time absTime = new TimeDisabled();
 	
 	private Set<Pair<Integer,Integer>> possibleMoves;
 	private Map<Players,List<Pawn>> eatenPawn = new HashMap<>(); //associa a ogni giocatore la lista dei suoi pezzi mangiati
@@ -66,31 +76,38 @@ public class ControllerImp implements Controller{
 	
 	public void timeCheck(){
 		activeDeactive(this.timeGame);
+		absTime = this.timeGame ? new TimeActive() : new TimeDisabled();
+		/*if(this.timeGame){
+			absTime= new TimeActive();
+		}else{
+			absTime= new TimeDisabled();
+		}*/
 	}
 	
 	public void movesCheck(){
 		
 		seePossibleMove=activeDeactive(this.seePossibleMove);
-		
-		if(this.seePossibleMove){ 
+		absMove = this.seePossibleMove ? new MovesActive() : new MovesDisabled();
+		/*if(this.seePossibleMove){ 
 			absMove= new MovesActive();
 		}else{
 			absMove= new MovesDisabled();
-		}
+		}*/
 	}
 	
 	public void soundsCheck(){
 		activeDeactive(this.sounds);
+		
 	}
 	
 	public void threatCheck(){
 		activeDeactive(this.seeThreatPawn);
-		
-		if(this.seeThreatPawn){
+		absThreat = this.seeThreatPawn ? new ThreatActive() :  new ThreatDisabled();
+		/*if(this.seeThreatPawn){
 			absThreat= new ThreatActive();
 		}else{
 			absThreat= new ThreatDisabled();
-		}
+		}*/
 	}
 	
 	private boolean activeDeactive(boolean b){
@@ -187,6 +204,7 @@ public class ControllerImp implements Controller{
 	    	PawnsRemoved.getLog().pawnsDisplay(eatenPawn);
 	    }
 	    GL.changePlayer();
+	    changeTurn();
 	    VIEW.setPawnsIntoChessBoard(CH.getMapOfPlayers());
 	    
 	    
@@ -273,11 +291,12 @@ public class ControllerImp implements Controller{
 		//System.out.println(eatenPawn);
 		PawnsRemoved.getLog().pawnsDisplay(eatenPawn);
 		
+		MEM.setNewRemoved(CH.getPawnByCoordinate(endPosition), endPosition);
 		CH.removePawn(endPosition, Players.opposite());//notifico il model
 		
 		VIEW.removePawn(endPosition);//notifico la view
 		
-		MEM.setNewRemoved(CH.getPawnByCoordinate(endPosition), endPosition);
+		
 		
 	}
 	
@@ -293,7 +312,7 @@ public class ControllerImp implements Controller{
 		imageTurn.put( GL.getActualPlayer() , new Pair( CH.getMapOfPlayers().get(GL.getActualPlayer()) , eatenPawn.get(GL.getActualPlayer()) ) )  ;
 		imm.add(imageTurn);
 		*/
-		
+		this.storedList = new ArrayList<>();
 		if(GL.isOppositePlayerUnderCheck()){
 			//VIEW.checkMate(Players.opposite());
 			VIEW.checkMated(GL.getActualPlayer());
