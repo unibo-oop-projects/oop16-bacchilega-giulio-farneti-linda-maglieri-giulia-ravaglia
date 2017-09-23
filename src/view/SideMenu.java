@@ -61,7 +61,7 @@ OptionsGame options = new OptionsGame();
 		break;
 		case 2 : options.start(new Stage());
 		break;
-		case 3 :  rules.start(new Stage());
+		case 3 :  RulesBookLoading.getLog().start(new Stage());
 		break;
 		case 4 : ControllerImp.getLog().undoMove();
 		break;
