@@ -122,7 +122,9 @@ public class ControllerImp implements Controller{
 		seeThreatPawn=activeDeactive(this.seeThreatPawn);	
 		absThreat = this.seeThreatPawn ? new ThreatActive() :  new ThreatDisabled();	
 	}
-	
+	public void newGame(){/*autodistruzione*/
+		CONTROLLER=null;
+	}
 	private boolean activeDeactive(boolean b){
 		return  !b; //? false : true ;
 	}
@@ -214,11 +216,6 @@ public class ControllerImp implements Controller{
 				/*controllare che la il programma passi di qui dopo che ha sostituito il pedone*/
 						
 						
-			}
-			
-			if(GL.isCheckMate()){  /*ti dice se il giocatore attuale è sotto scacco*//*va contollato dopo che cambio il turno*/
-				VIEW.checkMate(GL.getActualPlayer());
-				
 			}
 			
 			changeTurn();
@@ -372,8 +369,10 @@ public class ControllerImp implements Controller{
 		imm.add(imageTurn);
 		*/
 		this.storedList = new ArrayList<>();
+		
+		
+		
 		if(GL.isOppositePlayerUnderCheck()){
-			//VIEW.checkMate(Players.opposite());
 			VIEW.checkMated(GL.getActualPlayer());
 		}
 		if(turno==0){
@@ -383,9 +382,13 @@ public class ControllerImp implements Controller{
 		}
 		
 		GL.changePlayer();	
-		VIEW.actualTurn(GL.getActualPlayer());
-		
+		VIEW.actualTurn(GL.getActualPlayer());	
 		this.turno++;
+		
+		if(GL.isCheckMate()){  /*SCACCO MATTO va contollato dopo che cambio il turno*/
+			VIEW.checkMate(GL.getActualPlayer());
+			/*qualcosa finita la partita*/
+		}
 		
 		absThreat.viewThreatPawn(CH.threatenedPawnsInCoordinates());//eventualmente da aggiungere anche nel onChessboardHit
 		
