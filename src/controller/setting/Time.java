@@ -44,7 +44,7 @@ public abstract class Time {
         		}
         		SimpleDateFormat df = new SimpleDateFormat("mm:ss");
         		//TopBox.getLog().setTextWhite(df.format(DURATION - clockTime1));	
-        		System.out.println("P1 "+ df.format(DURATION - clockTime1));	
+        		//System.out.println("P1 "+ df.format(DURATION - clockTime1));	
         	}       		
 		});	
 		t2 = new Timer(100,new ActionListener(){
@@ -62,7 +62,7 @@ public abstract class Time {
         		}
         		SimpleDateFormat df = new SimpleDateFormat("mm:ss");     
         		//TopBox.getLog().setTextBlack(df.format(DURATION - clockTime2));
-        		System.out.println("P2 "+ df.format(DURATION - clockTime2));	
+        		//System.out.println("P2 "+ df.format(DURATION - clockTime2));	
         	}
 		});	
 	}

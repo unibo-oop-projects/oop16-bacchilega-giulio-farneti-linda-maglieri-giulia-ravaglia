@@ -238,7 +238,7 @@ public class ControllerImp implements Controller{
 	}
 	
 	public void undoMove(){
-		if(turno>0){
+		if(turno>0 && !this.timeGame){
 			Pair<Pawn, Pair<Integer, Integer>> removedPawn = null;
 			Pair<Pawn, Pair<Integer, Integer>> addedPawn = null;
 			List<Pair<Pawn, Pair<Pair<Integer,Integer>, Pair<Integer,Integer>>>> lastMoved = MEM.getLast();
