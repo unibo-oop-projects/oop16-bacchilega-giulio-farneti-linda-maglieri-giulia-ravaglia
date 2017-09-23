@@ -23,7 +23,7 @@ public class RulesBook extends Application {
 			stage = primaryStage;
 			System.out.println(this.getClass().getClassLoader().getResource("Index.fxml"));
            String s = this.getClass().getClassLoader().getResource("Index.fxml").toString();
-			root = FXMLLoader.Load(s);
+			//root = FXMLLoader.Load(s);
 			scene = new Scene(root);
 			scene.getStylesheets().add(getClass().getResource("application.css").toExternalForm());
 			stage.setScene(scene);

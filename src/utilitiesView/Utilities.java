@@ -17,7 +17,7 @@ public final class Utilities {
 	
 	/* dimensioni delle finestre di popup*/
 	public static final double POPUP_WIDTH = 500 ;
-	public static final double POPUP_HEIGHT = 300 ;
+	public static final double POPUP_HEIGHT = 500 ;
 	
 	/* pedine nella scacchiera*/
 	public final static int DIMENSION = 55;

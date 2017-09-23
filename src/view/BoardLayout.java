@@ -15,7 +15,6 @@ public class BoardLayout extends Application {
 	/* principal panel*/
 	BorderPane b = new BorderPane();
 	private static BoardLayout board;
-	private static Chess C = Chess.getLog(); 
 	Label turn = new Label();
 	Players actualPlayer;
 	private String color = "brown";
@@ -24,23 +23,23 @@ public class BoardLayout extends Application {
 	SideMenu verticalBox;
 	
 	@Override
-	public void start(Stage arg0) /*throws Exception*/ {
+	public void start(Stage arg0) {
 		this.stage = arg0;
 		stage.setTitle("CHESSBOARD");
 		verticalBox = new SideMenu();
 		
 		b.setRight(verticalBox.display("sideMenu")) ;
 		try {
-			b.setTop(TopBox.display("top"));
+			b.setTop(TopBox.getLog().display("topBox"));
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
 		try {
-			b.setCenter(C.display("ciao"));
+			b.setCenter(Chess.getLog().display("chessBoard"));
 		} catch (Exception e) {
-			
 			e.printStackTrace();
 		}
+		
 		
 		//String s = actualPlayer == Players.playerWhite ? "Player White:"  : "Player Black:" ;
 		//turn.setText(s);

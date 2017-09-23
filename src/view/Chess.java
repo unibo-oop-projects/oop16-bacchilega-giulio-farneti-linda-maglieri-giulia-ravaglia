@@ -32,7 +32,6 @@ public class Chess  {
 	Map<Pair<Integer,Integer>, Button> coordinateMap;
 	Map<Button,Pair<Integer,Integer>> button;
 	private ChoiceBox choice = new ChoiceBox();
-	private final static ControllerImp C = ControllerImp.getLog();
 	Players actualPlayer = null;
 	private String style;
 	
@@ -70,7 +69,7 @@ public class Chess  {
 					@Override
 					public void handle(ActionEvent event) {
 						/* dice al controller la coordinata corrente*/
-						C.onChessboardHit(button.get(event.getSource()));
+						ControllerImp.getLog().onChessboardHit(button.get(event.getSource()));
 					}
 				});
 				b.addEventHandler(MouseEvent.MOUSE_ENTERED, new EventHandler<MouseEvent> () {
@@ -189,6 +188,11 @@ public class Chess  {
 	/* mostra il pannello per scegliere una nuova pedina*/
 	public void changePawnWith(){
 		choice.show(this.actualPlayer);
+	}
+	
+	/* pannello che compare quando il tempo è finito*/
+	public void timeIsUp(Players p){
+		TimeUp.show();
 	}
 	
 	public String actualTurn(Players p){
