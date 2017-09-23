@@ -17,7 +17,7 @@ public class RulesBookLoading extends Application {
     @Override
     public void start(Stage primaryStage) {
         this.primaryStage = primaryStage;
-        this.primaryStage.setTitle("AddressApp");
+        this.primaryStage.setTitle("CheckMate!");
 
         initRootLayout();
     }
@@ -29,7 +29,7 @@ public class RulesBookLoading extends Application {
         try {
             // Load root layout from fxml file.
             FXMLLoader loader = new FXMLLoader();
-            loader.setLocation(RulesBookLoading.class.getResource("RulesBookBase.fxml"));
+            loader.setLocation(RulesBookLoading.class.getResource("Index.fxml"));
             rootLayout = (AnchorPane) loader.load();
 
             // Show the scene containing the root layout.
