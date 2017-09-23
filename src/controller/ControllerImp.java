@@ -94,7 +94,6 @@ public class ControllerImp implements Controller{
 	
 	public void timeCheck(){
 		this.timeGame = activeDeactive(this.timeGame);
-		
 		if(timeGame){
 			SwingUtilities.invokeLater(new Runnable () {  
 		        public void run() {
@@ -126,7 +125,7 @@ public class ControllerImp implements Controller{
 		CONTROLLER=null;
 	}
 	private boolean activeDeactive(boolean b){
-		return  !b; //? false : true ;
+		return  !b; 
 	}
 	
 	public void gameStart(){/*metodo chiamato dalla view quando bisogna stampare i pezzi*/
