@@ -83,14 +83,9 @@ public class ChaptersController {
 	    	int n;
 	    	String s = ((Button)event.getSource()).getText().substring(0, 3);
 	    	if (s.endsWith(" ")) {
-	    		System.out.println("Stringa prima: " + s);
-	    		System.out.println(s.substring(1, 2));
 	    		s = s.substring(0,1);
-	    		System.out.println("Stringa dopo: " + s);
 	    	}
 	    	n = map.get(s);
-	    	System.out.println("Capitolo : " + s + " Numero : " + n);
-	    	//n = Integer.parseInt(s);
 	    	BookControl.getLog().setPage(n);
 	    }
 	}

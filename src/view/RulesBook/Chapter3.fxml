@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.image.*?>
 <?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.text.*?>
@@ -7,12 +8,12 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/8" fx:controller="view.RulesBook.ChaptersController">
+<AnchorPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.RulesBook.ChaptersController">
 	<children>
 		<fx:include fx:id="RulesBookBase" source="RulesBookBase.fxml" />
-      <BorderPane layoutX="14.0" layoutY="14.0" prefHeight="590.0" prefWidth="540.0">
+      <BorderPane layoutX="14.0" layoutY="69.0" prefHeight="535.0" prefWidth="540.0">
          <top>
-            <Label alignment="BOTTOM_CENTER" contentDisplay="TOP" prefHeight="131.0" prefWidth="530.0" text="3. Discover the Special Rules&#10;    of Chess" BorderPane.alignment="CENTER">
+            <Label alignment="BOTTOM_CENTER" contentDisplay="TOP" prefHeight="113.0" prefWidth="530.0" text="3. Discover the Special Rules&#10;    of Chess" BorderPane.alignment="CENTER">
                <font>
                   <Font name="Kristen ITC" size="28.0" />
                </font>
@@ -26,7 +27,7 @@
                         <Font name="Kristen ITC" size="18.0" />
                      </font>
                   </Label>
-                  <VBox alignment="BOTTOM_CENTER" prefHeight="159.0" prefWidth="530.0">
+                  <VBox alignment="BOTTOM_CENTER" prefHeight="151.0" prefWidth="540.0">
                      <children>
                         <Button fx:id="btn13" alignment="BOTTOM_LEFT" mnemonicParsing="false" onAction="#doSetPage" prefHeight="41.0" prefWidth="349.0" style="-fx-background-color: transparent;" text="3.1 How to Promote a Pawn in Chess">
                            <cursor>
@@ -50,5 +51,10 @@
             </VBox>
          </center>
       </BorderPane>
+      <ImageView fitHeight="447.0" fitWidth="449.0" layoutX="587.0" layoutY="113.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../image/RulesBook/chess1.png" />
+         </image>
+      </ImageView>
 	</children>
 </AnchorPane>

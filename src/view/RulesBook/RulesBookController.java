@@ -52,13 +52,11 @@ public class RulesBookController {
     
     @FXML 
     void openGame(ActionEvent event) {
-    	System.out.println("Close premuto");
     	this.primaryStage.close();
     }
     
     @FXML 
     void openIndex(ActionEvent event) {
-    	System.out.println("Index premuto");
     	BookControl.getLog().setPage(0);
     }
     
