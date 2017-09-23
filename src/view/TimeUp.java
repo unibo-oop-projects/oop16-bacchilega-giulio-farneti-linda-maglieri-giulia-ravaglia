@@ -51,12 +51,12 @@ public class TimeUp {
 	}
 	
 	private static String winner(){
-		if(Chess.getLog().getActualPlayer().equals(Players.playerWhite)){
+		/*if(Chess.getLog().getActualPlayer().equals(Players.playerWhite)){
 			return "White";
 		}else {
 			return "Black";
-		}
-		//return "White";
+		}*/
+		return "White";
 	}
 }
 
