@@ -220,6 +220,7 @@ public class ControllerImp implements Controller{
 				VIEW.checkMate(GL.getActualPlayer());
 				
 			}
+			
 			changeTurn();
 		}else{
 			selectedPawn=null;
@@ -375,12 +376,13 @@ public class ControllerImp implements Controller{
 			//VIEW.checkMate(Players.opposite());
 			VIEW.checkMated(GL.getActualPlayer());
 		}
-
-		GL.changePlayer();
-		//lo devo stoppare!!!!!!!!!
-		//lo start lo evo fare solo la prima chiamata
-		absTime.startTimer();
+		if(turno==0){
+			absTime.startTimer();
+		}else{
+			absTime.stopTimer();
+		}
 		
+		GL.changePlayer();	
 		VIEW.actualTurn(GL.getActualPlayer());
 		
 		this.turno++;
