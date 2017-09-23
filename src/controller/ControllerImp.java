@@ -126,9 +126,20 @@ public class ControllerImp implements Controller{
 	
 	public void onChessboardHit(Pair<Integer,Integer> hit){
 		if(isSelectedPawn()){ /*se un pezzo viene selezionato e il secondo non è del giocatore attuale*/
-			
-			move(hit); /* SE UN pezzo era selezionato e ne ho scelto uno non mio o una casella vuota*/
-		
+			if(!CH.isEmpty(hit)){	 /*la casella contiene un pezzo*/
+				if (CH.getPawnByCoordinate(hit).getPlayer().equals(GL.getActualPlayer()) ){  /*il pezzo è del giocatore attuale*/
+					VIEW.repaintTable();
+					this.selectedPawn=CH.getPawnByCoordinate(hit); /*lo seleziono*/
+					
+					getPossibleMoves(hit); /*ritorno le mosse possibili*/
+					
+					absMove.checkPossibleMoves(this.possibleMoves);
+				}else{
+					move(hit); /* SE UN pezzo era selezionato e ne ho scelto uno non mio o una casella vuota*/
+				}
+			}else{
+				move(hit); /* SE UN pezzo era selezionato e ne ho scelto uno non mio o una casella vuota*/
+			}
 		}else{ /*nessun pezzo era selezionato O */
 			if(!CH.isEmpty(hit)){	 /*la casella contiene un pezzo*/
 				if (CH.getPawnByCoordinate(hit).getPlayer().equals(GL.getActualPlayer()) ){  /*il pezzo è del giocatore attuale*/
@@ -145,7 +156,29 @@ public class ControllerImp implements Controller{
 			}	
 		}
 	}/*CONTROLLARE BENE QUANDO è SCACCO MATTO*/
-	
+	/*
+	public void onChessboardHit(Pair<Integer,Integer> hit){
+		if(isSelectedPawn()){ //se un pezzo viene selezionato e il secondo non è del giocatore attuale
+			
+			move(hit); // SE UN pezzo era selezionato e ne ho scelto uno non mio o una casella vuota
+		
+		}else{ //nessun pezzo era selezionato O 
+			if(!CH.isEmpty(hit)){	 //la casella contiene un pezzo
+				if (CH.getPawnByCoordinate(hit).getPlayer().equals(GL.getActualPlayer()) ){  il pezzo è del giocatore attuale
+					VIEW.repaintTable();
+					this.selectedPawn=CH.getPawnByCoordinate(hit); //lo seleziono
+					
+					getPossibleMoves(hit); //ritorno le mosse possibili
+					
+					absMove.checkPossibleMoves(this.possibleMoves);
+				}
+			}else{ //la caselle non contiene un pezzo
+				selectedPawn=null;
+				this.possibleMoves=null;
+			}	
+		}
+	}//CONTROLLARE BENE QUANDO è SCACCO MATTO
+	*/
 	private void move(Pair<Integer,Integer> endPosition){ //muove il pezzo se può muovere
 		if(canMove(selectedPawn.getActualPosition(),endPosition)){
 			if(!CH.isEmpty(endPosition)){ /*mangia una pedina */					
@@ -187,7 +220,9 @@ public class ControllerImp implements Controller{
 	}
 	
 	public void pawnPromotion(PawnTypes type){
+		
 		GL.setPawnInLimit(selectedPawn, type, selectedPawn.getActualPosition() );
+		MEM.setNewPawnAdded(CH.getPawnByCoordinate(selectedPawn.getActualPosition()), selectedPawn.getActualPosition());
 		VIEW.reset();
 		VIEW.setPawnsIntoChessBoard(CH.getMapOfPlayers());
 		
@@ -196,7 +231,9 @@ public class ControllerImp implements Controller{
 	public void undoMove(){
 		if(turno>0){
 			Pair<Pawn, Pair<Integer, Integer>> removedPawn = null;
+			Pair<Pawn, Pair<Integer, Integer>> addedPawn = null;
 			List<Pair<Pawn, Pair<Pair<Integer,Integer>, Pair<Integer,Integer>>>> lastMoved = MEM.getLast();
+			addedPawn = MEM.getAddedPawn();
 			removedPawn = MEM.getRemovedPawn();
 	     
 			for (Pair<Pawn, Pair<Pair<Integer,Integer>, Pair<Integer,Integer>>> p : lastMoved){
@@ -208,7 +245,10 @@ public class ControllerImp implements Controller{
 				eatenPawn.get(GL.getActualPlayer()).remove(removedPawn.getX());
 				PawnsRemoved.getLog().pawnsDisplay(eatenPawn);
 			}
-			//GL.changePlayer();
+			if(addedPawn != null){
+				GL.removeAddedPawn(addedPawn.getX(), addedPawn.getY());
+			}
+			
 			changeTurn();
 			turno-=2;
 			VIEW.setPawnsIntoChessBoard(CH.getMapOfPlayers());
