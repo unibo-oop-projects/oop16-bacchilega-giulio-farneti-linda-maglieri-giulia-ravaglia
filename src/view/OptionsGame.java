@@ -1,5 +1,6 @@
 package view;
 	
+import controller.Controller;
 import controller.ControllerImp;
 import javafx.application.Application;
 import javafx.event.ActionEvent;
@@ -52,16 +53,19 @@ public class OptionsGame extends Application {
 		Label lMoves = new Label("Possible moves: ");
 		gridOptions.add(lMoves, 0, 1);
 		CheckBox cbMoves = new CheckBox();
+		cbMoves.setSelected(Controller.getLog().getMoves());
 		gridOptions.add(cbMoves, 1, 1);
+		
 		Label lThreat = new Label("Threatened pawns: ");
 		gridOptions.add(lThreat, 0, 2);
 		CheckBox cbThreat = new CheckBox();
-		cbThreat.setSelected(false);
+		cbThreat.setSelected(Controller.getLog().getThreat());
 		gridOptions.add(cbThreat, 1, 2);
+		
 		Label lSounds = new Label("Sounds: ");
 		gridOptions.add(lSounds, 0, 3);
 		CheckBox cbSounds = new CheckBox();
-		cbSounds.setSelected(false);
+		cbSounds.setSelected(Controller.getLog().getSound());
 		gridOptions.add(cbSounds, 1, 3);
 		
 		Button home = new Button("Back to the game");

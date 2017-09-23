@@ -34,13 +34,13 @@ public class RulesBookController {
     @FXML
     void doButtonNext(ActionEvent event) {
     	System.out.println("Next page");
-    	//BookControl.getLog().nextPage();	
+    	BookControl.getLog().nextPage();	
     }
     
     @FXML
     void doButtonPrevious(ActionEvent event) {
     	System.out.println("Previous page");
-        //BookControl.getLog().previousPage();
+        BookControl.getLog().previousPage();
     }
     
 }

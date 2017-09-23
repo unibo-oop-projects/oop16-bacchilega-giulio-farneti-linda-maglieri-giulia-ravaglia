@@ -44,55 +44,55 @@ public class RulesBookLoading extends Application {
     public void openChapter(int chapterNum) {
     	String chapterName;
     	switch (chapterNum) {
-	    	case 1:
+	    	case 0:
 	    		chapterName = "Index";
 	    		break;
-	    	case 2:
+	    	case 1:
 	    		chapterName = "Chapter1";
 	    		break;
-	    	case 3:
+	    	case 2:
 	    		chapterName = "Chapter2";
 	    		break;
-	    	case 4: 
+	    	case 3: 
 	    		chapterName = "Chapter2_1";
 	    		break;
-	    	case 5:
+	    	case 4:
 	    		chapterName = "Chapter2_2";
 	    		break;
-	    	case 6:
+	    	case 5:
 	    		chapterName = "Chapter2_3";
 	    		break;
-	    	case 7:
+	    	case 6:
 	    		chapterName = "Chapter2_4";
 	    		break;
-	    	case 8:
+	    	case 7:
 	    		chapterName = "Chapter2_5";
 	    		break;
-	    	case 9:
+	    	case 8:
 	    		chapterName = "Chapter2_6";
 	    		break;
-	    	case 10:
+	    	case 9:
 	    		chapterName = "Chapter3";
 	    		break;
-	    	case 11:
+	    	case 10:
 	    		chapterName = "Chapter3_1";
 	    		break;
-	    	case 12:
+	    	case 11:
 	    		chapterName = "Chapter3_2";
 	    		break;
-	    	case 13:
+	    	case 12:
 	    		chapterName = "Chapter4";
 	    		break;
-	    	case 14:
+	    	case 13:
 	    		chapterName = "Chapter5";
 	    		break;
-	    	case 15:
+	    	case 14:
 	    		chapterName = "Chapter6";
 	    		break;
-	    	case 16:
+	    	case 15:
 	    		chapterName = "Chapter6_1";
 	    		break;
-	    	case 17: 
+	    	case 16: 
 	    		chapterName = "Chapter6_2";
 	    		break;
 	    	default:
