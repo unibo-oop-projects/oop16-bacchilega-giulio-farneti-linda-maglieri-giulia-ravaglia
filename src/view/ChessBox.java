@@ -54,12 +54,12 @@ public class ChessBox {
 	}
 	
 	private static String winner(){
-		/*if(Chess.getLog().getActualPlayer().equals(Players.playerWhite)){
-			return "White";
-		}else {
+		if(Chess.getLog().getActualPlayer().equals(Players.playerWhite)){
 			return "Black";
-		}*/
-		return "White";
+		}else {
+			return "White";
+		}
+		
 	}
 }
 
