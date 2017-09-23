@@ -42,6 +42,7 @@ public class RulesBookController {
     
     @FXML
     void doButtonNext(ActionEvent event) {
+    	//lastPageAdm.display("This is the last page");
     	BookControl.getLog().nextPage();	
     }
     

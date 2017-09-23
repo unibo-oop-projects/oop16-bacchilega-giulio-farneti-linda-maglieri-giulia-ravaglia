@@ -105,7 +105,7 @@ public class MainMenu extends Application {
 			
 		});
 		
-		ImageView chessImage = new ImageView(new Image(getClass().getResource("/menu/chessImage.jpg").toExternalForm()));
+		ImageView chessImage = new ImageView(new Image(getClass().getResource("/menu/chess2.png").toExternalForm()));
 		chessImage.setFitHeight(300);
 		chessImage.setFitWidth(300);
 		
