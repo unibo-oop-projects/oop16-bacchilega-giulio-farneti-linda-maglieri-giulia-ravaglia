@@ -135,48 +135,46 @@ public class ControllerImp implements Controller{
 		//VIEW.setPawnsIntoChessBoard(CH.getMapOfPlayers());
 		BoardLayout.getLog().start(new Stage());
 	}
-	
+	/*
 	public void onChessboardHit(Pair<Integer,Integer> hit){
-		if(isSelectedPawn()){ /*se un pezzo viene selezionato e il secondo non è del giocatore attuale*/
-			if(!CH.isEmpty(hit)){	 /*la casella contiene un pezzo*/
-				if (CH.getPawnByCoordinate(hit).getPlayer().equals(GL.getActualPlayer()) ){  /*il pezzo è del giocatore attuale*/
+		if(isSelectedPawn()){ //se un pezzo viene selezionato e il secondo non è del giocatore attuale
+			if(!CH.isEmpty(hit)){	 //la casella contiene un pezzo
+				if (CH.getPawnByCoordinate(hit).getPlayer().equals(GL.getActualPlayer()) ){  //il pezzo è del giocatore attuale
 					VIEW.repaintTable();
-					this.selectedPawn=CH.getPawnByCoordinate(hit); /*lo seleziono*/
+					this.selectedPawn=CH.getPawnByCoordinate(hit); //lo seleziono
 					
-					getPossibleMoves(hit); /*ritorno le mosse possibili*/
+					getPossibleMoves(hit); //ritorno le mosse possibili
 					
 					absMove.checkPossibleMoves(this.possibleMoves);
 				}else{
-					move(hit); /* SE UN pezzo era selezionato e ne ho scelto uno non mio o una casella vuota*/
+					move(hit); // SE UN pezzo era selezionato e ne ho scelto uno non mio o una casella vuota
 				}
 			}else{
-				move(hit); /* SE UN pezzo era selezionato e ne ho scelto uno non mio o una casella vuota*/
+				move(hit); // SE UN pezzo era selezionato e ne ho scelto uno non mio o una casella vuota
 			}
-		}else{ /*nessun pezzo era selezionato O */
-			if(!CH.isEmpty(hit)){	 /*la casella contiene un pezzo*/
-				if (CH.getPawnByCoordinate(hit).getPlayer().equals(GL.getActualPlayer()) ){  /*il pezzo è del giocatore attuale*/
+		}else{ //nessun pezzo era selezionato O 
+			if(!CH.isEmpty(hit)){	 //la casella contiene un pezzo
+				if (CH.getPawnByCoordinate(hit).getPlayer().equals(GL.getActualPlayer()) ){  //il pezzo è del giocatore attuale
 					VIEW.repaintTable();
-					this.selectedPawn=CH.getPawnByCoordinate(hit); /*lo seleziono*/
+					this.selectedPawn=CH.getPawnByCoordinate(hit); /lo seleziono
 					
-					getPossibleMoves(hit); /*ritorno le mosse possibili*/
+					getPossibleMoves(hit); //ritorno le mosse possibili
 					
 					absMove.checkPossibleMoves(this.possibleMoves);
 				}
-			}else{ /*la caselle non contiene un pezzo*/
+			}else{ //la caselle non contiene un pezzo
 				selectedPawn=null;
 				this.possibleMoves=null;
 			}	
 		}
-	}/*CONTROLLARE BENE QUANDO è SCACCO MATTO*/
-	/*
+	}*/ //CONTROLLARE BENE QUANDO è SCACCO MATTO
+	
 	public void onChessboardHit(Pair<Integer,Integer> hit){
-		if(isSelectedPawn()){ //se un pezzo viene selezionato e il secondo non è del giocatore attuale
-			
-			move(hit); // SE UN pezzo era selezionato e ne ho scelto uno non mio o una casella vuota
-		
+		if((isSelectedPawn() &&( (!CH.isEmpty(hit) && !(GL.getActualPlayer().equals( CH.getPawnByCoordinate(hit).getPlayer()))) || (CH.isEmpty(hit)) ))){			
+			move(hit); // SE UN pezzo era selezionato e ne ho scelto uno non mio o una casella vuota	
 		}else{ //nessun pezzo era selezionato O 
 			if(!CH.isEmpty(hit)){	 //la casella contiene un pezzo
-				if (CH.getPawnByCoordinate(hit).getPlayer().equals(GL.getActualPlayer()) ){  il pezzo è del giocatore attuale
+				if (CH.getPawnByCoordinate(hit).getPlayer().equals(GL.getActualPlayer()) ){  //il pezzo è del giocatore attuale
 					VIEW.repaintTable();
 					this.selectedPawn=CH.getPawnByCoordinate(hit); //lo seleziono
 					
@@ -190,7 +188,7 @@ public class ControllerImp implements Controller{
 			}	
 		}
 	}//CONTROLLARE BENE QUANDO è SCACCO MATTO
-	*/
+	
 	private void move(Pair<Integer,Integer> endPosition){ //muove il pezzo se può muovere
 		if(canMove(selectedPawn.getActualPosition(),endPosition)){
 			if(!CH.isEmpty(endPosition)){ /*mangia una pedina */					
@@ -251,7 +249,7 @@ public class ControllerImp implements Controller{
 			if (removedPawn != null){
 				GL.putRemovedPawn(removedPawn.getX(), removedPawn.getY());
 				eatenPawn.get(GL.getActualPlayer()).remove(removedPawn.getX());
-				PawnsRemoved.getLog().pawnsDisplay(eatenPawn);
+				//PawnsRemoved.getLog().pawnsDisplay(eatenPawn);/*scommentareeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
 			}
 			if(addedPawn != null){
 				GL.removeAddedPawn(addedPawn.getX(), addedPawn.getY());
@@ -345,7 +343,7 @@ public class ControllerImp implements Controller{
 		
 
 		//System.out.println(eatenPawn);
-		PawnsRemoved.getLog().pawnsDisplay(eatenPawn);
+		//PawnsRemoved.getLog().pawnsDisplay(eatenPawn); scommentareeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
 
 
 		
