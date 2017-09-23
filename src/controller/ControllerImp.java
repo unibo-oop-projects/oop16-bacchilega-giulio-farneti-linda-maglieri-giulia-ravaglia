@@ -162,7 +162,6 @@ public class ControllerImp implements Controller{
 				//List<Pair<Pawn,Pair<Integer,Integer>>> mem = new ArrayList<>();
 				//Mem.add(new Pair(selectedPawn, selectedPawn.getActualPosition()));
 				this.storedList.add(new Pair<>(selectedPawn, selectedPawn.getActualPosition()));
-				System.out.println(this.storedList);
 				MEM.setNewMovements(this.storedList); //tiene traccia nel memento
 				
 				GL.setNextMove(selectedPawn, endPosition);//muove la pedina nel model
@@ -195,8 +194,7 @@ public class ControllerImp implements Controller{
 	}
 	
 	public void undoMove(){
-		if(turno>=0){
-			turno--;
+		if(turno>0){
 			Pair<Pawn, Pair<Integer, Integer>> removedPawn = null;
 			List<Pair<Pawn, Pair<Pair<Integer,Integer>, Pair<Integer,Integer>>>> lastMoved = MEM.getLast();
 			removedPawn = MEM.getRemovedPawn();
@@ -210,11 +208,12 @@ public class ControllerImp implements Controller{
 				eatenPawn.get(GL.getActualPlayer()).remove(removedPawn.getX());
 				PawnsRemoved.getLog().pawnsDisplay(eatenPawn);
 			}
-			GL.changePlayer();
+			//GL.changePlayer();
 			changeTurn();
+			turno-=2;
 			VIEW.setPawnsIntoChessBoard(CH.getMapOfPlayers());
 	    
-	    
+			
 			this.storedList = new ArrayList<>();
 			this.storedRook = null;
 			this.storedRookPosition = null;
@@ -327,12 +326,11 @@ public class ControllerImp implements Controller{
 		}
 
 		GL.changePlayer();
-		this.turno++;
-		
 		VIEW.actualTurn(GL.getActualPlayer());
 		
-		absThreat.viewThreatPawn(CH.threatenedPawnsInCoordinates());//eventualmente da aggiungere anche nel onChessboardHit
+		this.turno++;
 		
+		absThreat.viewThreatPawn(CH.threatenedPawnsInCoordinates());//eventualmente da aggiungere anche nel onChessboardHit
 		
 		this.selectedPawn = null;	
 	}
