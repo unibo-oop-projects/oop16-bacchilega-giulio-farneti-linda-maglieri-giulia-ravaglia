@@ -6,13 +6,12 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
 public class RulesBookLoading extends Application {
 
     private Stage primaryStage;
-    private AnchorPane rootLayout;
+    private static final RulesBookLoading RULESBOOK = new RulesBookLoading();
 
     @Override
     public void start(Stage primaryStage) {
@@ -30,7 +29,7 @@ public class RulesBookLoading extends Application {
             // Load root layout from fxml file.
             FXMLLoader loader = new FXMLLoader();
             loader.setLocation(RulesBookLoading.class.getResource("Index.fxml"));
-            rootLayout = (AnchorPane) loader.load();
+            AnchorPane rootLayout = (AnchorPane) loader.load();
 
             // Show the scene containing the root layout.
             Scene scene = new Scene(rootLayout);
@@ -41,6 +40,79 @@ public class RulesBookLoading extends Application {
         }
     }
 
+    
+    public void openChapter(int chapterNum) {
+    	String chapterName;
+    	switch (chapterNum) {
+	    	case 1:
+	    		chapterName = "Index";
+	    		break;
+	    	case 2:
+	    		chapterName = "Chapter1";
+	    		break;
+	    	case 3:
+	    		chapterName = "Chapter2";
+	    		break;
+	    	case 4: 
+	    		chapterName = "Chapter2_1";
+	    		break;
+	    	case 5:
+	    		chapterName = "Chapter2_2";
+	    		break;
+	    	case 6:
+	    		chapterName = "Chapter2_3";
+	    		break;
+	    	case 7:
+	    		chapterName = "Chapter2_4";
+	    		break;
+	    	case 8:
+	    		chapterName = "Chapter2_5";
+	    		break;
+	    	case 9:
+	    		chapterName = "Chapter2_6";
+	    		break;
+	    	case 10:
+	    		chapterName = "Chapter3";
+	    		break;
+	    	case 11:
+	    		chapterName = "Chapter3_1";
+	    		break;
+	    	case 12:
+	    		chapterName = "Chapter3_2";
+	    		break;
+	    	case 13:
+	    		chapterName = "Chapter4";
+	    		break;
+	    	case 14:
+	    		chapterName = "Chapter5";
+	    		break;
+	    	case 15:
+	    		chapterName = "Chapter6";
+	    		break;
+	    	case 16:
+	    		chapterName = "Chapter6_1";
+	    		break;
+	    	case 17: 
+	    		chapterName = "Chapter6_2";
+	    		break;
+	    	default:
+	    		chapterName = "";
+    	}
+    	System.out.println(chapterName);
+    	try {
+    		FXMLLoader loader = new FXMLLoader();
+            loader.setLocation(RulesBookLoading.class.getResource(chapterName + ".fxml"));
+            AnchorPane secondaryRoot = new AnchorPane();
+            secondaryRoot = (AnchorPane) loader.load();
+            Scene secondaryScene = new Scene(secondaryRoot);
+            Stage secondaryStage = new Stage();
+            secondaryStage.setScene(secondaryScene);
+            secondaryStage.show();
+    	} catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    
 
     /**
      * Returns the main stage.
@@ -52,5 +124,9 @@ public class RulesBookLoading extends Application {
 
     public static void main(String[] args) {
         launch(args);
+    }
+    
+    public static RulesBookLoading getLog() {
+    	return RULESBOOK;
     }
 }

@@ -51,7 +51,9 @@ public class ChaptersController {
 	    void doSetPage(ActionEvent event) throws Exception {
 	    	//RulesBook.getLog().openCapter(2);
 	    	//BookControl.getLog().setPage();
-	    	System.out.println("Tutto ok");
+	    	System.out.println("Bottone premuto");
+	    	RulesBookLoading.getLog().openChapter(2);
+	    	
 	    }
 
 	}
