@@ -377,7 +377,10 @@ public class ControllerImp implements Controller{
 		}
 
 		GL.changePlayer();
+		//lo devo stoppare!!!!!!!!!
+		//lo start lo evo fare solo la prima chiamata
 		absTime.startTimer();
+		
 		VIEW.actualTurn(GL.getActualPlayer());
 		
 		this.turno++;

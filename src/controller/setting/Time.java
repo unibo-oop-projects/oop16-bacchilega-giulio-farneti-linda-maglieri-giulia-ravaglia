@@ -11,11 +11,11 @@ import view.TopBox;
 
 public abstract class Time {
 	private static final int MINUTI = 5;
-	private static final int DURATION = 60000 * MINUTI;
+	private static final long DURATION = (60000 * MINUTI);
 	
 	private Timer t1;
 	private Timer t2;
-	private long duration = DURATION;
+	//private long duration = DURATION;
 	
 	private long startTime1=-1; 
 	private boolean init1=true;
@@ -37,13 +37,14 @@ public abstract class Time {
         		}
         		now1 = System.currentTimeMillis();
         		clockTime1 = now1 - startTime1;       		
-        		if(clockTime1 >= duration){
-        			clockTime1=duration;
+        		if(clockTime1 >= DURATION){
+        			clockTime1=DURATION;
         			t1.stop();
         			//VIEW O CONTROLLARE /*MESAGGIO SCONFITTA*/
         		}
         		SimpleDateFormat df = new SimpleDateFormat("mm:ss");
-        		TopBox.getLog().setTextWhite(df.format(duration - clockTime1));		
+        		TopBox.getLog().setTextWhite(df.format(DURATION - clockTime1));	
+        		
         	}       		
 		});	
 		t2 = new Timer(100,new ActionListener(){
@@ -53,14 +54,15 @@ public abstract class Time {
         		}
         		now2 = System.currentTimeMillis();
         		clockTime2 = now2 - startTime2;
-        		if(clockTime2 >= duration){
-        			clockTime2=duration;
+        		if(clockTime2 >= DURATION){
+        			clockTime2=DURATION;
         			t2.stop();
         			//VIEW O CONTROLLARE /*MESAGGIO SCONFITTA*/
         			
         		}
         		SimpleDateFormat df = new SimpleDateFormat("mm:ss");     
-        		TopBox.getLog().setTextBlack(df.format(duration - clockTime2));
+        		TopBox.getLog().setTextBlack(df.format(DURATION - clockTime2));
+        		
         	}
 		});	
 	}
