@@ -7,6 +7,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeSet;
 
 import javax.swing.SwingUtilities;
 
@@ -46,7 +47,7 @@ public class ControllerImp implements Controller{
 	private Time absTime = new TimeDisabled();
 	
 	private Set<Pair<Integer,Integer>> possibleMoves;
-	private Map<Players,List<Pawn>> eatenPawn = new HashMap<>(); //associa a ogni giocatore la lista dei suoi pezzi mangiati
+	private Map<Players,Set<Pawn>> eatenPawn = new HashMap<>(); //associa a ogni giocatore la lista dei suoi pezzi mangiati
 	//private List<Map<Players , Pair<List<Pawn>,List<Pawn>> > > imm = new ArrayList<>(); //in each position in this list there is a map that rappresent the image of the game at
 	//the game for each player in each turn. there are 2 list for each Player, the first rapresent his Pawn on chessboard and the second list rapresent his eaten Pawn
 	private Pawn selectedPawn ;
@@ -67,8 +68,10 @@ public class ControllerImp implements Controller{
 	private ControllerImp(){/*costruttore privato*/
 		GL.setKingObservers();
 		
-		eatenPawn.put(GL.getActualPlayer(), new ArrayList<>() );
-		eatenPawn.put(Players.opposite() , new ArrayList<>() );
+		 
+		
+		eatenPawn.put(GL.getActualPlayer(), new TreeSet<Pawn>(new PawnComparator()));
+		eatenPawn.put(Players.opposite() , new TreeSet<Pawn>(new PawnComparator()));
 		/*
 		Map<Players,Pair<List<Pawn>,List<Pawn>>> imageTurn = new HashMap(); salvo l'immagine del giocatore1 alla partenza	
 		imageTurn.put( GL.getActualPlayer() , new Pair( CH.getMapOfPlayers().get(GL.getActualPlayer()) , eatenPawn.get(GL.getActualPlayer()) ) );
@@ -94,7 +97,6 @@ public class ControllerImp implements Controller{
 	
 	public void timeCheck(){
 		this.timeGame = activeDeactive(this.timeGame);
-		
 		if(timeGame){
 			SwingUtilities.invokeLater(new Runnable () {  
 		        public void run() {
@@ -122,9 +124,11 @@ public class ControllerImp implements Controller{
 		seeThreatPawn=activeDeactive(this.seeThreatPawn);	
 		absThreat = this.seeThreatPawn ? new ThreatActive() :  new ThreatDisabled();	
 	}
-	
+	public void newGame(){/*autodistruzione*/
+		CONTROLLER=null;
+	}
 	private boolean activeDeactive(boolean b){
-		return  !b; //? false : true ;
+		return  !b; 
 	}
 	
 	public void gameStart(){/*metodo chiamato dalla view quando bisogna stampare i pezzi*/
@@ -216,11 +220,6 @@ public class ControllerImp implements Controller{
 						
 			}
 			
-			if(GL.isCheckMate()){  /*ti dice se il giocatore attuale è sotto scacco*//*va contollato dopo che cambio il turno*/
-				VIEW.checkMate(GL.getActualPlayer());
-				
-			}
-			
 			changeTurn();
 		}else{
 			selectedPawn=null;
@@ -238,7 +237,7 @@ public class ControllerImp implements Controller{
 	}
 	
 	public void undoMove(){
-		if(turno>0){
+		if(turno>0 && !this.timeGame){
 			Pair<Pawn, Pair<Integer, Integer>> removedPawn = null;
 			Pair<Pawn, Pair<Integer, Integer>> addedPawn = null;
 			List<Pair<Pawn, Pair<Pair<Integer,Integer>, Pair<Integer,Integer>>>> lastMoved = MEM.getLast();
@@ -372,8 +371,10 @@ public class ControllerImp implements Controller{
 		imm.add(imageTurn);
 		*/
 		this.storedList = new ArrayList<>();
+		
+		
+		
 		if(GL.isOppositePlayerUnderCheck()){
-			//VIEW.checkMate(Players.opposite());
 			VIEW.checkMated(GL.getActualPlayer());
 		}
 		if(turno==0){
@@ -383,9 +384,13 @@ public class ControllerImp implements Controller{
 		}
 		
 		GL.changePlayer();	
-		VIEW.actualTurn(GL.getActualPlayer());
-		
+		VIEW.actualTurn(GL.getActualPlayer());	
 		this.turno++;
+		
+		if(GL.isCheckMate()){  /*SCACCO MATTO va contollato dopo che cambio il turno*/
+			VIEW.checkMate(GL.getActualPlayer());
+			/*qualcosa finita la partita*/
+		}
 		
 		absThreat.viewThreatPawn(CH.threatenedPawnsInCoordinates());//eventualmente da aggiungere anche nel onChessboardHit
 		
