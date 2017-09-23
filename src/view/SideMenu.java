@@ -16,13 +16,14 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import utilitiesView.ScreenDimension.ScreenDim;
 import utilitiesView.Utilities;
+import view.RulesBook.RulesBookLoading;
 
 public class SideMenu {
 	List<Button> buttons;
 	ImageView iv ;
 	Scene scene;
 	/* create object RulesBook*/
-	RulesBook rules = new RulesBook();
+	RulesBookLoading rules = new RulesBookLoading();
 	/* create object MainMenu*/
 	MainMenu main = new MainMenu();
 OptionsGame options = new OptionsGame();

@@ -37,14 +37,14 @@ public class ChessBox {
 		Image gifVictory = new Image("/image/alert.gif");
 		ImageView ivGif = new ImageView(gifVictory);
 		ivGif.setFitWidth(150);
-		ivGif.setFitHeight(80);
+		ivGif.setFitHeight(120);
 		vbox.getChildren().addAll(ivGif, hbox);
 		vbox.setAlignment(Pos.CENTER);
 		s.getChildren().add(vbox);
 		scene.getStylesheets().addAll(ChessBox.class.getResource("checkmated.css").toExternalForm());
 		
 		
-		PauseTransition pause = new PauseTransition(Duration.millis(5000));
+		PauseTransition pause = new PauseTransition(Duration.millis(4000));
 		pause.setOnFinished( e -> {stage.hide();});
 		pause.play();
 		stage.initStyle(StageStyle.UNDECORATED);
@@ -54,12 +54,12 @@ public class ChessBox {
 	}
 	
 	private static String winner(){
-		if(Chess.getLog().getActualPlayer().equals(Players.playerWhite)){
+		/*if(Chess.getLog().getActualPlayer().equals(Players.playerWhite)){
 			return "White";
 		}else {
 			return "Black";
-		}
-		
+		}*/
+		return "White";
 	}
 }
 
