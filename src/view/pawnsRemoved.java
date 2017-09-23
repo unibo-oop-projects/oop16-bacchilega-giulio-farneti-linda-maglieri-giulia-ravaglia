@@ -3,56 +3,68 @@ package view;
 import java.util.List;
 import java.util.Map;
 
+import javafx.geometry.Pos;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import model.utilities.pawns.Pawn;
 import utilities.Players;
 
 public class PawnsRemoved {
 
-	VBox removedPanel = new VBox();
+	private HBox removedPanel = new HBox();
 	private final static PawnsRemoved PAWNS_REMOVED = new PawnsRemoved();
+	private VBox blackPanel;
+	private VBox whitePanel;
 
 	/*public void pawnsDisplay(Players player, List<Pawn> listRemoved) {
-		pawnsPanel = new AnchorPane();
 		Pawn lastRemoved = listRemoved.get(listRemoved.size()-1);
-		ImageView image = new ImageView(new Image(PawnsRemoved.class.getResourceAsStream( getColour(player) + "_" + lastRemoved.getType().name() + ".png")));
-		pawnsPanel.getChildren().add(image);
+		ImageView image = new ImageView(new Image(PawnsRemoved.class.getResourceAsStream(  + "_" + lastRemoved.getType().name() + ".png")));
+		removedPanel.getChildren().add(image);
 	}*/
+	
+	public PawnsRemoved() {
+		blackPanel = new VBox();
+		whitePanel = new VBox();
+		blackPanel.setAlignment(Pos.TOP_LEFT);
+		whitePanel.setAlignment(Pos.TOP_RIGHT);
+		removedPanel.getChildren().addAll(blackPanel, whitePanel);
+		
+	}
 
 	public void pawnsDisplay (Map <Players,List<Pawn>> map) {
-		AnchorPane blackPanel = new AnchorPane();
-		AnchorPane whitePanel = new AnchorPane();
-		
+		resetPanel();
 		for (Players p : map.keySet()) {
-			if (p.equals(Players.playerBlack)) {
-				for (int i = 0; i < map.get(p).size(); i++) {
-					
-					String path = new String();
-					path = "/Pawns/Standard/b_" + map.get(p).get(i).getType().name() + ".png";
-					ImageView image = new ImageView(new Image(PawnsRemoved.class.getResourceAsStream(path), 40, 40, true, true));
-				    blackPanel.getChildren().add(image);
-				}
-			} else {
-				for (int i = 0; i < map.get(p).size(); i++) {
-					
-					String path = new String();
-					path = "/Pawns/Standard/w_" + map.get(p).get(i).getType().name() + ".png";
-					ImageView image = new ImageView(new Image(PawnsRemoved.class.getResourceAsStream(path), 40, 40, true, true));
-                    whitePanel.getChildren().add(image);
-				}
+			String s = p.equals(Players.playerWhite) ? "w_" : "b_";
+			for (Pawn pw : map.get(p)) {
+				String path = new String();
+				
+				path = "/Pawns/" + Chess.getLog().getPawnStyle() +"/"+s + pw.getType().name() + ".png";
+				System.out.println(path);
+				ImageView image = new ImageView(new Image(PawnsRemoved.class.getResourceAsStream(path), 60, 60, true, true));
+			    if (p.equals(Players.playerBlack))
+			    	blackPanel.getChildren().add(image);
+			    else 
+			    	whitePanel.getChildren().add(image);
 			}
 		}
-		removedPanel.getChildren().addAll(blackPanel, whitePanel);
+		System.out.println("\n\n");
 	}
 
 	public static PawnsRemoved getLog() {
 		return PAWNS_REMOVED;
 	}
 	
-	public VBox getPane() {
+	public void resetPanel() {
+		blackPanel.getChildren().clear();
+		whitePanel.getChildren().clear();
+	}
+	
+	public HBox getPane() {
 		removedPanel.setPrefWidth(150);
 		removedPanel.setId("pawns-removed");
 		return removedPanel;

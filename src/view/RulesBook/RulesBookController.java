@@ -1,4 +1,4 @@
-package view;
+package view.RulesBook;
 
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -9,12 +9,10 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
 
-import controller.BookControl;
-
-public class RulesBookAction {
+public class RulesBookController {
 	
 	Stage primaryStage;
-
+	
     @FXML // ResourceBundle that was given to the FXMLLoader
     private ResourceBundle resources;
 
@@ -36,7 +34,7 @@ public class RulesBookAction {
     @FXML
     void doButtonNext(ActionEvent event) {
     	System.out.println("Next page");
-    	BookControl.getLog().nextPage();
+    	BookControl.getLog().nextPage();	
     }
     
     @FXML
@@ -46,3 +44,4 @@ public class RulesBookAction {
     }
     
 }
+

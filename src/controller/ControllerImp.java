@@ -296,8 +296,17 @@ public class ControllerImp implements Controller{
 		
 		eatenPawn.get(Players.opposite() ).add(eaten); /*aggiungo il pezzo mangiato nella lista dei pezzi mangiati*/
 		
+<<<<<<< HEAD
 		//System.out.println(eatenPawn);
 		PawnsRemoved.getLog().pawnsDisplay(eatenPawn);
+=======
+<<<<<<< HEAD
+		PawnsRemoved.getLog().pawnsDisplay(eatenPawn);
+=======
+		System.out.println(eatenPawn);
+		//PawnsRemoved.getLog().pawnsDisplay(eatenPawn);
+>>>>>>> master
+>>>>>>> LindaDevelopView
 		
 		MEM.setNewRemoved(CH.getPawnByCoordinate(endPosition), endPosition);
 		CH.removePawn(endPosition, Players.opposite());//notifico il model

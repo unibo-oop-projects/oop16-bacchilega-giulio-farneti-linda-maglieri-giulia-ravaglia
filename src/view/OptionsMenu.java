@@ -1,5 +1,6 @@
 package view;
 	
+import controller.Controller;
 import controller.ControllerImp;
 import javafx.application.Application;
 import javafx.event.ActionEvent;
@@ -54,25 +55,29 @@ public class OptionsMenu extends Application {
 		gridOptions.setAlignment(Pos.TOP_LEFT);
 		gridOptions.setHgap(4);
 		gridOptions.setVgap(2);
+		
 		Label lTimer = new Label("Timer: ");
 		gridOptions.add(lTimer, 0, 0);
 		CheckBox cbTimer = new CheckBox();
-		cbTimer.setSelected(false);
+		cbTimer.setSelected(Controller.getLog().getTime());
 		gridOptions.add(cbTimer, 1, 0);
+		
 		Label lMoves = new Label("Possible moves: ");
 		gridOptions.add(lMoves, 0, 1);
 		CheckBox cbMoves = new CheckBox();
-		cbMoves.setSelected(false);
+		cbMoves.setSelected(Controller.getLog().getMoves());
 		gridOptions.add(cbMoves, 1, 1);
+		
 		Label lThreat = new Label("Threatened pawns: ");
 		gridOptions.add(lThreat, 0, 2);
 		CheckBox cbThreat = new CheckBox();
-		cbThreat.setSelected(false);
+		cbThreat.setSelected(Controller.getLog().getThreat());
 		gridOptions.add(cbThreat, 1, 2);
+		
 		Label lSounds = new Label("Sounds: ");
 		gridOptions.add(lSounds, 0, 3);
 		CheckBox cbSounds = new CheckBox();
-		cbSounds.setSelected(false);
+		cbSounds.setSelected(Controller.getLog().getSound());
 		gridOptions.add(cbSounds, 1, 3);
 			
 		
