@@ -116,6 +116,13 @@ public interface Logic {
     void putRemovedPawn(final Pawn removed, final Pair<Integer, Integer> pair);
 
     /**
+     * Remove a pawn added in the last turn.
+     * @param added the pawn that was put in thee chessboard
+     * @param pair the position of the pawn
+     */
+    void removeAddedPawn(Pawn added, Pair<Integer, Integer> pair);
+
+    /**
      * Decrement the counter moves of the pawn.
      * @param pawn the given pawn
      * @param next the last position of the pawn
