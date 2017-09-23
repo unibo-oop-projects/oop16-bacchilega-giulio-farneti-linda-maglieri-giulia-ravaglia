@@ -13,8 +13,7 @@ public class BookControl implements BookControlInterface {
 	/*TOGLIERE I TRY CATCH*/
 	
 	public void nextPage(){
-		if(this.page>MAX_PAGE){		
-		}else{
+		if(this.page < MAX_PAGE){		
 			this.page++;
 			RULESBOOK.openChapter(this.page);
 		}
