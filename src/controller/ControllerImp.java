@@ -38,6 +38,7 @@ public class ControllerImp implements Controller{
 	private static final Chessboard CH = Chessboard.getLog();
 	private static final Chess VIEW = Chess.getLog();
 	private static final Memento MEM = MementoImpl.getLog();
+	
 	private PossibleMoves absMove = new MovesDisabled();
 	private ThreatPawns absThreat = new ThreatDisabled();
 	private Time absTime = new TimeDisabled();
@@ -48,17 +49,18 @@ public class ControllerImp implements Controller{
 	//the game for each player in each turn. there are 2 list for each Player, the first rapresent his Pawn on chessboard and the second list rapresent his eaten Pawn
 	private Pawn selectedPawn ;
 	private Castling type;
-	private int turnoAttuale=1;/*il massimo turno al quale si è arrivati*/
-	private int turno=1;/*il turno con il quale si naviga tra i turni passati*/
+	//private int turnoAttuale=1;/*il massimo turno al quale si è arrivati*/
+	private int turno=0;/*il turno con il quale si naviga tra i turni passati*/
 	
-	private Rook storedRook;
+	private Rook storedRook; //campi per l'undo
 	private List<Pair<Pawn, Pair<Integer,Integer>>> storedList = new ArrayList<>();
     private Pair<Integer, Integer> storedRookPosition;
 	
 	private boolean seePossibleMove=false; /*campi per vedere se è attivo il tempo/le mosse possibili/pedine minacciate/suoni*/
 	private boolean seeThreatPawn=false;
-	private boolean sounds =false;
-	private boolean timeGame=true;
+	private boolean sound=false;
+	private boolean timeGame=false;
+	
 	
 	private ControllerImp(){/*costruttore privato*/
 		GL.setKingObservers();
@@ -74,40 +76,43 @@ public class ControllerImp implements Controller{
 		//gameStart();
 	}
 	
+	public boolean getMoves(){
+		return this.seePossibleMove;
+	}
+	public boolean getThreat(){
+		return this.seeThreatPawn;
+	}
+	public boolean getSound(){
+		return this.sound;
+	}
+	public boolean getTime(){
+		return this.timeGame;
+	}
+	
+	
 	public void timeCheck(){
 		activeDeactive(this.timeGame);
 		absTime = this.timeGame ? new TimeActive() : new TimeDisabled();
-		/*if(this.timeGame){
-			absTime= new TimeActive();
-		}else{
-			absTime= new TimeDisabled();
-		}*/
+		
 	}
 	
 	public void movesCheck(){
 		
 		seePossibleMove=activeDeactive(this.seePossibleMove);
 		absMove = this.seePossibleMove ? new MovesActive() : new MovesDisabled();
-		/*if(this.seePossibleMove){ 
-			absMove= new MovesActive();
-		}else{
-			absMove= new MovesDisabled();
-		}*/
+		
 	}
 	
 	public void soundsCheck(){
-		activeDeactive(this.sounds);
+		
+		activeDeactive(this.sound);
 		
 	}
 	
 	public void threatCheck(){
 		activeDeactive(this.seeThreatPawn);
 		absThreat = this.seeThreatPawn ? new ThreatActive() :  new ThreatDisabled();
-		/*if(this.seeThreatPawn){
-			absThreat= new ThreatActive();
-		}else{
-			absThreat= new ThreatDisabled();
-		}*/
+		
 	}
 	
 	private boolean activeDeactive(boolean b){
@@ -190,27 +195,30 @@ public class ControllerImp implements Controller{
 	}
 	
 	public void undoMove(){
-		Pair<Pawn, Pair<Integer, Integer>> removedPawn = null;
-	    List<Pair<Pawn, Pair<Pair<Integer,Integer>, Pair<Integer,Integer>>>> lastMoved = MEM.getLast();
-	    removedPawn = MEM.getRemovedPawn();
+		if(turno>=0){
+			turno--;
+			Pair<Pawn, Pair<Integer, Integer>> removedPawn = null;
+			List<Pair<Pawn, Pair<Pair<Integer,Integer>, Pair<Integer,Integer>>>> lastMoved = MEM.getLast();
+			removedPawn = MEM.getRemovedPawn();
 	     
-	    for (Pair<Pawn, Pair<Pair<Integer,Integer>, Pair<Integer,Integer>>> p : lastMoved){
-	    	VIEW.setNextMove(p.getX(), p.getX().getActualPosition(), p.getY().getX());
-	        GL.restoreMoves(p.getX(), p.getY().getX());
-	    }
-	    if (removedPawn != null){
-	    	GL.putRemovedPawn(removedPawn.getX(), removedPawn.getY());
-	    	eatenPawn.get(GL.getActualPlayer()).remove(removedPawn.getX());
-	    	PawnsRemoved.getLog().pawnsDisplay(eatenPawn);
-	    }
-	    GL.changePlayer();
-	    changeTurn();
-	    VIEW.setPawnsIntoChessBoard(CH.getMapOfPlayers());
+			for (Pair<Pawn, Pair<Pair<Integer,Integer>, Pair<Integer,Integer>>> p : lastMoved){
+				VIEW.setNextMove(p.getX(), p.getX().getActualPosition(), p.getY().getX());
+				GL.restoreMoves(p.getX(), p.getY().getX());
+			}
+			if (removedPawn != null){
+				GL.putRemovedPawn(removedPawn.getX(), removedPawn.getY());
+				eatenPawn.get(GL.getActualPlayer()).remove(removedPawn.getX());
+				PawnsRemoved.getLog().pawnsDisplay(eatenPawn);
+			}
+			GL.changePlayer();
+			changeTurn();
+			VIEW.setPawnsIntoChessBoard(CH.getMapOfPlayers());
 	    
 	    
-	    this.storedList = new ArrayList<>();
-	    this.storedRook = null;
-	    this.storedRookPosition = null;
+			this.storedList = new ArrayList<>();
+			this.storedRook = null;
+			this.storedRookPosition = null;
+		}
 		
 	}
 	/*
@@ -319,14 +327,7 @@ public class ControllerImp implements Controller{
 		}
 
 		GL.changePlayer();
-		
-		/*salvo l immagine dell'altro giocatore allo stesso turno*/
-		//imm.get(turno).put( GL.getActualPlayer(), new Pair( CH.getMapOfPlayers().get(GL.getActualPlayer()) , eatenPawn.get(GL.getActualPlayer()) ) );
-		//System.out.println(imm.get(turno));	
-		/*
 		this.turno++;
-		this.turnoAttuale++;
-		*/
 		
 		VIEW.actualTurn(GL.getActualPlayer());
 		
