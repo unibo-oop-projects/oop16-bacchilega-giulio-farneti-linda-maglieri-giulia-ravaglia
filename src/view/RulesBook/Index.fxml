@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.image.*?>
 <?import javafx.scene.*?>
 <?import javafx.scene.text.*?>
 <?import java.lang.*?>
@@ -10,7 +11,7 @@
 <AnchorPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.RulesBook.ChaptersController">
 	<children>
 		<fx:include fx:id="RulesBookBase" source="RulesBookBase.fxml" />
-      <BorderPane layoutX="45.0" layoutY="24.0" prefHeight="595.0" prefWidth="520.0">
+      <BorderPane layoutX="45.0" layoutY="70.0" prefHeight="549.0" prefWidth="520.0">
          <center>
             <VBox prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
                <children>
@@ -66,13 +67,18 @@
             </VBox>
          </center>
          <top>
-            <Label alignment="CENTER" contentDisplay="TOP" prefHeight="226.0" prefWidth="530.0" text="How to Play Chess: &#10;Rules and Basics" BorderPane.alignment="CENTER">
+            <Label alignment="TOP_CENTER" contentDisplay="TOP" prefHeight="179.0" prefWidth="520.0" text="How to Play Chess: &#10;Rules and Basics" BorderPane.alignment="CENTER">
                <font>
                   <Font name="Kristen ITC" size="40.0" />
                </font>
             </Label>
          </top>
       </BorderPane>
+      <ImageView fitHeight="279.0" fitWidth="467.0" layoutX="581.0" layoutY="201.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../image/RulesBook/chess3.png" />
+         </image>
+      </ImageView>
 	
 	</children>
 </AnchorPane>

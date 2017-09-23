@@ -1,8 +1,11 @@
 package view.RulesBook;
 
 import java.net.URL;
+
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.ResourceBundle;
 
 import controller.BookControl;
@@ -19,56 +22,71 @@ public class ChaptersController {
 	    @FXML // URL location of the FXML file that was given to the FXMLLoader
 	    private URL location;
 	    
-	    private List<Button> buttons = new ArrayList<>();
+	    private List<Button> buttons = new ArrayList<>(); 
+	    private Map<String, Integer> map = new HashMap<>();
 
 	    @FXML // This method is called by the FXMLLoader when initialization is complete
 	    void initialize() {
-	    	
 		    for (int i = 0; i < 15; i++) {
 		    	Button btn = new Button();
 		    	buttons.add(btn);
-		    	btn.setOnAction(new EventHandler<ActionEvent> () {
-
+		    	btn.setOnAction(new EventHandler<ActionEvent>() {
 					@Override
 					public void handle(ActionEvent event) {
-						// TODO Auto-generated method stub
-						doSetPage(event);
-					}
-		    		
-		    	});
-		    	
-		    	//btn.setOnAction(new EventHandler<ActionEvent>() {
-					
-		    		/*
-		    		@Override
-					public void handle(ActionEvent event) {
 						try {
-							
-							//setVar(page);
 							doSetPage(event);
-							//BookControl.getLog().setPage(var);
 						} catch (Exception e) {
 							// TODO Auto-generated catch block
 							e.printStackTrace();
 						}
 					}
-					*/
 		    		
-		    	//});
+		    	});
+		    	populateMap();
 		    }
 	        
+	        for (int i = 0; i < 6; i++) {
+	        	assert "btn"+i != null : "fx:id=\"btn" + i + "\" was not injected check your FXML file 'Index.fxml'.";
+	        }
+	        
+	        for (int i = 0; i < 12; i++) {
+	        	assert "btn"+i != null : "fx:id=\"btn" + i + "\" was not injected check your FXML file 'Chapter2.fxml'.";
+	        }
+	        
 	        for (int i = 0; i < 15; i++) {
-	        	assert "b"+i != null : "fx:id=\"b" + i + "\" was not injected check your FXML file 'Index.fxml'.";
+	        	assert "btn"+i != null : "fx:id=\"btn" + i + "\" was not injected check your FXML file 'Chapter3.fxml'.";
 	        }
 	    }
-	    
-	    @FXML   
-	    public void doSetPage(ActionEvent event) {
-	    	int idx = buttons.indexOf(event.getSource());
-			System.out.println("Indice : " + idx);
-			BookControl.getLog().setPage(idx);
 
+	    private void populateMap() {
+	    	map.put("1", 1);
+	    	map.put("2", 2);
+	    	map.put("2.1", 3);
+	    	map.put("2.2", 4);
+	    	map.put("2.3", 5);
+	    	map.put("2.4", 6);
+	    	map.put("2.5", 7);
+	    	map.put("2.6", 8);
+	    	map.put("3", 9);
+	    	map.put("3.1", 10);
+	    	map.put("3.2", 11);
+	    	map.put("4", 12);
+	    	map.put("5", 13);
+	    	map.put("6", 14);
+	    	map.put("6.1", 15);
+	    	map.put("6.2", 16);
+		}
+
+
+	    @FXML   
+	    public void doSetPage(ActionEvent event) throws Exception {
+	    	int n;
+	    	String s = ((Button)event.getSource()).getText().substring(0, 3);
+	    	if (s.endsWith(" ")) {
+	    		s = s.substring(0,1);
+	    	}
+	    	n = map.get(s);
+	    	BookControl.getLog().setPage(n);
 	    }
-	   
 	}
 
