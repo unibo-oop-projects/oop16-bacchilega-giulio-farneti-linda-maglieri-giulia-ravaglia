@@ -1,4 +1,4 @@
-package controller;
+package controller.setting;
 
 import java.util.Set;
 
@@ -9,5 +9,5 @@ public abstract class PossibleMoves {
 
 	protected static final Chess VIEW = Chess.getLog();
 	
-	abstract void checkPossibleMoves(Set<Pair<Integer,Integer>> possibleMoves);
+	public abstract void checkPossibleMoves(Set<Pair<Integer,Integer>> possibleMoves);
 }

@@ -1,10 +1,10 @@
-package controller;
+package controller.setting;
 
 public class TimeDisabled extends Time{
 
 	private static Time tDisabled;
 	
-	private TimeDisabled(){}
+	public TimeDisabled(){}
 	
 	public void startTimer(){}
 		
