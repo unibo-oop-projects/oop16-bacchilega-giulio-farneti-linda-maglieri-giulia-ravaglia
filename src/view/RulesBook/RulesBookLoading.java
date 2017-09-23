@@ -105,9 +105,9 @@ public class RulesBookLoading extends Application {
             AnchorPane secondaryRoot = new AnchorPane();
             secondaryRoot = (AnchorPane) loader.load();
             Scene secondaryScene = new Scene(secondaryRoot);
-            Stage secondaryStage = new Stage();
-            secondaryStage.setScene(secondaryScene);
-            secondaryStage.show();
+            primaryStage.setScene(secondaryScene);
+            primaryStage.show();
+      
     	} catch (IOException e) {
             e.printStackTrace();
         }
@@ -122,9 +122,9 @@ public class RulesBookLoading extends Application {
         return primaryStage;
     }
 
-    public static void main(String[] args) {
+  /*  public static void main(String[] args) {
         launch(args);
-    }
+    }*/
     
     public static RulesBookLoading getLog() {
     	return RULESBOOK;

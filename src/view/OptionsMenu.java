@@ -59,25 +59,25 @@ public class OptionsMenu extends Application {
 		Label lTimer = new Label("Timer: ");
 		gridOptions.add(lTimer, 0, 0);
 		CheckBox cbTimer = new CheckBox();
-		cbTimer.setSelected(Controller.getLog().getTime());
+		cbTimer.setSelected(ControllerImp.getLog().getTime());
 		gridOptions.add(cbTimer, 1, 0);
 		
 		Label lMoves = new Label("Possible moves: ");
 		gridOptions.add(lMoves, 0, 1);
 		CheckBox cbMoves = new CheckBox();
-		cbMoves.setSelected(Controller.getLog().getMoves());
+		cbMoves.setSelected(ControllerImp.getLog().getMoves());
 		gridOptions.add(cbMoves, 1, 1);
 		
 		Label lThreat = new Label("Threatened pawns: ");
 		gridOptions.add(lThreat, 0, 2);
 		CheckBox cbThreat = new CheckBox();
-		cbThreat.setSelected(Controller.getLog().getThreat());
+		cbThreat.setSelected(ControllerImp.getLog().getThreat());
 		gridOptions.add(cbThreat, 1, 2);
 		
 		Label lSounds = new Label("Sounds: ");
 		gridOptions.add(lSounds, 0, 3);
 		CheckBox cbSounds = new CheckBox();
-		cbSounds.setSelected(Controller.getLog().getSound());
+		cbSounds.setSelected(ControllerImp.getLog().getSound());
 		gridOptions.add(cbSounds, 1, 3);
 			
 		
