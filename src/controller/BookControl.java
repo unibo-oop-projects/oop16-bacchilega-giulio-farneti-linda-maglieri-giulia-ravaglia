@@ -1,8 +1,9 @@
 package controller;
 import view.*;
+import view.RulesBook.RulesBookLoading;
 public class BookControl implements BookControlInterface {
 	
-	private static final BookControl BOOKCONTROLL ;// new BookControl();
+	private static BookControl BOOKCONTROLL ;// new BookControl();
 	private static final RulesBookLoading RULESBOOK = RulesBookLoading.getLog(); 
 	
 	private static final int MAX_PAGE = 16;
