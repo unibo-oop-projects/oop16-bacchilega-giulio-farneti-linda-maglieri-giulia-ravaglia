@@ -6,6 +6,8 @@ import java.text.SimpleDateFormat;
 
 import javax.swing.Timer;
 
+import view.TopBox;
+
 
 public abstract class Time {
 	private static final int MINUTI = 5;
@@ -62,9 +64,9 @@ public abstract class Time {
         	}
 		});	
 	}
-	abstract void startTimer();
+	public abstract void startTimer();
 	
-	abstract void stopTimer();
+	public abstract void stopTimer();
 	
 	
 	

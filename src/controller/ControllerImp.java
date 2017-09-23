@@ -8,6 +8,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import javax.swing.SwingUtilities;
+
 import controller.setting.MovesActive;
 import controller.setting.MovesDisabled;
 import controller.setting.PossibleMoves;
@@ -91,32 +93,38 @@ public class ControllerImp implements Controller{
 	
 	
 	public void timeCheck(){
-		activeDeactive(this.timeGame);
-		absTime = this.timeGame ? new TimeActive() : new TimeDisabled();
+		this.timeGame = activeDeactive(this.timeGame);
+		
+		if(timeGame){
+			SwingUtilities.invokeLater(new Runnable () {  
+		        public void run() {
+		        	absTime = new TimeActive();  
+		        }  
+		    }); 
+		}else{
+			absTime = new TimeDisabled();
+		}
 		
 	}
 	
-	public void movesCheck(){
-		
-		seePossibleMove=activeDeactive(this.seePossibleMove);
-		absMove = this.seePossibleMove ? new MovesActive() : new MovesDisabled();
-		
+	public void movesCheck(){	
+		this.seePossibleMove = activeDeactive(this.seePossibleMove);
+		absMove = this.seePossibleMove ? new MovesActive() : new MovesDisabled();	
 	}
 	
 	public void soundsCheck(){
 		
-		activeDeactive(this.sound);
+		this.sound = activeDeactive(this.sound);
 		
 	}
 	
-	public void threatCheck(){
-		activeDeactive(this.seeThreatPawn);
-		absThreat = this.seeThreatPawn ? new ThreatActive() :  new ThreatDisabled();
-		
+	public void threatCheck(){	
+		seeThreatPawn=activeDeactive(this.seeThreatPawn);	
+		absThreat = this.seeThreatPawn ? new ThreatActive() :  new ThreatDisabled();	
 	}
 	
 	private boolean activeDeactive(boolean b){
-		return !b;
+		return  !b; //? false : true ;
 	}
 	
 	public void gameStart(){/*metodo chiamato dalla view quando bisogna stampare i pezzi*/
@@ -369,6 +377,7 @@ public class ControllerImp implements Controller{
 		}
 
 		GL.changePlayer();
+		absTime.startTimer();
 		VIEW.actualTurn(GL.getActualPlayer());
 		
 		this.turno++;
