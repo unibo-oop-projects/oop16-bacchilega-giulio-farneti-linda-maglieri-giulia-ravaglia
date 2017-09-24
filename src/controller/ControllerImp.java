@@ -70,8 +70,8 @@ public class ControllerImp implements Controller{
 		
 		 
 		
-		eatenPawn.put(GL.getActualPlayer(), new TreeSet<>(new PawnComparator()));
-		eatenPawn.put(Players.opposite() , new TreeSet<>(new PawnComparator()));
+		this.eatenPawn.put(GL.getActualPlayer(), new TreeSet<>(new PawnComparator()));
+		this.eatenPawn.put(Players.opposite() , new TreeSet<>(new PawnComparator()));
 		/*
 		Map<Players,Pair<List<Pawn>,List<Pawn>>> imageTurn = new HashMap(); salvo l'immagine del giocatore1 alla partenza	
 		imageTurn.put( GL.getActualPlayer() , new Pair( CH.getMapOfPlayers().get(GL.getActualPlayer()) , eatenPawn.get(GL.getActualPlayer()) ) );
@@ -80,6 +80,29 @@ public class ControllerImp implements Controller{
 		*/
 		//gameStart();
 	}
+	
+	
+	public void newGame(){
+	   GL.resetGame();
+	   this.seePossibleMove=false;
+           this.seeThreatPawn=false;
+           this.sound=false;
+           this.timeGame=false;
+           this.absMove=new MovesDisabled();
+           this.absThreat = new ThreatDisabled();
+           this.absTime=new TimeDisabled();
+           this.storedRook=null;
+           this.storedList=new ArrayList<>();
+           this.storedRookPosition=null;
+           this.turno = 0;
+           this.selectedPawn=null;
+           this.type=null;
+           this.possibleMoves=null;
+           this.eatenPawn=null;
+           this.eatenPawn.put(GL.getActualPlayer(), new TreeSet<>(new PawnComparator()));
+           this.eatenPawn.put(Players.opposite() , new TreeSet<>(new PawnComparator()));
+           
+        }
 	
 	public boolean getMoves(){
 		return this.seePossibleMove;
@@ -124,16 +147,14 @@ public class ControllerImp implements Controller{
 		seeThreatPawn=activeDeactive(this.seeThreatPawn);	
 		absThreat = this.seeThreatPawn ? new ThreatActive() :  new ThreatDisabled();	
 	}
-	public void newGame(){/*autodistruzione*/
-		CONTROLLER=null;
-	}
+	
 	private boolean activeDeactive(boolean b){
 		return  !b; 
 	}
 	
 	public void gameStart(){/*metodo chiamato dalla view quando bisogna stampare i pezzi*/
 		//VIEW.setPawnsIntoChessBoard(CH.getMapOfPlayers());
-		BoardLayout.getLog().start(/*new Stage()*/);
+		BoardLayout.getLog().start();
 	}
 	/*
 	public void onChessboardHit(Pair<Integer,Integer> hit){
