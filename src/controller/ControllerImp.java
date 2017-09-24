@@ -47,7 +47,7 @@ public class ControllerImp implements Controller{
 	private Time absTime = new TimeDisabled();
 	
 	private Set<Pair<Integer,Integer>> possibleMoves;
-	private Map<Players,Set<Pawn>> eatenPawn = new HashMap<>(); //associa a ogni giocatore la lista dei suoi pezzi mangiati
+	private Map<Players,Set<Pair<Pawn,Integer>>> eatenPawn = new HashMap<>(); //associa a ogni giocatore la lista dei suoi pezzi mangiati
 	//private List<Map<Players , Pair<List<Pawn>,List<Pawn>> > > imm = new ArrayList<>(); //in each position in this list there is a map that rappresent the image of the game at
 	//the game for each player in each turn. there are 2 list for each Player, the first rapresent his Pawn on chessboard and the second list rapresent his eaten Pawn
 	private Pawn selectedPawn ;
@@ -57,7 +57,7 @@ public class ControllerImp implements Controller{
 	
 	private Rook storedRook; //campi per l'undo
 	private List<Pair<Pawn, Pair<Integer,Integer>>> storedList = new ArrayList<>();
-    private Pair<Integer, Integer> storedRookPosition;
+        private Pair<Integer, Integer> storedRookPosition;
 	
 	private boolean seePossibleMove=false; /*campi per vedere se è attivo il tempo/le mosse possibili/pedine minacciate/suoni*/
 	private boolean seeThreatPawn=false;
@@ -70,8 +70,8 @@ public class ControllerImp implements Controller{
 		
 		 
 		
-		eatenPawn.put(GL.getActualPlayer(), new TreeSet<Pawn>(new PawnComparator()));
-		eatenPawn.put(Players.opposite() , new TreeSet<Pawn>(new PawnComparator()));
+		eatenPawn.put(GL.getActualPlayer(), new TreeSet<>(new PawnComparator()));
+		eatenPawn.put(Players.opposite() , new TreeSet<>(new PawnComparator()));
 		/*
 		Map<Players,Pair<List<Pawn>,List<Pawn>>> imageTurn = new HashMap(); salvo l'immagine del giocatore1 alla partenza	
 		imageTurn.put( GL.getActualPlayer() , new Pair( CH.getMapOfPlayers().get(GL.getActualPlayer()) , eatenPawn.get(GL.getActualPlayer()) ) );
@@ -248,8 +248,10 @@ public class ControllerImp implements Controller{
 			}
 			if (removedPawn != null){
 				GL.putRemovedPawn(removedPawn.getX(), removedPawn.getY());
-				eatenPawn.get(GL.getActualPlayer()).remove(removedPawn.getX());
-				//PawnsRemoved.getLog().pawnsDisplay(eatenPawn);/*scommentareeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+				removePawnFromEaten(removedPawn);
+				//if(eatenPawn.get(GL.getActualPlayer()).
+				//eatenPawn.get(GL.getActualPlayer()).remove(removedPawn.getX());
+				//PawnsRemoved.getLog().pawnsDisplay(eatenPawn);/*scommentareeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
 			}
 			if(addedPawn != null){
 				GL.removeAddedPawn(addedPawn.getX(), addedPawn.getY());
@@ -265,6 +267,19 @@ public class ControllerImp implements Controller{
 			this.storedRookPosition = null;
 		}
 		
+	}
+	
+	private void removePawnFromEaten(Pair<Pawn, Pair<Integer, Integer>> removedPawn){
+	    for(Pair<Pawn,Integer> pw : eatenPawn.get(GL.getActualPlayer())){
+	        if(removedPawn.getX().equals(pw.getX())){      //seleziona il pezzo giusto
+	            if(pw.getY()>1){
+                        eatenPawn.get(Players.opposite()).remove(pw);
+                        eatenPawn.get(Players.opposite()).add(new Pair<>(pw.getX(),pw.getY()-1));
+	            }else{
+	                eatenPawn.get(Players.opposite()).remove(pw);
+	            }         
+	        }
+	    }
 	}
 	/*
 	public void redoMove(){
@@ -339,23 +354,31 @@ public class ControllerImp implements Controller{
 		
 		Pawn eaten = CH.getPawnByCoordinate(endPosition);
 		
-		eatenPawn.get(Players.opposite() ).add(eaten); /*aggiungo il pezzo mangiato nella lista dei pezzi mangiati*/
+		addPawnInEaten(eaten);
 		
-
 		//System.out.println(eatenPawn);
 		//PawnsRemoved.getLog().pawnsDisplay(eatenPawn); scommentareeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
-
-
-		
+	
 		MEM.setNewRemoved(CH.getPawnByCoordinate(endPosition), endPosition);
 		CH.removePawn(endPosition, Players.opposite());//notifico il model
 		
-		VIEW.removePawn(endPosition);//notifico la view
-		
-		
-		
+		VIEW.removePawn(endPosition);//notifico la view		
 	}
 	
+	private void addPawnInEaten(Pawn eaten){
+	    boolean isIn = false;
+	    for(Pair<Pawn, Integer> pw: eatenPawn.get(Players.opposite())){
+                if(eaten.equals(pw.getX())){      //il pezzo è gia all'interno
+                    isIn=true;
+                    //Pair<Pawn,Integer> p = new Pair<>(pw.getX(),pw.getY()+1);
+                    eatenPawn.get(Players.opposite()).remove(pw);
+                    eatenPawn.get(Players.opposite()).add(new Pair<>(pw.getX(),pw.getY()+1));
+                }    
+            }
+            if(!isIn){
+                eatenPawn.get(Players.opposite()).add(new Pair<>(eaten,1));
+            }
+	}
 
 	
 	private void changeTurn(){
@@ -409,8 +432,7 @@ public class ControllerImp implements Controller{
 	}
 	
 	
-	
-	public static ControllerImp getLog(){
+	public synchronized static ControllerImp getLog(){
 		if(CONTROLLER==null){
 			CONTROLLER = new ControllerImp();
 		}
