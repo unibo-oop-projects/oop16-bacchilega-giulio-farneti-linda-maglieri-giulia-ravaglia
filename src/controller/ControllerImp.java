@@ -210,7 +210,7 @@ public class ControllerImp implements Controller{
 			}
 			if (removedPawn != null){
 				GL.putRemovedPawn(removedPawn.getX(), removedPawn.getY());
-				removePawnFromEaten(removedPawn);
+				removePawnFromEaten(removedPawn.getX());
 				
 				PawnsRemoved.getLog().pawnsDisplay(eatenPawn);//scommentareeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
 			}
@@ -230,8 +230,46 @@ public class ControllerImp implements Controller{
 		
 	}
 	
-	private void removePawnFromEaten(Pair<Pawn, Pair<Integer, Integer>> removedPawn){
-	    for(Pair<Pawn,Integer> pw : eatenPawn.get(GL.getActualPlayer())){
+	private void removePawnFromEaten(Pawn removedPawn){
+            //Map<Players,Set<Pair<Pawn,Integer>>> eatenPawnCopy = new HashMap<>(eatenPawn);
+            
+            Set<Pair<Pawn,Integer>> setp1 = new HashSet<>(eatenPawn.get(Players.playerWhite));
+            Set<Pair<Pawn,Integer>> setp2 = new HashSet<>(eatenPawn.get(Players.playerBlack));
+           
+            if(GL.getActualPlayer().equals(Players.playerWhite)){
+           
+                for(Pair<Pawn,Integer> pw : eatenPawn.get(Players.playerWhite)){
+                    if(removedPawn.compare(pw.getX().getType())){
+                        
+                        if(pw.getY()>1){
+                            setp1.remove(pw);                      
+                            setp1.add(new Pair<>(pw.getX(), pw.getY()-1));
+                        }else{
+                            setp1.remove(pw);
+                        }
+                    }       
+                 }
+              }else{
+                for(Pair<Pawn,Integer> pw : eatenPawn.get(Players.playerBlack)){
+                    if(removedPawn.compare(pw.getX().getType())){
+                        
+                        if(pw.getY()>1){
+                            setp2.remove(pw);                      
+                            setp2.add(new Pair<>(pw.getX(), pw.getY()-1));
+                        }else{
+                            setp2.remove(pw);
+                        }
+                    }
+                }
+                
+            }
+            eatenPawn.get(Players.playerWhite).removeAll(eatenPawn.get(Players.playerWhite));
+            eatenPawn.get(Players.playerBlack).removeAll(eatenPawn.get(Players.playerBlack));
+           
+            eatenPawn.get(Players.playerWhite).addAll(setp1);
+            eatenPawn.get(Players.playerBlack).addAll(setp2);
+            
+	    /* for(Pair<Pawn,Integer> pw : eatenPawn.get(GL.getActualPlayer())){
 	        if(removedPawn.getX().equals(pw.getX())){      //seleziona il pezzo giusto
 	            if(pw.getY()>1){
                         eatenPawn.get(Players.opposite()).remove(pw);
@@ -240,33 +278,9 @@ public class ControllerImp implements Controller{
 	                eatenPawn.get(Players.opposite()).remove(pw);
 	            }         
 	        }
-	    }
-	}
-	/*
-	public void redoMove(){
-		if(turnoAttuale>turno){
-			turno++;
-			restoreTurn(this.turno);
-		}	
+	    }*/
 	}
 	
-	private void restoreTurn(int turno){
-		
-		VIEW.repaintTable();
-		
-		Map<Players, List<Pawn> > pawnOnChessboard = new HashMap<>();
-		Map<Players, List<Pawn> > pawnEaten = new HashMap<>();
-		
-		for(Players p : imm.get(turno).keySet()){
-			pawnOnChessboard.put(p,imm.get(turno).get(p).getX());
-			pawnEaten.put(p, imm.get(turno).get(p).getY());
-		}
-		
-		VIEW.setPawnsIntoChessBoard(pawnOnChessboard);
-		PawnsRemoved.getLog().pawnsDisplay(pawnEaten);
-		
-		
-	}*/
 	
 	private boolean isPawnOnLimit(){
 		if (selectedPawn.compare(PawnTypes.SimplePawn)){
