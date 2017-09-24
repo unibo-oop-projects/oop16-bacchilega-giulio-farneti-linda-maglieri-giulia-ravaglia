@@ -48,7 +48,6 @@ public class MainMenu extends Application {
         this.stage = primaryStage;
         stage.setTitle("CheckMate!");
         stage.getIcons().add(new Image(getClass().getResourceAsStream("/Menu/chessIcon.png")));
-
         stage.setResizable(false);
         grid.setAlignment(Pos.CENTER);
         grid.add(border, 0, 0);
