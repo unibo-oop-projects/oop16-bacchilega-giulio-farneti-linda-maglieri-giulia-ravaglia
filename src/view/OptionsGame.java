@@ -22,7 +22,7 @@ import javafx.scene.text.Text;
  * Author: Linda Farneti
  *
  */
-public class OptionsGame extends Application {
+public class OptionsGame extends Application implements MenuInterface {
 
     private Stage stage;
     private GridPane gridBase;
@@ -128,7 +128,7 @@ public class OptionsGame extends Application {
      * 
      * @param e event
      */
-    public void actionPerformed(final ActionEvent e) {
+    private void actionPerformed(final ActionEvent e) {
        /* for (int i = 0; i < 3; i++) {
             switch(i) {
             case 0: 

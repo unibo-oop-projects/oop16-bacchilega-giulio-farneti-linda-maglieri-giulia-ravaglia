@@ -28,7 +28,7 @@ import javafx.scene.text.Text;
  * Author: Linda Farneti.
  *
  */
-public class OptionsMenu extends Application {
+public class OptionsMenu extends Application implements MenuInterface {
 
     private Stage stage;
     private Scene scene;
@@ -153,7 +153,7 @@ public class OptionsMenu extends Application {
      * 
      * @param e event
      */
-    public void actionPerformed(final ActionEvent e) {
+    private void actionPerformed(final ActionEvent e) {
         for (int i = 0; i < 4; i++) {
             if (checkBoxes.get(i).isSelected()) {
                 switch(i) {
@@ -213,5 +213,14 @@ public class OptionsMenu extends Application {
             return "brown";
         }
         return "black";
+    }
+
+    /**
+     * Method that return the primaryStage.
+     * 
+     * @return stage
+     */
+    public Stage getPrimaryStage() {
+        return this.stage;
     }
 }

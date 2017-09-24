@@ -20,7 +20,7 @@ import javafx.scene.control.Button;
  * Author: Linda Farneti.
  *
  */
-public class ChaptersController {
+public class ChaptersController implements ChaptersInterface {
 
     @FXML // ResourceBundle that was given to the FXMLLoader
     private ResourceBundle resources;
