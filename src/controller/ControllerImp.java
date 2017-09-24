@@ -7,6 +7,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeSet;
 
 import javax.swing.SwingUtilities;
 
@@ -46,7 +47,7 @@ public class ControllerImp implements Controller{
 	private Time absTime = new TimeDisabled();
 	
 	private Set<Pair<Integer,Integer>> possibleMoves;
-	private Map<Players,List<Pawn>> eatenPawn = new HashMap<>(); //associa a ogni giocatore la lista dei suoi pezzi mangiati
+	private Map<Players,Set<Pawn>> eatenPawn = new HashMap<>(); //associa a ogni giocatore la lista dei suoi pezzi mangiati
 	//private List<Map<Players , Pair<List<Pawn>,List<Pawn>> > > imm = new ArrayList<>(); //in each position in this list there is a map that rappresent the image of the game at
 	//the game for each player in each turn. there are 2 list for each Player, the first rapresent his Pawn on chessboard and the second list rapresent his eaten Pawn
 	private Pawn selectedPawn ;
@@ -67,8 +68,10 @@ public class ControllerImp implements Controller{
 	private ControllerImp(){/*costruttore privato*/
 		GL.setKingObservers();
 		
-		eatenPawn.put(GL.getActualPlayer(), new ArrayList<>() );
-		eatenPawn.put(Players.opposite() , new ArrayList<>() );
+		 
+		
+		eatenPawn.put(GL.getActualPlayer(), new TreeSet<Pawn>(new PawnComparator()));
+		eatenPawn.put(Players.opposite() , new TreeSet<Pawn>(new PawnComparator()));
 		/*
 		Map<Players,Pair<List<Pawn>,List<Pawn>>> imageTurn = new HashMap(); salvo l'immagine del giocatore1 alla partenza	
 		imageTurn.put( GL.getActualPlayer() , new Pair( CH.getMapOfPlayers().get(GL.getActualPlayer()) , eatenPawn.get(GL.getActualPlayer()) ) );
@@ -94,7 +97,6 @@ public class ControllerImp implements Controller{
 	
 	public void timeCheck(){
 		this.timeGame = activeDeactive(this.timeGame);
-		
 		if(timeGame){
 			SwingUtilities.invokeLater(new Runnable () {  
 		        public void run() {
@@ -122,57 +124,57 @@ public class ControllerImp implements Controller{
 		seeThreatPawn=activeDeactive(this.seeThreatPawn);	
 		absThreat = this.seeThreatPawn ? new ThreatActive() :  new ThreatDisabled();	
 	}
-	
+	public void newGame(){/*autodistruzione*/
+		CONTROLLER=null;
+	}
 	private boolean activeDeactive(boolean b){
-		return  !b; //? false : true ;
+		return  !b; 
 	}
 	
 	public void gameStart(){/*metodo chiamato dalla view quando bisogna stampare i pezzi*/
 		//VIEW.setPawnsIntoChessBoard(CH.getMapOfPlayers());
 		BoardLayout.getLog().start(/*new Stage()*/);
 	}
-	
+	/*
 	public void onChessboardHit(Pair<Integer,Integer> hit){
-		if(isSelectedPawn()){ /*se un pezzo viene selezionato e il secondo non è del giocatore attuale*/
-			if(!CH.isEmpty(hit)){	 /*la casella contiene un pezzo*/
-				if (CH.getPawnByCoordinate(hit).getPlayer().equals(GL.getActualPlayer()) ){  /*il pezzo è del giocatore attuale*/
+		if(isSelectedPawn()){ //se un pezzo viene selezionato e il secondo non è del giocatore attuale
+			if(!CH.isEmpty(hit)){	 //la casella contiene un pezzo
+				if (CH.getPawnByCoordinate(hit).getPlayer().equals(GL.getActualPlayer()) ){  //il pezzo è del giocatore attuale
 					VIEW.repaintTable();
-					this.selectedPawn=CH.getPawnByCoordinate(hit); /*lo seleziono*/
+					this.selectedPawn=CH.getPawnByCoordinate(hit); //lo seleziono
 					
-					getPossibleMoves(hit); /*ritorno le mosse possibili*/
+					getPossibleMoves(hit); //ritorno le mosse possibili
 					
 					absMove.checkPossibleMoves(this.possibleMoves);
 				}else{
-					move(hit); /* SE UN pezzo era selezionato e ne ho scelto uno non mio o una casella vuota*/
+					move(hit); // SE UN pezzo era selezionato e ne ho scelto uno non mio o una casella vuota
 				}
 			}else{
-				move(hit); /* SE UN pezzo era selezionato e ne ho scelto uno non mio o una casella vuota*/
+				move(hit); // SE UN pezzo era selezionato e ne ho scelto uno non mio o una casella vuota
 			}
-		}else{ /*nessun pezzo era selezionato O */
-			if(!CH.isEmpty(hit)){	 /*la casella contiene un pezzo*/
-				if (CH.getPawnByCoordinate(hit).getPlayer().equals(GL.getActualPlayer()) ){  /*il pezzo è del giocatore attuale*/
+		}else{ //nessun pezzo era selezionato O 
+			if(!CH.isEmpty(hit)){	 //la casella contiene un pezzo
+				if (CH.getPawnByCoordinate(hit).getPlayer().equals(GL.getActualPlayer()) ){  //il pezzo è del giocatore attuale
 					VIEW.repaintTable();
-					this.selectedPawn=CH.getPawnByCoordinate(hit); /*lo seleziono*/
+					this.selectedPawn=CH.getPawnByCoordinate(hit); /lo seleziono
 					
-					getPossibleMoves(hit); /*ritorno le mosse possibili*/
+					getPossibleMoves(hit); //ritorno le mosse possibili
 					
 					absMove.checkPossibleMoves(this.possibleMoves);
 				}
-			}else{ /*la caselle non contiene un pezzo*/
+			}else{ //la caselle non contiene un pezzo
 				selectedPawn=null;
 				this.possibleMoves=null;
 			}	
 		}
-	}/*CONTROLLARE BENE QUANDO è SCACCO MATTO*/
-	/*
+	}*/ //CONTROLLARE BENE QUANDO è SCACCO MATTO
+	
 	public void onChessboardHit(Pair<Integer,Integer> hit){
-		if(isSelectedPawn()){ //se un pezzo viene selezionato e il secondo non è del giocatore attuale
-			
-			move(hit); // SE UN pezzo era selezionato e ne ho scelto uno non mio o una casella vuota
-		
+		if((isSelectedPawn() &&( (!CH.isEmpty(hit) && !(GL.getActualPlayer().equals( CH.getPawnByCoordinate(hit).getPlayer()))) || (CH.isEmpty(hit)) ))){			
+			move(hit); // SE UN pezzo era selezionato e ne ho scelto uno non mio o una casella vuota	
 		}else{ //nessun pezzo era selezionato O 
 			if(!CH.isEmpty(hit)){	 //la casella contiene un pezzo
-				if (CH.getPawnByCoordinate(hit).getPlayer().equals(GL.getActualPlayer()) ){  il pezzo è del giocatore attuale
+				if (CH.getPawnByCoordinate(hit).getPlayer().equals(GL.getActualPlayer()) ){  //il pezzo è del giocatore attuale
 					VIEW.repaintTable();
 					this.selectedPawn=CH.getPawnByCoordinate(hit); //lo seleziono
 					
@@ -186,7 +188,7 @@ public class ControllerImp implements Controller{
 			}	
 		}
 	}//CONTROLLARE BENE QUANDO è SCACCO MATTO
-	*/
+	
 	private void move(Pair<Integer,Integer> endPosition){ //muove il pezzo se può muovere
 		if(canMove(selectedPawn.getActualPosition(),endPosition)){
 			if(!CH.isEmpty(endPosition)){ /*mangia una pedina */					
@@ -216,10 +218,6 @@ public class ControllerImp implements Controller{
 						
 			}
 			
-			if(GL.isCheckMate()){  /*ti dice se il giocatore attuale è sotto scacco*//*va contollato dopo che cambio il turno*/
-				VIEW.checkMate(GL.getActualPlayer());
-				
-			}
 			changeTurn();
 		}else{
 			selectedPawn=null;
@@ -237,7 +235,7 @@ public class ControllerImp implements Controller{
 	}
 	
 	public void undoMove(){
-		if(turno>0){
+		if(turno>0 && !this.timeGame){
 			Pair<Pawn, Pair<Integer, Integer>> removedPawn = null;
 			Pair<Pawn, Pair<Integer, Integer>> addedPawn = null;
 			List<Pair<Pawn, Pair<Pair<Integer,Integer>, Pair<Integer,Integer>>>> lastMoved = MEM.getLast();
@@ -251,7 +249,7 @@ public class ControllerImp implements Controller{
 			if (removedPawn != null){
 				GL.putRemovedPawn(removedPawn.getX(), removedPawn.getY());
 				eatenPawn.get(GL.getActualPlayer()).remove(removedPawn.getX());
-				PawnsRemoved.getLog().pawnsDisplay(eatenPawn);
+				//PawnsRemoved.getLog().pawnsDisplay(eatenPawn);/*scommentareeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
 			}
 			if(addedPawn != null){
 				GL.removeAddedPawn(addedPawn.getX(), addedPawn.getY());
@@ -345,7 +343,7 @@ public class ControllerImp implements Controller{
 		
 
 		//System.out.println(eatenPawn);
-		PawnsRemoved.getLog().pawnsDisplay(eatenPawn);
+		//PawnsRemoved.getLog().pawnsDisplay(eatenPawn); scommentareeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
 
 
 		
@@ -371,16 +369,26 @@ public class ControllerImp implements Controller{
 		imm.add(imageTurn);
 		*/
 		this.storedList = new ArrayList<>();
+		
+		
+		
 		if(GL.isOppositePlayerUnderCheck()){
-			//VIEW.checkMate(Players.opposite());
 			VIEW.checkMated(GL.getActualPlayer());
 		}
-
-		GL.changePlayer();
-		absTime.startTimer();
-		VIEW.actualTurn(GL.getActualPlayer());
+		if(turno==0){
+			absTime.startTimer();
+		}else{
+			absTime.stopTimer();
+		}
 		
+		GL.changePlayer();	
+		VIEW.actualTurn(GL.getActualPlayer());	
 		this.turno++;
+		
+		if(GL.isCheckMate()){  /*SCACCO MATTO va contollato dopo che cambio il turno*/
+			VIEW.checkMate(GL.getActualPlayer());
+			/*qualcosa finita la partita*/
+		}
 		
 		absThreat.viewThreatPawn(CH.threatenedPawnsInCoordinates());//eventualmente da aggiungere anche nel onChessboardHit
 		

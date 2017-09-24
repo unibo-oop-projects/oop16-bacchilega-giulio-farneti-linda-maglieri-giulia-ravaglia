@@ -7,6 +7,8 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
+import utilitiesView.ScreenDimension;
+import view.MainMenu;
 
 public class RulesBookLoading extends Application {
 
@@ -121,10 +123,6 @@ public class RulesBookLoading extends Application {
     public Stage getPrimaryStage() {
         return primaryStage;
     }
-
-  /*  public static void main(String[] args) {
-        launch(args);
-    }*/
     
     public static RulesBookLoading getLog() {
     	return RULESBOOK;
