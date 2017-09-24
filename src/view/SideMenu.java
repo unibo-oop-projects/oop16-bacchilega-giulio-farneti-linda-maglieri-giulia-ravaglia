@@ -1,6 +1,4 @@
 package view;
-
-import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 import controller.ControllerImp;
@@ -26,7 +24,7 @@ public class SideMenu {
     private ImageView iv;
     private Scene scene;
     /* create object MainMenu*/
-    private MainMenu main = new MainMenu();
+
     private OptionsGame options = new OptionsGame();
     /**
      * 
@@ -63,8 +61,7 @@ public class SideMenu {
             case 0: System.out.println("Gestisci suoni");
             break;
             case 1 : 
-            ConfirmBox.display("Confirm", "Are you sure you want to leave the game?");
-            main.start(new Stage()); 
+            ConfirmBox1.display("Confirm", "Are you sure you want to leave the game?");
             //ControllerImp.getLog().newGame();
             break;
             case 2 : options.start(new Stage());
