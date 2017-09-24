@@ -43,7 +43,7 @@ public abstract class Time {
         			//VIEW O CONTROLLARE /*MESAGGIO SCONFITTA*/
         		}
         		SimpleDateFormat df = new SimpleDateFormat("mm:ss");
-        		//TopBox.getLog().setTextWhite(df.format(DURATION - clockTime1));	
+        		TopBox.getLog().setTextWhite(df.format(DURATION - clockTime1));	
         		//System.out.println("P1 "+ df.format(DURATION - clockTime1));	
         	}       		
 		});	
@@ -61,7 +61,7 @@ public abstract class Time {
         			
         		}
         		SimpleDateFormat df = new SimpleDateFormat("mm:ss");     
-        		//TopBox.getLog().setTextBlack(df.format(DURATION - clockTime2));
+        		TopBox.getLog().setTextBlack(df.format(DURATION - clockTime2));
         		//System.out.println("P2 "+ df.format(DURATION - clockTime2));	
         	}
 		});	
