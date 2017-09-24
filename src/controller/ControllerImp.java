@@ -318,7 +318,7 @@ public class ControllerImp implements Controller{
 		addPawnInEaten(eaten);
 		
 		System.out.println(eatenPawn);
-		//PawnsRemoved.getLog().pawnsDisplay(eatenPawn); //scommentareeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+		PawnsRemoved.getLog().pawnsDisplay(eatenPawn); //scommentareeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
 	
 		MEM.setNewRemoved(CH.getPawnByCoordinate(endPosition), endPosition);
 		CH.removePawn(endPosition, Players.opposite());//notifico il model
@@ -327,22 +327,65 @@ public class ControllerImp implements Controller{
 	}
 	
 	private void addPawnInEaten(Pawn eaten){
-	    boolean isIn = false;
-	    System.out.println("..."+eatenPawn.get(Players.opposite()));
+	    boolean isInp1 = false;
+	    boolean isInp2 = false;
+	    //System.out.println("..."+eatenPawn.get(Players.opposite()));
+	    //Map<Players,Set<Pair<Pawn,Integer>>> eatenPawnCopy = new HashMap<>(eatenPawn);
 	    
-	    for(Pair<Pawn,Integer> pw: eatenPawn.get(Players.opposite())){
+	    Set<Pair<Pawn,Integer>> setp1 = new HashSet<>(eatenPawn.get(Players.playerWhite));
+	    Set<Pair<Pawn,Integer>> setp2 = new HashSet<>(eatenPawn.get(Players.playerBlack));
+	   
+	    if(GL.getActualPlayer().equals(Players.playerBlack)){
+	   
+	        for(Pair<Pawn,Integer> pw : eatenPawn.get(Players.playerWhite)){
+	            if(eaten.compare(pw.getX().getType())){
+	                isInp1 = true;
+	                setp1.remove(pw);
+	                setp1.add(new Pair<>(pw.getX(), pw.getY()+1));
+	            }
+	        }
+	        if(!isInp1){
+	            setp1.add(new Pair<>(eaten,1));
+	        }
+	   
+	    }else{
+	        for(Pair<Pawn,Integer> pw : eatenPawn.get(Players.playerBlack)){
+	            if(eaten.compare(pw.getX().getType())){
+                        isInp2 = true;
+                        setp2.remove(pw);
+                        setp2.add(new Pair<>(pw.getX(), pw.getY()+1));
+                    }
+                }
+	        if(!isInp2){
+	            setp2.add(new Pair<>(eaten,1));
+	        }
+	    }
+	    eatenPawn.get(Players.playerWhite).removeAll(eatenPawn.get(Players.playerWhite));
+	    eatenPawn.get(Players.playerBlack).removeAll(eatenPawn.get(Players.playerBlack));
+	   
+	    eatenPawn.get(Players.playerWhite).addAll(setp1);
+            eatenPawn.get(Players.playerBlack).addAll(setp2);
+	    
+	        
+	}
+	        
+	        
+	        
+	        
+	    /*    
+	    for(Pair<Pawn,Integer> pw : eatenPawnCopy.get(Players.opposite())){
                 if(eaten.compare(pw.getX().getType())){ //il pezzo è gia all'interno
                     isIn=true;
                     //System.out.println("2 volta");
                     eatenPawn.get(Players.opposite()).remove(pw);
                     eatenPawn.get(Players.opposite()).add(new Pair<>(pw.getX(),pw.getY()+1));
-                }    
+                }  
             }
             if(!isIn){
                 //System.out.println("1 volta");
                 eatenPawn.get(Players.opposite()).add(new Pair<>(eaten,1));
-            }
-	}
+            }*/
+	
 
 	
 	private void changeTurn(){
