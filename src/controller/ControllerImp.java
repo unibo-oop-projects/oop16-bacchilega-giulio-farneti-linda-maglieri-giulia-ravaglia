@@ -73,27 +73,6 @@ public class ControllerImp implements Controller{
 	
 	//public void timeIsUp(){}
 	
-	public void newGame(){
-	   GL.resetGame();
-	   this.seePossibleMove=false;
-           this.seeThreatPawn=false;
-           this.sound=false;
-           this.timeGame=false;
-           this.absMove = new MovesDisabled();
-           this.absThreat = new ThreatDisabled();
-           this.absTime = new TimeDisabled();
-           this.storedRook=null;
-           this.storedList=new ArrayList<>();
-           this.storedRookPosition=null;
-           this.turno = 0;
-           this.selectedPawn=null;
-           this.type=null;
-           this.possibleMoves=null;
-           this.eatenPawn=new HashMap<>();
-           this.eatenPawn.put(GL.getActualPlayer(), new TreeSet<>(new PawnComparator()));
-           this.eatenPawn.put(Players.opposite() , new TreeSet<>(new PawnComparator()));         
-        }
-	
 	public boolean getMoves(){
 		return this.seePossibleMove;
 	}
@@ -115,7 +94,7 @@ public class ControllerImp implements Controller{
 		        public void run() {
 		        	absTime = new TimeActive();  
 		        }  
-		    }); 
+			}); 
 		}else{
 			absTime = new TimeDisabled();
 		}
@@ -143,8 +122,9 @@ public class ControllerImp implements Controller{
 	}
 	
 	public void gameStart(){/*metodo chiamato dalla view quando bisogna stampare i pezzi*/
-		//VIEW.setPawnsIntoChessBoard(CH.getMapOfPlayers());
+		
 		BoardLayout.getLog().start();
+		//VIEW.setPawnsIntoChessBoard(CH.getMapOfPlayers());
 	}
 	/*
 	public void onChessboardHit(Pair<Integer,Integer> hit){
@@ -442,6 +422,26 @@ public class ControllerImp implements Controller{
 		return selectedPawn!=null;
 	}
 	
+	public void newGame(){
+	           GL.resetGame();
+	           this.seePossibleMove=false;
+	           this.seeThreatPawn=false;
+	           this.sound=false;
+	           this.timeGame=false;
+	           this.absMove = new MovesDisabled();
+	           this.absThreat = new ThreatDisabled();
+	           this.absTime = new TimeDisabled();
+	           this.storedRook=null;
+	           this.storedList=new ArrayList<>();
+	           this.storedRookPosition=null;
+	           this.turno = 0;
+	           this.selectedPawn=null;
+	           this.type=null;
+	           this.possibleMoves=null;
+	           this.eatenPawn=new HashMap<>();
+	           this.eatenPawn.put(GL.getActualPlayer(), new TreeSet<>(new PawnComparator()));
+	           this.eatenPawn.put(Players.opposite() , new TreeSet<>(new PawnComparator()));         
+	 }
 	
 	public synchronized static ControllerImp getLog(){
 		if(CONTROLLER==null){
