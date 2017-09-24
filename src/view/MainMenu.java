@@ -23,7 +23,12 @@ import controller.Controller;
 import controller.ControllerImp;
 import controller.MainApplication;
 
-
+/**
+ * Class that implements the game initial panel. 
+ * 
+ * Author: Linda Farneti.
+ *
+ */
 public class MainMenu extends Application {
 
     private Stage stage;
@@ -35,7 +40,7 @@ public class MainMenu extends Application {
     private Scene scene;
 
     @Override
-    public void start(Stage primaryStage) {
+    public void start(final Stage primaryStage) {
         this.stage = primaryStage;
         stage.setTitle("CheckMate!");
         stage.getIcons().add(new Image(getClass().getResourceAsStream("/Menu/chessIcon.png")));
@@ -92,7 +97,12 @@ public class MainMenu extends Application {
         stage.show();
     }
 
-    public void actionPerformed(ActionEvent e) {
+    /**
+     * 
+     * 
+     * @param e
+     */
+    public void actionPerformed(final ActionEvent e) {
         int idx = buttons.indexOf(e.getSource());
         switch(idx) {
             case 0: 
@@ -114,7 +124,11 @@ public class MainMenu extends Application {
         }
     }
 
-    
+    /**
+     * Method that return the primaryStage.
+     * 
+     * @return stage
+     */
     public Stage getPrimaryStage(){
         return this.getPrimaryStage();
     }

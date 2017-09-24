@@ -22,7 +22,11 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.text.Text;
 
-
+/**
+ * 
+ * @author LINDA_000
+ *
+ */
 public class OptionsMenu extends Application {
 
     private Stage stage;
