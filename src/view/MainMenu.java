@@ -79,7 +79,7 @@ public class MainMenu extends Application {
         bBox.setAlignment(Pos.BOTTOM_RIGHT);
         border.setCenter(bBox);
 
-        chessImage = new ImageView(new Image(getClass().getResource("/menu/chess2.png").toExternalForm()));
+        chessImage = new ImageView(new Image(getClass().getResource("/Menu/chess2.png").toExternalForm()));
         chessImage.setFitHeight(300);
         chessImage.setFitWidth(300);
 
