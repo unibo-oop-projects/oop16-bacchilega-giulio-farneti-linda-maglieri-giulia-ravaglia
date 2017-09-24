@@ -15,7 +15,12 @@ import javafx.scene.image.Image;
 import javafx.scene.layout.GridPane;
 import javafx.scene.text.Text;
 
-
+/**
+ * Class that shows the various game options.
+ * 
+ * Author: Linda Farneti
+ *
+ */
 public class OptionsGame extends Application {
 
     private Stage stage;
@@ -31,7 +36,7 @@ public class OptionsGame extends Application {
     private Button home;
 
     @Override
-    public void start(Stage primaryStage) {
+    public void start(final Stage primaryStage) {
         stage = primaryStage;
         stage.setTitle("CheckMate!");
         stage.initStyle(StageStyle.UNDECORATED);
@@ -86,7 +91,11 @@ public class OptionsGame extends Application {
         primaryStage.show();
     }
 
-    public void actionPerformed(ActionEvent e) {
+    /**
+     * 
+     * @param e
+     */
+    public void actionPerformed(final ActionEvent e) {
         if (cbMoves.isSelected()) {
             ControllerImp.getLog().movesCheck();
         }
@@ -99,6 +108,11 @@ public class OptionsGame extends Application {
         stage.close();
     }
 
+    /**
+     * Method that return the primaryStage.
+     * 
+     * @return stage
+     */
     public Stage getPrimaryStage() {
         return stage;
     }
