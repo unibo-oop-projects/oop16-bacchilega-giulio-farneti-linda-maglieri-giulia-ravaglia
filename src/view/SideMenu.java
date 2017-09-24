@@ -55,14 +55,14 @@ public class SideMenu {
      * 
      * @param e button's event
      */
-    public void actionPerformed(final ActionEvent e) {
+    private void actionPerformed(final ActionEvent e) {
         int idx = buttons.indexOf(e.getSource());
             switch (idx) {
             case 0: System.out.println("Gestisci suoni");
             break;
             case 1 : 
             ConfirmBox1.display("Confirm", "Are you sure you want to leave the game?");
-            //ControllerImp.getLog().newGame();
+                        ControllerImp.getLog().newGame();
             break;
             case 2 : options.start(new Stage());
             break;
@@ -80,7 +80,7 @@ public class SideMenu {
      * method for settings action listener to the button on the sideMenu.
      * @param btn button
      */
-    public void menuDecorator(final Button btn) {
+    private void menuDecorator(final Button btn) {
         btn.setOnMouseEntered(e -> { 
             btn.setId("button-listener");
          });

@@ -47,7 +47,11 @@ public class MainMenu extends Application {
         this.stage = primaryStage;
         stage.setTitle("CheckMate!");
         stage.getIcons().add(new Image(getClass().getResourceAsStream("/Menu/chessIcon.png")));
+<<<<<<< HEAD
         stage.setResizable(false);
+=======
+        //stage.initStyle(StageStyle.UNDECORATED);
+>>>>>>> giuliaDevelopView
 
         border = new BorderPane();
         GridPane grid = new GridPane();
@@ -134,6 +138,7 @@ public class MainMenu extends Application {
      * @return stage
      */
     public Stage getPrimaryStage() {
-        return this.getPrimaryStage();
+        return this.stage;
+       // return this.getPrimaryStage();
     }
 }

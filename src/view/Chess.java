@@ -18,6 +18,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
+import javafx.stage.Stage;
 import model.Chessboard;
 import model.utilities.pawns.Pawn;
 import model.utilities.pawns.PawnTypes;
@@ -29,7 +30,7 @@ import utilitiesView.Utilities;
  * Author: Giulia Maglieri.
  *
  */
-public class Chess  {
+public class Chess implements ChessInterface  {
     private static Chess  chess = new Chess();
     private Scene scene;
     private Map<Pair<Integer, Integer>, Button> coordinateMap;
@@ -57,9 +58,8 @@ public class Chess  {
      * 
      * @param title String
      * @return Node
-     * @throws Exception exception
      */
-    public Node display(final String title) throws Exception {
+    public Node display(final String title) {
             g.setPrefSize(Utilities.WIDTH_CHESSBOARD, Utilities.HEIGHT_CHESSBOARD);
             for (int column = (int) (Utilities.NUMBER_OF_TILE - 1); column >= 0; column--) {
                 for (int row = 0; row < Utilities.NUMBER_OF_TILE; row++) {
@@ -240,7 +240,7 @@ public class Chess  {
                            public void timeIsUp(final Players p) {
                                TimeUp.show();
                                BoardLayout.getLog().getStage().close();
-                               main.getPrimaryStage().show();
+                               main.start(new Stage());
                            }
                            /**
                             * method that shows the actual player.
