@@ -96,13 +96,13 @@ public class OptionsGame extends Application {
      * @param e
      */
     public void actionPerformed(final ActionEvent e) {
-        if (cbMoves.isSelected()) {
+        if ((cbMoves.isSelected() && !ControllerImp.getLog().getMoves()) || (!cbMoves.isSelected() && ControllerImp.getLog().getMoves())) {
             ControllerImp.getLog().movesCheck();
         }
-        if (cbThreat.isSelected()) {
+        if ((cbThreat.isSelected() && !ControllerImp.getLog().getThreat()) || (!cbThreat.isSelected() && ControllerImp.getLog().getThreat())) {
             ControllerImp.getLog().threatCheck();
         }
-        if (cbSounds.isSelected()) {
+        if ((cbSounds.isSelected() && !ControllerImp.getLog().getSound()) || (!cbSounds.isSelected() && ControllerImp.getLog().getSound())) {
             ControllerImp.getLog().soundsCheck();
         }
         stage.close();

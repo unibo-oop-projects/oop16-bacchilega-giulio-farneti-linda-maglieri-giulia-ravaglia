@@ -53,7 +53,7 @@ public class Credits extends Application {
         panel.add(home, 1, 0);
         home.setOnAction(e-> this.actionPerformed(e));
 
-        scene = new Scene(panel, 900, 550);
+        scene = new Scene(panel, Utilities.WIDTH_MENU, Utilities.HEIGHT_MENU);
         primaryStage.setScene(scene);
 
         scene.getStylesheets().add(MainMenu.class.getResource("InitialMenu.css").toExternalForm());
@@ -61,9 +61,9 @@ public class Credits extends Application {
     }
 
     /**
+     * Useful method for button's actionListener.
      * 
-     * 
-     * @param e
+     * @param e event
      */
     public void actionPerformed(final ActionEvent e) {
         MainMenu mainMenuInterface = new MainMenu();
