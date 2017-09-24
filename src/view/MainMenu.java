@@ -44,89 +44,6 @@ public class MainMenu extends Application {
         GridPane grid = new GridPane();
         grid.setAlignment(Pos.CENTER);
         grid.add(border, 0, 0);
-<<<<<<< HEAD
-		
-		
-		Text scenetitle = new Text("Welcome on CheckMate!");
-		scenetitle.setId("title-text");
-		border.setTop(scenetitle);
-		
-		
-		VBox vBtn = new VBox(20);
-		vBtn.setPrefSize(160, 60);
-		vBtn.setAlignment(Pos.BOTTOM_CENTER);
-		
-		for (int i = 0; i < 3; i++) {
-			Button btn = new Button();
-			btn.setMinSize(vBtn.getPrefWidth(), vBtn.getPrefHeight());
-			switch(i) {
-				case 0:
-					btn.setText("Play");
-					break;
-				case 1:
-					btn.setText("Options");
-					break;
-				case 2:
-					btn.setText("Credits");
-					break;
-				default:
-					btn.setText("");
-			}
-			buttons.add(btn);
-			
-			btn.setOnAction(new EventHandler<ActionEvent>() {
-				@Override
-				public void handle(ActionEvent event) {
-					int idx = buttons.indexOf(event.getSource());
-					switch(idx) {
-						case 0: 
-							ControllerImp.getLog().gameStart();
-							primaryStage.close();
-							break;
-						case 1:
-							OptionsMenu optionInterface = new OptionsMenu();
-							optionInterface.start(primaryStage);
-							break;
-						case 2:
-							Credits creditsInterface = new Credits();
-							creditsInterface.start(primaryStage);
-							break;
-					}
-				}
-			});
-		}
-		
-		vBtn.getChildren().addAll(buttons);
-		border.setCenter(vBtn);
-		
-	
-		Button close = new Button();
-		close.setGraphic(new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Menu/close.png"), 40, 40, true, true)));
-		border.setBottom(close);
-		BorderPane.setAlignment(close, Pos.BOTTOM_LEFT);
-		close.setOnAction(new EventHandler<ActionEvent> () {
-			public void handle(ActionEvent e) {
-				primaryStage.close();
-			}
-			
-		});
-		
-		//ImageView chessImage = new ImageView(new Image(getClass().getResource("/menu/chessImage.jpg").toExternalForm()));
-		//chessImage.setFitHeight(300);
-		//chessImage.setFitWidth(300);
-		
-		//border.setLeft(chessImage);
-		
-		Scene scene = new Scene(grid, 900, 550);
-		stage.setScene(scene);
-		
-		scene.getStylesheets().add(MainMenu.class.getResource("InitialMenu.css").toExternalForm());
-		
-		
-		stage.show();
-	}
-    
-=======
 
         scenetitle = new Text("Welcome on CheckMate!");
         scenetitle.setId("title-text");
@@ -198,7 +115,6 @@ public class MainMenu extends Application {
     }
 
 
->>>>>>> LindaDevelopView
     public Stage getPrimaryStage(){
         return this.getPrimaryStage();
     }
