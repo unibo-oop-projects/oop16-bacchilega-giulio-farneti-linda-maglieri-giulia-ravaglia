@@ -43,7 +43,7 @@ public class ChoiceBox  {
         choosePawns.setAlignment(Pos.CENTER);
         /* inserisco i bottoni*/
         String s = p.equals(Players.playerWhite) ? "w" : "b";
-        String path = File.separator + "Pawns" + File.separator + this.getStyle() + File.separator + s;
+        String path =  "/Pawns/" + this.getStyle() + s;
         for (int i = 0; i < 4; i++) {
             btn = new Button();
             buttons.add(btn);
