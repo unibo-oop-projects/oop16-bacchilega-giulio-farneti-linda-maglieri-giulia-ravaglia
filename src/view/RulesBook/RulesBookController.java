@@ -11,9 +11,9 @@ import javafx.stage.Stage;
 import view.MainMenu;
 
 public class RulesBookController {
-	
-	Stage primaryStage;
-	
+
+    private Stage primaryStage;
+
     @FXML // ResourceBundle that was given to the FXMLLoader
     private ResourceBundle resources;
 
@@ -22,16 +22,16 @@ public class RulesBookController {
 
     @FXML // fx:id="previousPage"
     private Button previousPage; // Value injected by FXMLLoader
-    
+
     @FXML // fx:id="nextPage"
     private Button nextPage; // Value injected by FXMLLoader
-    
+
     @FXML // fx:id="returnIndex"
     private Button returnIndex; // Value injected by FXMLLoader
-    
+
     @FXML // fx:id="returnGame"
     private Button returnGame; // Value injected by FXMLLoader
-    
+
     @FXML // This method is called by the FXMLLoader when initialization is complete
     void initialize() {
         assert previousPage != null : "fx:id=\"previousPage\" was not injected: check your FXML file 'RulesBook.fxml'.";
@@ -39,27 +39,27 @@ public class RulesBookController {
         assert returnIndex != null : "fx:id=\"returnIndex\" was not injected: check your FXML file 'RulesBook.fxml'.";
         assert returnGame != null : "fx:id=\"returnGame\" was not injected: check your FXML file 'RulesBook.fxml'."; 
     }
-    
+
     @FXML
-    void doButtonNext(ActionEvent event) {
-    	//lastPageAdm.display("This is the last page");
-    	BookControl.getLog().nextPage();	
+    void doButtonNext(final ActionEvent event) {
+        BookControl.getLog().nextPage();
     }
-    
+
     @FXML
-    void doButtonPrevious(ActionEvent event) {
+    void doButtonPrevious(final ActionEvent event) {
         BookControl.getLog().previousPage();
     }
-    
+
     @FXML 
-    void openGame(ActionEvent event) {
-    	this.primaryStage.close();
+    void openGame(final ActionEvent event) {
+        RulesBookLoading.getLog().getPrimaryStage().close();
+        this.primaryStage.close();
     }
-    
+
     @FXML 
-    void openIndex(ActionEvent event) {
-    	BookControl.getLog().setPage(0);
+    void openIndex(final ActionEvent event) {
+        BookControl.getLog().setPage(0);
     }
-    
+
 }
 
