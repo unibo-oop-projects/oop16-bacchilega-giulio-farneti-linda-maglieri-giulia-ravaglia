@@ -20,8 +20,8 @@ public class TopBox {
     private static TopBox tb;
     private Scene scene;
     private HBox topBox = new HBox(180);
-    private Label labelWhite = new Label();
-    private Label labelBlack = new Label();
+    private Label labelWhite = new Label(" ");
+    private Label labelBlack = new Label(" ");
     private Label turn = new Label();
     /**
      * 
@@ -33,12 +33,15 @@ public class TopBox {
             labelWhite.setAlignment(Pos.TOP_CENTER);
             labelBlack.setAlignment(Pos.TOP_RIGHT);
             topBox.setPrefHeight(Utilities.HBOX_HEIGHT);
-            topBox.setAlignment(Pos.TOP_RIGHT);
             turn.setAlignment(Pos.TOP_LEFT);
             topBox.setId("top-box");
             //topBox.getChildren().add(turn);
             //if(ControllerImp.getLog().getTime()){
-            topBox.getChildren().addAll(turn, labelWhite, labelBlack);
+            topBox.getChildren().addAll(turn);
+            if (ControllerImp.getLog().getTime()) {
+                topBox.getChildren().addAll(labelWhite, labelBlack);
+                System.out.println("stampa");
+            }
             //}
             scene = new Scene(topBox, ScreenDim.getWidth(), Utilities.HBOX_HEIGHT);
             //scene.getStylesheets().addAll(BoardLayout.class.getResource(OptionsMenu.getLog().boardChoice()+"Board.css").toExternalForm());
@@ -49,10 +52,7 @@ public class TopBox {
       * @param s the string received from the controller
       */
      public void setTextWhite(final String s) {
-    
              labelWhite.setText("Timer White:" + s);
-        
-         
      }
      /**
       * @param s the string received from the controller
