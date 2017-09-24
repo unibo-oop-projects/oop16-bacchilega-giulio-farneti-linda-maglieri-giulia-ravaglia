@@ -23,14 +23,14 @@ import model.utilities.pawns.Pawn;
 import model.utilities.pawns.PawnTypes;
 import utilities.Pair;
 import utilities.Players;
-import utilitiesView.Utilities;
+import utilitiesview.Utilities;
 /**
  * 
  * Author: Giulia Maglieri.
  *
  */
 public class Chess  {
-    private static Chess chess;
+    private static Chess  chess = new Chess();
     private Scene scene;
     private Map<Pair<Integer, Integer>, Button> coordinateMap;
     private Map<Button, Pair<Integer, Integer>> button;
@@ -44,7 +44,7 @@ public class Chess  {
      * 
      */
       public Chess() {
-          chess = new Chess();
+ 
           coordinateMap = new HashMap<>();
           button = new HashMap<>();
           s = new StackPane();

@@ -12,8 +12,8 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import utilitiesView.ScreenDimension.ScreenDim;
-import utilitiesView.Utilities;
+import utilitiesview.Utilities;
+import utilitiesview.ScreenDimension.ScreenDim;
 import view.RulesBook.RulesBookLoading;
 /**
  * 

@@ -8,8 +8,8 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import utilities.Players;
-import utilitiesView.ScreenDimension.ScreenDim;
-import utilitiesView.Utilities;
+import utilitiesview.Utilities;
+import utilitiesview.ScreenDimension.ScreenDim;
 
 /**
  * Class that contains the timer labels and the label that shows the actual player.
@@ -60,7 +60,7 @@ public class TopBox {
      public void setTextBlack(final String s) {
              labelBlack.setText("Timer Black:" + s);
      }
-    /**	
+    /**
       * @param p the actual player received from the controller
       * 
       */

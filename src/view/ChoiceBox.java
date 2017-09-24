@@ -16,7 +16,7 @@ import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import model.utilities.pawns.PawnTypes;
 import utilities.Players;
-import utilitiesView.Utilities;
+import utilitiesview.Utilities;
 /**
  * 
  * Author: Giulia Maglieri.
@@ -42,7 +42,7 @@ public class ChoiceBox  {
         choosePawns.setAlignment(Pos.CENTER);
         /* inserisco i bottoni*/
         String s = p.equals(Players.playerWhite) ? "w" : "b";
-        String path = "/Pawns/" + this.getStyle() + "/" + s;		
+        String path = "/Pawns/" + this.getStyle() + "/" + s;
         for (int i = 0; i < 4; i++) {
             btn = new Button();
             buttons.add(btn);

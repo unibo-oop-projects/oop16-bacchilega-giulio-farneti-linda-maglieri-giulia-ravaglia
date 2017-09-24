@@ -8,7 +8,7 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
-import utilitiesView.Utilities;
+import utilitiesview.Utilities;
 /**
  * 
  * Author: Giulia Maglieri.
@@ -67,5 +67,5 @@ public final class ConfirmBox {
           if (answer) {
                   BoardLayout.getLog().getStage().close();
               }
-       }             		
+       }
     }
