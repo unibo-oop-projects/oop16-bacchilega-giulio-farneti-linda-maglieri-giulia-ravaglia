@@ -8,8 +8,13 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
-import view.MainMenu;
 
+/**
+ * Class that implements functions of rule book's base
+ * 
+ * Author: Linda Farneti.
+ *
+ */
 public class RulesBookController {
 
     private Stage primaryStage;

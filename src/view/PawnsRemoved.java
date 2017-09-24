@@ -1,6 +1,5 @@
 package view;
 
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -15,13 +14,22 @@ import utilities.Pair;
 import utilities.Players;
 import utilitiesView.Utilities;
 
+/**
+ * Classe that shows the pawns eaten during the game in real time
+ * 
+ * Author: Linda Farneti.
+ *
+ */
 public class PawnsRemoved {
 
     private HBox removedPanel = new HBox();
-    private final static PawnsRemoved PAWNS_REMOVED = new PawnsRemoved();
+    private static final PawnsRemoved PAWNS_REMOVED = new PawnsRemoved();
     private VBox blackPanel;
     private VBox whitePanel;
 
+    /**
+     * Constructor.
+     */
     public PawnsRemoved() {
         blackPanel = new VBox();
         whitePanel = new VBox();
@@ -30,7 +38,12 @@ public class PawnsRemoved {
         removedPanel.getChildren().addAll(blackPanel, whitePanel);
     }
 
-    public void pawnsDisplay (Map <Players,Set<Pair<Pawn, Integer>>> map) {
+    /**
+     * Method that displays eaten pawns.
+     * 
+     * @param map of eaten pawns for each player
+     */
+    public void pawnsDisplay(final Map <Players, Set<Pair<Pawn, Integer>>> map) {
         resetPanel();
         System.out.println(map);
         for (Players p : map.keySet()) {
@@ -38,8 +51,8 @@ public class PawnsRemoved {
             for (Pair<Pawn, Integer> pw : map.get(p)) {
                 String path = new String();
                 path = "/Pawns/" + Chess.getLog().getPawnStyle() + "/" + s + pw.getX().getType() + ".png";
-                ImageView image = new ImageView(new Image(PawnsRemoved.class.getResourceAsStream(path), Utilities.MENU_ICON, Utilities.MENU_ICON, true, true));
                 for (int i = 0; i < pw.getY(); i++) {
+                    ImageView image = new ImageView(new Image(PawnsRemoved.class.getResourceAsStream(path), Utilities.MENU_ICON, Utilities.MENU_ICON, true, true));
                     if (p.equals(Players.playerBlack)) {
                         System.out.println(path);
                         blackPanel.getChildren().add(image);
@@ -53,17 +66,30 @@ public class PawnsRemoved {
         }
     }
 
+    /**
+     * Method that implements singleton pattern.
+     * 
+     * @return PAWNS_REMOVED
+     */
     public static PawnsRemoved getLog() {
         return PAWNS_REMOVED;
     }
 
+    /**
+     * Method that reset the panel of pawns eaten for each eaten.
+     */
     public void resetPanel() {
         blackPanel.getChildren().clear();
         whitePanel.getChildren().clear();
     }
 
+    /**
+     * 
+     * 
+     * @return removedPanel: panel of eaten pawns
+     */
     public HBox getPane() {
-        removedPanel.setPrefWidth(150);
+        removedPanel.setPrefWidth(110);
         removedPanel.setId("pawns-removed");
         return removedPanel;
     }

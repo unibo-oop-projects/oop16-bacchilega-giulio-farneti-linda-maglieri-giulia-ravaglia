@@ -9,11 +9,14 @@ import javafx.scene.layout.AnchorPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
-import utilitiesView.ScreenDimension;
-import utilitiesView.ScreenDimension.ScreenDim;
-import view.MainMenu;
 
-public class RulesBookLoading extends Application {
+/**
+ * Class that loads and shows the rule book
+ * 
+ * Author: Linda Farneti.
+ *
+ */
+public class RulesBookLoading extends Application implements BookLoadingInterface {
 
     private Stage primaryStage;
     private static final RulesBookLoading RULESBOOK = new RulesBookLoading();
@@ -47,7 +50,12 @@ public class RulesBookLoading extends Application {
         }
     }
 
-    public void openChapter(int chapterNum) {
+    /**
+     * Method that opens the required chapters.
+     * 
+     * @param chapterNum to open
+     */
+    public void openChapter(final int chapterNum) {
         String chapterName;
         switch (chapterNum) {
             case 0:
@@ -126,6 +134,11 @@ public class RulesBookLoading extends Application {
         return primaryStage;
     }
 
+    /**
+     * Method that implements singleton pattern.
+     * 
+     * @return RULESBOOK
+     */
     public static RulesBookLoading getLog() {
         return RULESBOOK;
     }

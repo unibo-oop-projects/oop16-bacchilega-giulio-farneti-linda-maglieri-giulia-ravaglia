@@ -12,7 +12,6 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import javafx.util.Duration;
-import utilities.Players;
 import utilitiesView.Utilities;
 /**
  * 
@@ -36,7 +35,7 @@ public final class TimeUp {
             VBox vbox = new VBox(10);
             Label lab1 = new Label("Time is up!");
             Label lab2 = new Label("Player");
-            Label lab3 = new Label(winner());
+            Label lab3 = new Label(Winner.winner());
             Label lab4 = new Label("Won");
             hbox1.setAlignment(Pos.CENTER);
             vbox.setAlignment(Pos.CENTER);
@@ -55,17 +54,6 @@ public final class TimeUp {
             stage.setScene(scene);
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.showAndWait();
-    }
-    /**
-     * 
-     * @return String
-     */
-    private static String winner() {
-        if (Chess.getLog().getActualPlayer().equals(Players.playerWhite)) {
-            return "Black";
-               } else {
-                   return "White";
-               }
     }
 }
 

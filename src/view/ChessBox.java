@@ -12,7 +12,6 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import javafx.util.Duration;
-import utilities.Players;
 import utilitiesView.Utilities;
 /**
  * 
@@ -37,7 +36,7 @@ public final class ChessBox {
             Label label1 = new Label("Player");
             label1.setId("label1");
             Label label2 = new Label();
-            label2.setText(winner());
+            label2.setText(Winner.winner());
             Label label3 = new Label("Checkmated");
             label3.setId("label3");
             hbox.getChildren().addAll(label1, label2, label3);
@@ -59,17 +58,6 @@ public final class ChessBox {
             stage.setScene(scene);
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.showAndWait();
-    }
-    /**
-     * 
-     * @return String
-     */
-    private static String winner() {
-        if (Chess.getLog().getActualPlayer().equals(Players.playerWhite)) {
-            return "Black";
-        } else {
-            return "White";
-        }
     }
 }
 

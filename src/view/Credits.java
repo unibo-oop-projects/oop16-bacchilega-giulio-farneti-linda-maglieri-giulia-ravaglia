@@ -15,7 +15,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.text.Text;
 
 /**
- * Class that displays the project's authors and the division of the work.
+ * Class that displays the project's authors and the work division.
  * 
  * Author: Linda Farneti.
  *
@@ -29,6 +29,14 @@ public class Credits extends Application {
     private Label text;
     private Button home;
 
+    /**
+     * Constructor.
+     */
+    public Credits() {
+        stage = new Stage();
+        panel = new GridPane();
+        home = new Button();
+    }
 
     @Override
     public void start(final Stage primaryStage) {
@@ -37,7 +45,6 @@ public class Credits extends Application {
         primaryStage.getIcons().add(new Image(getClass().getResourceAsStream("/Menu/chessIcon.png")));
         stage.setResizable(false);
 
-        panel = new GridPane();
         panel.setHgap(2);
         panel.setVgap(2);
         panel.setAlignment(Pos.CENTER);
@@ -46,18 +53,17 @@ public class Credits extends Application {
         panel.add(scenetitle, 0, 0);
         scenetitle.setId("title-text");
         BorderPane.setAlignment(scenetitle, Pos.BOTTOM_CENTER);
+
         text = new Label("\nModel : Giulio Bacchilega\nController : Alex Ravaglia\nView : Giulia Maglieri\n\t   Linda Farneti");
         panel.add(text, 0, 1);
         BorderPane.setAlignment(text, Pos.BOTTOM_CENTER);
 
-        home = new Button();
         home.setGraphic(new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Menu/home.png"), Utilities.MENU_ICON, Utilities.MENU_ICON, true, true)));
         panel.add(home, 1, 0);
         home.setOnAction(e-> this.actionPerformed(e));
 
         scene = new Scene(panel, Utilities.WIDTH_MENU, Utilities.HEIGHT_MENU);
         primaryStage.setScene(scene);
-
         scene.getStylesheets().add(MainMenu.class.getResource("InitialMenu.css").toExternalForm());
         primaryStage.show();
     }

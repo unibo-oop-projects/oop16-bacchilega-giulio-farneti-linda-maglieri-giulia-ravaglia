@@ -13,7 +13,6 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import javafx.util.Duration;
-import utilities.Players;
 import utilitiesView.Utilities;
 /**
  * VictoryPanel class.
@@ -45,7 +44,7 @@ public final class VictoryPanel {
             scene = new Scene(s, Utilities.POPUP_WIDTH, Utilities.POPUP_HEIGHT);
             label1.setEffect(reflection);
             label1.setId("label1");
-            label2.setText(winner());
+            label2.setText(Winner.winner());
             label2.setEffect(reflection);
             label3.setEffect(reflection);
             label3.setId("label3");
@@ -64,12 +63,5 @@ public final class VictoryPanel {
             stage.setScene(scene);
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.showAndWait();
-    }
-    private static String winner() {
-        if (Chess.getLog().getActualPlayer().equals(Players.playerWhite)) {
-            return "Black";
-            } else {
-                   return "White";
-            }
     }
 }

@@ -36,17 +36,21 @@ public class OptionsGame extends Application {
     private CheckBox cbSounds;
     private Button home;
 
+    //private List<Label> labelList = new ArrayList<>();
+    //private List<CheckBox> checkBoxes = new ArrayList<>();
+
+
     @Override
     public void start(final Stage primaryStage) {
         stage = primaryStage;
+        gridBase = new GridPane();
+        gridOptions = new GridPane();
         stage.setTitle("CheckMate!");
         stage.initStyle(StageStyle.UNDECORATED);
         stage.getIcons().add(new Image(getClass().getResourceAsStream("/Menu/chessIcon.png")));
         stage.setResizable(false);
 
-        gridBase = new GridPane();
         gridBase.setId("game-root");
-        gridOptions = new GridPane();
 
         gridBase.add(gridOptions, 0, 1);
 
@@ -80,6 +84,32 @@ public class OptionsGame extends Application {
         cbSounds.setSelected(ControllerImp.getLog().getSound());
         gridOptions.add(cbSounds, 1, 3);
 
+        /*for (int i = 0; i < 3; i++) {
+            Label label = new Label();
+            labelList.add(label);
+            CheckBox checkB = new CheckBox();
+            checkBoxes.add(checkB);
+
+            switch(i) {
+            case 0:
+                label.setText("Possible moves: ");
+                checkB.setSelected(ControllerImp.getLog().getMoves());
+                break;
+            case 1:
+                label.setText("Threatened pawns: ");
+                checkB.setSelected(ControllerImp.getLog().getThreat());
+                break;
+            case 2:
+                label.setText("Sounds: ");
+                checkB.setSelected(ControllerImp.getLog().getSound());
+                break;
+            default:
+            }
+            gridOptions.add(label, 0, i + 1);
+            gridOptions.add(checkB, 1, i + 1);
+        }*/
+
+
         home = new Button("Back to the game");
         gridBase.add(home, 2, 2);
 
@@ -94,10 +124,34 @@ public class OptionsGame extends Application {
     }
 
     /**
+     * Useful method for button's actionListener.
      * 
-     * @param e
+     * @param e event
      */
     public void actionPerformed(final ActionEvent e) {
+       /* for (int i = 0; i < 3; i++) {
+            switch(i) {
+            case 0: 
+                if ((checkBoxes.get(i).isSelected() && !ControllerImp.getLog().getMoves()) || (!checkBoxes.get(i).isSelected() && ControllerImp.getLog().getMoves())) {
+                    ControllerImp.getLog().movesCheck();
+                }
+                break;
+            case 1:
+                if ((checkBoxes.get(i).isSelected() && !ControllerImp.getLog().getThreat()) || (!checkBoxes.get(i).isSelected() && ControllerImp.getLog().getThreat())) {
+                    ControllerImp.getLog().threatCheck();
+                }
+                break;
+            case 2:
+                if ((checkBoxes.get(i).isSelected() && !ControllerImp.getLog().getSound()) || (!checkBoxes.get(i).isSelected() && ControllerImp.getLog().getSound())) {
+                    ControllerImp.getLog().soundsCheck();
+                }
+                break;
+            default:
+            }
+            stage.close();
+        }
+
+    */
         if ((cbMoves.isSelected() && !ControllerImp.getLog().getMoves()) || (!cbMoves.isSelected() && ControllerImp.getLog().getMoves())) {
             ControllerImp.getLog().movesCheck();
         }
