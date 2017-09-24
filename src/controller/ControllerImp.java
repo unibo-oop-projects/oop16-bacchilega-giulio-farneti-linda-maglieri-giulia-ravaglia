@@ -101,7 +101,8 @@ public class ControllerImp implements Controller{
 		
 	}
 	
-	public void movesCheck(){	
+	public void movesCheck(){
+	        System.out.println("ivocato moves check");
 		this.seePossibleMove = activeDeactive(this.seePossibleMove);
 		absMove = this.seePossibleMove ? new MovesActive() : new MovesDisabled();	
 	}
@@ -113,7 +114,8 @@ public class ControllerImp implements Controller{
 	}
 	
 	public void threatCheck(){	
-		seeThreatPawn=activeDeactive(this.seeThreatPawn);	
+		System.out.println("ivocato threat check");
+	    seeThreatPawn=activeDeactive(this.seeThreatPawn);	
 		absThreat = this.seeThreatPawn ? new ThreatActive() :  new ThreatDisabled();	
 	}
 	
@@ -126,39 +128,7 @@ public class ControllerImp implements Controller{
 		BoardLayout.getLog().start();
 		//VIEW.setPawnsIntoChessBoard(CH.getMapOfPlayers());
 	}
-	/*
-	public void onChessboardHit(Pair<Integer,Integer> hit){
-		if(isSelectedPawn()){ //se un pezzo viene selezionato e il secondo non è del giocatore attuale
-			if(!CH.isEmpty(hit)){	 //la casella contiene un pezzo
-				if (CH.getPawnByCoordinate(hit).getPlayer().equals(GL.getActualPlayer()) ){  //il pezzo è del giocatore attuale
-					VIEW.repaintTable();
-					this.selectedPawn=CH.getPawnByCoordinate(hit); //lo seleziono
-					
-					getPossibleMoves(hit); //ritorno le mosse possibili
-					
-					absMove.checkPossibleMoves(this.possibleMoves);
-				}else{
-					move(hit); // SE UN pezzo era selezionato e ne ho scelto uno non mio o una casella vuota
-				}
-			}else{
-				move(hit); // SE UN pezzo era selezionato e ne ho scelto uno non mio o una casella vuota
-			}
-		}else{ //nessun pezzo era selezionato O 
-			if(!CH.isEmpty(hit)){	 //la casella contiene un pezzo
-				if (CH.getPawnByCoordinate(hit).getPlayer().equals(GL.getActualPlayer()) ){  //il pezzo è del giocatore attuale
-					VIEW.repaintTable();
-					this.selectedPawn=CH.getPawnByCoordinate(hit); /lo seleziono
-					
-					getPossibleMoves(hit); //ritorno le mosse possibili
-					
-					absMove.checkPossibleMoves(this.possibleMoves);
-				}
-			}else{ //la caselle non contiene un pezzo
-				selectedPawn=null;
-				this.possibleMoves=null;
-			}	
-		}
-	}*/ //CONTROLLARE BENE QUANDO è SCACCO MATTO
+	
 	
 	public void onChessboardHit(Pair<Integer,Integer> hit){
 		if((isSelectedPawn() &&( (!CH.isEmpty(hit) && !(GL.getActualPlayer().equals( CH.getPawnByCoordinate(hit).getPlayer()))) || (CH.isEmpty(hit)) ))){			
@@ -347,7 +317,7 @@ public class ControllerImp implements Controller{
 		
 		addPawnInEaten(eaten);
 		
-		//System.out.println(eatenPawn);
+		System.out.println(eatenPawn);
 		PawnsRemoved.getLog().pawnsDisplay(eatenPawn); //scommentareeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
 	
 		MEM.setNewRemoved(CH.getPawnByCoordinate(endPosition), endPosition);
@@ -357,19 +327,65 @@ public class ControllerImp implements Controller{
 	}
 	
 	private void addPawnInEaten(Pawn eaten){
-	    boolean isIn = false;
-	    for(Pair<Pawn, Integer> pw: eatenPawn.get(Players.opposite())){
-                if(eaten.equals(pw.getX())){      //il pezzo è gia all'interno
+	    boolean isInp1 = false;
+	    boolean isInp2 = false;
+	    //System.out.println("..."+eatenPawn.get(Players.opposite()));
+	    //Map<Players,Set<Pair<Pawn,Integer>>> eatenPawnCopy = new HashMap<>(eatenPawn);
+	    
+	    Set<Pair<Pawn,Integer>> setp1 = new HashSet<>(eatenPawn.get(Players.playerWhite));
+	    Set<Pair<Pawn,Integer>> setp2 = new HashSet<>(eatenPawn.get(Players.playerBlack));
+	   
+	    if(GL.getActualPlayer().equals(Players.playerBlack)){
+	   
+	        for(Pair<Pawn,Integer> pw : eatenPawn.get(Players.playerWhite)){
+	            if(eaten.compare(pw.getX().getType())){
+	                isInp1 = true;
+	                setp1.remove(pw);
+	                setp1.add(new Pair<>(pw.getX(), pw.getY()+1));
+	            }
+	        }
+	        if(!isInp1){
+	            setp1.add(new Pair<>(eaten,1));
+	        }
+	   
+	    }else{
+	        for(Pair<Pawn,Integer> pw : eatenPawn.get(Players.playerBlack)){
+	            if(eaten.compare(pw.getX().getType())){
+                        isInp2 = true;
+                        setp2.remove(pw);
+                        setp2.add(new Pair<>(pw.getX(), pw.getY()+1));
+                    }
+                }
+	        if(!isInp2){
+	            setp2.add(new Pair<>(eaten,1));
+	        }
+	    }
+	    eatenPawn.get(Players.playerWhite).removeAll(eatenPawn.get(Players.playerWhite));
+	    eatenPawn.get(Players.playerBlack).removeAll(eatenPawn.get(Players.playerBlack));
+	   
+	    eatenPawn.get(Players.playerWhite).addAll(setp1);
+            eatenPawn.get(Players.playerBlack).addAll(setp2);
+	    
+	        
+	}
+	        
+	        
+	        
+	        
+	    /*    
+	    for(Pair<Pawn,Integer> pw : eatenPawnCopy.get(Players.opposite())){
+                if(eaten.compare(pw.getX().getType())){ //il pezzo è gia all'interno
                     isIn=true;
-                    //Pair<Pawn,Integer> p = new Pair<>(pw.getX(),pw.getY()+1);
+                    //System.out.println("2 volta");
                     eatenPawn.get(Players.opposite()).remove(pw);
                     eatenPawn.get(Players.opposite()).add(new Pair<>(pw.getX(),pw.getY()+1));
-                }    
+                }  
             }
             if(!isIn){
+                //System.out.println("1 volta");
                 eatenPawn.get(Players.opposite()).add(new Pair<>(eaten,1));
-            }
-	}
+            }*/
+	
 
 	
 	private void changeTurn(){
