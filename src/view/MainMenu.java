@@ -2,14 +2,9 @@ package view;
 
 import javafx.application.Application;
 import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import javafx.geometry.Pos;
-import javafx.stage.Modality;
 import javafx.stage.Stage;
-import javafx.stage.StageStyle;
-import utilitiesView.ScreenDimension.ScreenDim;
 import utilitiesView.Utilities;
-import view.OptionsMenu;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
@@ -18,16 +13,12 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
-
 import java.util.ArrayList;
 import java.util.List;
-
-import controller.Controller;
 import controller.ControllerImp;
-import controller.MainApplication;
 
 /**
- * Class that implements the game initial panel. 
+ * Class that implements the initial panel of the game. 
  * 
  * Author: Linda Farneti.
  *
@@ -35,12 +26,22 @@ import controller.MainApplication;
 public class MainMenu extends Application {
 
     private Stage stage;
-    private List<Button> buttons = new ArrayList<>();
+    private List<Button> buttons;
     private BorderPane border;
     private Text scenetitle;
     private VBox bBox;
     private ImageView chessImage;
     private Scene scene;
+    private GridPane grid;
+
+    /**
+     * Constructor.
+     */
+    public MainMenu() {
+        buttons = new ArrayList<>();
+        border = new BorderPane();
+        grid = new GridPane();
+    }
 
     @Override
     public void start(final Stage primaryStage) {
@@ -49,12 +50,6 @@ public class MainMenu extends Application {
         stage.getIcons().add(new Image(getClass().getResourceAsStream("/Menu/chessIcon.png")));
 
         stage.setResizable(false);
-
-        stage.initStyle(StageStyle.UNDECORATED);
-
-
-        border = new BorderPane();
-        GridPane grid = new GridPane();
         grid.setAlignment(Pos.CENTER);
         grid.add(border, 0, 0);
 

@@ -19,6 +19,9 @@ public class SplashScreenLoader extends Preloader {
 
     /**
      * Method that initializes the stage.
+     * 
+     * @param stage primaryStage
+     * @throws Exception
      */
     public void start(final Stage stage) throws Exception {
         stage.setTitle("CheckMate!");
