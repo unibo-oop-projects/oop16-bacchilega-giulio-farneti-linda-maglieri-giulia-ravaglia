@@ -6,7 +6,10 @@ import java.text.SimpleDateFormat;
 
 import javax.swing.Timer;
 
+import controller.ControllerImp;
 import javafx.application.Platform;
+import utilities.Players;
+import view.Chess;
 import view.TopBox;
 
 
@@ -16,7 +19,7 @@ public abstract class Time {
 	
 	private Timer t1;
 	private Timer t2;
-	//private long duration = DURATION;
+	
 	
 	private long startTime1=-1; 
 	private boolean init1=true;
@@ -41,13 +44,15 @@ public abstract class Time {
         		if(clockTime1 >= DURATION){
         			clockTime1=DURATION;
         			t1.stop();
-        			//VIEW O CONTROLLARE /*MESAGGIO SCONFITTA*/
+        			Platform.runLater(new Runnable(){
+        			    public void run(){
+        			        Chess.getLog().timeIsUp(Players.playerWhite);
+        			       // ControllerImp.getLog().timeIsUp();
+        			    }
+        			});
+        			
         		}
-        		/*try {
-        		    Thread.sleep(1000);
-        		} catch (InterruptedException e1) {
-        		    e1.printStackTrace();
-                        }*/
+        		
         		SimpleDateFormat df = new SimpleDateFormat("mm:ss");
         		Platform.runLater(new Runnable(){
 
@@ -59,9 +64,6 @@ public abstract class Time {
                                     
                          });
         		
-        		
-        		//TopBox.getLog().setTextWhite(df.format(DURATION - clockTime1));	
-        		//System.out.println("P1 "+ df.format(DURATION - clockTime1));	
         	}       		
 		});	
 		
@@ -77,19 +79,22 @@ public abstract class Time {
         		if(clockTime2 >= DURATION){
         			clockTime2=DURATION;
         			t2.stop();
-        			//VIEW O CONTROLLARE /*MESAGGIO SCONFITTA*/			
+        			Platform.runLater(new Runnable(){
+                                    public void run(){
+                                        Chess.getLog().timeIsUp(Players.playerBlack);
+                                       // ControllerImp.getLog().timeIsUp();
+                                    }
+                                });
+        			
+        				
         		}
-        		try {
-                            Thread.sleep(1000);
-                        } catch (InterruptedException e1) {
-                               e1.printStackTrace();
-                        }
+        		
         		SimpleDateFormat df = new SimpleDateFormat("mm:ss");     
         		Platform.runLater(new Runnable(){
 
                             @Override
                             public void run() {
-                                // TODO Auto-generated method stub
+                              
                                 TopBox.getLog().setTextBlack(df.format(DURATION - clockTime2)); 
                             }
                                     

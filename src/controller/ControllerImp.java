@@ -66,21 +66,12 @@ public class ControllerImp implements Controller{
 	
 	
 	private ControllerImp(){/*costruttore privato*/
-		GL.setKingObservers();
-		
-		 
-		
+		GL.setKingObservers();		
 		this.eatenPawn.put(GL.getActualPlayer(), new TreeSet<>(new PawnComparator()));
 		this.eatenPawn.put(Players.opposite() , new TreeSet<>(new PawnComparator()));
-		/*
-		Map<Players,Pair<List<Pawn>,List<Pawn>>> imageTurn = new HashMap(); salvo l'immagine del giocatore1 alla partenza	
-		imageTurn.put( GL.getActualPlayer() , new Pair( CH.getMapOfPlayers().get(GL.getActualPlayer()) , eatenPawn.get(GL.getActualPlayer()) ) );
-		imm.add(imageTurn);
-		imm.get(0).put( GL.getActualPlayer(), new Pair( CH.getMapOfPlayers().get(GL.getActualPlayer()) , eatenPawn.get(GL.getActualPlayer()) ) );
-		*/
-		//gameStart();
 	}
 	
+	//public void timeIsUp(){}
 	
 	public void newGame(){
 	   GL.resetGame();
@@ -88,9 +79,9 @@ public class ControllerImp implements Controller{
            this.seeThreatPawn=false;
            this.sound=false;
            this.timeGame=false;
-           this.absMove=new MovesDisabled();
+           this.absMove = new MovesDisabled();
            this.absThreat = new ThreatDisabled();
-           this.absTime=new TimeDisabled();
+           this.absTime = new TimeDisabled();
            this.storedRook=null;
            this.storedList=new ArrayList<>();
            this.storedRookPosition=null;
@@ -98,10 +89,9 @@ public class ControllerImp implements Controller{
            this.selectedPawn=null;
            this.type=null;
            this.possibleMoves=null;
-           this.eatenPawn=null;
+           this.eatenPawn=new HashMap<>();
            this.eatenPawn.put(GL.getActualPlayer(), new TreeSet<>(new PawnComparator()));
-           this.eatenPawn.put(Players.opposite() , new TreeSet<>(new PawnComparator()));
-           
+           this.eatenPawn.put(Players.opposite() , new TreeSet<>(new PawnComparator()));         
         }
 	
 	public boolean getMoves(){
