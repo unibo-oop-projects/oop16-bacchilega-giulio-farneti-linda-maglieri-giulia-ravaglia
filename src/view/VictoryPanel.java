@@ -1,4 +1,6 @@
 package view;
+import java.io.File;
+
 import javafx.animation.PauseTransition;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -34,14 +36,14 @@ public final class VictoryPanel {
             Scene scene;
             StackPane s = new StackPane();
             HBox hbox = new HBox(8);
-            VBox vbox = new VBox(20);
+            VBox vbox = new VBox(Utilities.SPACE_VBOX);
             Label label1 = new Label("Player");
             Label label2 = new Label();
             Label label3 = new Label("Won");
             Reflection reflection = new Reflection();
-            Image gifVictory = new Image("/image/tromba.gif");
+            Image gifVictory = new Image(File.pathSeparator + "image" + File.pathSeparator + "tromba.gif");
             ImageView ivGif = new ImageView(gifVictory);
-            reflection.setFraction(0.8);
+            reflection.setFraction(Utilities.REFRACTION);
             scene = new Scene(s, Utilities.POPUP_WIDTH, Utilities.POPUP_HEIGHT);
             label1.setEffect(reflection);
             label1.setId("label1");
@@ -55,7 +57,7 @@ public final class VictoryPanel {
             vbox.setAlignment(Pos.CENTER);
             s.getChildren().addAll(vbox);
             scene.getStylesheets().addAll(VictoryPanel.class.getResource("victory.css").toExternalForm());
-            PauseTransition pause = new PauseTransition(Duration.millis(9000));
+            PauseTransition pause = new PauseTransition(Duration.millis(Utilities.DURATION));
             pause.setOnFinished(e -> { 
                 stage.hide(); 
             });

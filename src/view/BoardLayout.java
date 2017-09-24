@@ -35,7 +35,7 @@ public class BoardLayout {
             } catch (Exception e) {
                 e.printStackTrace();
             }
-            b.setLeft(PawnsRemoved.getLog().getPane());
+          //  b.setLeft(PawnsRemoved.getLog().getPane());
              if (this.color == null) {
                 this.color = "brown";
             }
