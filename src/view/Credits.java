@@ -13,7 +13,12 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.text.Text;
 
-
+/**
+ * Class that displays the project's authors and the division of the work.
+ * 
+ * @author Linda Farneti
+ *
+ */
 public class Credits extends Application {
 
     private Stage stage;
@@ -55,11 +60,21 @@ public class Credits extends Application {
         primaryStage.show();
     }
 
+    /**
+     * 
+     * 
+     * @param e
+     */
     public void actionPerformed(ActionEvent e) {
         MainMenu mainMenuInterface = new MainMenu();
         mainMenuInterface.start(stage);
     }
 
+    /**
+     * Method that return the primaryStage.
+     * 
+     * @return stage
+     */
     public Stage getPrimaryStage() {
         return stage;
     }
