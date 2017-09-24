@@ -42,7 +42,7 @@ public class SideMenu {
                 buttons.add(btn);
                 btn.setPrefSize(Utilities.BTN_WIDTH, Utilities.BTN_HEIGHT);
                 btn.setId("button");
-                iv = new ImageView(new Image(SideMenu.class.getResource(File.separator + "image" + File.separator + String.valueOf(i) + ".png").toExternalForm()));
+                iv = new ImageView(new Image(SideMenu.class.getResource("/image/" + String.valueOf(i) + ".png").toExternalForm()));
                 this.buttons.get(i).setGraphic(iv);
                 sideMenu.getChildren().add(btn);
                 btn.setOnAction(e -> this.actionPerformed(e));
