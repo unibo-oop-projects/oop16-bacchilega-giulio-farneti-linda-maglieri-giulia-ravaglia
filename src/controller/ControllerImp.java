@@ -247,6 +247,7 @@ public class ControllerImp implements Controller{
 	
 	public void undoMove(){
 		if(turno>0 && !this.timeGame){
+		        VIEW.repaintTable();
 			Pair<Pawn, Pair<Integer, Integer>> removedPawn = null;
 			Pair<Pawn, Pair<Integer, Integer>> addedPawn = null;
 			List<Pair<Pawn, Pair<Pair<Integer,Integer>, Pair<Integer,Integer>>>> lastMoved = MEM.getLast();
@@ -261,7 +262,7 @@ public class ControllerImp implements Controller{
 				GL.putRemovedPawn(removedPawn.getX(), removedPawn.getY());
 				removePawnFromEaten(removedPawn);
 				
-				//PawnsRemoved.getLog().pawnsDisplay(eatenPawn);/*scommentareeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+				PawnsRemoved.getLog().pawnsDisplay(eatenPawn);//scommentareeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
 			}
 			if(addedPawn != null){
 				GL.removeAddedPawn(addedPawn.getX(), addedPawn.getY());
@@ -367,7 +368,7 @@ public class ControllerImp implements Controller{
 		addPawnInEaten(eaten);
 		
 		//System.out.println(eatenPawn);
-		//PawnsRemoved.getLog().pawnsDisplay(eatenPawn); scommentareeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+		PawnsRemoved.getLog().pawnsDisplay(eatenPawn); //scommentareeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
 	
 		MEM.setNewRemoved(CH.getPawnByCoordinate(endPosition), endPosition);
 		CH.removePawn(endPosition, Players.opposite());//notifico il model
