@@ -10,10 +10,10 @@ public class TimeActive extends Time{
 	
 	public void stopTimer(){
 		if(t1IsRunning()){
-			stopTimer1();
+		    stopTimer1();
 		}
 		else{
-			stopTimer2();		
+		    stopTimer2();		
 		}
 	}
 	
