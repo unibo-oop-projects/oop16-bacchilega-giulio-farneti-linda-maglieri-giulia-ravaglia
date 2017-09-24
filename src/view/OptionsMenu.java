@@ -25,7 +25,7 @@ import javafx.scene.text.Text;
 
 /**
  * 
- * @author LINDA_000
+ * Author: Linda Farneti.
  *
  */
 public class OptionsMenu extends Application {
@@ -56,7 +56,7 @@ public class OptionsMenu extends Application {
     private static OptionsMenu OPTIONSMENU;
 
     @Override
-    public void start(Stage primaryStage) {
+    public void start(final Stage primaryStage) {
         stage = primaryStage;
         stage.setTitle("CheckMate!");
         stage.getIcons().add(new Image(getClass().getResourceAsStream("/Menu/chessIcon.png")));
@@ -148,7 +148,12 @@ public class OptionsMenu extends Application {
         primaryStage.show();
     }
 
-    public void actionPerformed(ActionEvent e) {
+    /**
+     * Useful method for button's actionListener.
+     * 
+     * @param e event
+     */
+    public void actionPerformed(final ActionEvent e) {
         for (int i = 0; i < 4; i++) {
             if (checkBoxes.get(i).isSelected()) {
                 switch(i) {
@@ -174,6 +179,11 @@ public class OptionsMenu extends Application {
         mainMenuInterface.start(stage);
     }
 
+    /**
+     * Method that implements singleton pattern.
+     * 
+     * @return OPTIONSMENU
+     */
     public static OptionsMenu getLog() {
         if (OPTIONSMENU == null) {
             OPTIONSMENU = new OptionsMenu();
@@ -181,6 +191,11 @@ public class OptionsMenu extends Application {
         return OPTIONSMENU;
     }
 
+    /**
+     * Method that returns the choice made.
+     * 
+     * @return string
+     */
     public String pawnsChoice() {
         if (standardChoice.isSelected()) {
             return "Standard";
@@ -188,6 +203,11 @@ public class OptionsMenu extends Application {
         return "Shadow";
     }
 
+    /**
+     * Method that returns the choice made.
+     * 
+     * @return string
+     */
     public String boardChoice() {
         if (brownChoice.isSelected()) {
             return "brown";

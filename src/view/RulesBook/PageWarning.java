@@ -10,16 +10,37 @@ import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import utilitiesView.Utilities;
 
-public class PageWarning {
+/**
+ * Class that implements an advertisement pop-up when the page is the first or the last
+ * 
+ * Author: Linda Farneti.
+ *
+ */
+public final class PageWarning {
 
+    private static Stage stage;
+    private static GridPane pane;
+    private static Scene scene;
+    private static Label label;
     private static final PageWarning PAGEWARNING = new PageWarning();
 
-    public static void display(String text) {
+    /**
+     * Constructor.
+     */
+    private PageWarning() {
+        stage = new Stage();
+        pane = new GridPane();
+    }
 
-        Stage stage = new Stage();
-        GridPane pane = new GridPane();
-        Scene scene = new Scene(pane, Utilities.POPUP_WIDTH, Utilities.POPUP_HEIGHT/2);
-        Label label = new Label(text);
+    /**
+     * Method that create the pop-up.
+     * 
+     * @param text of the message
+     */
+    public static void display(final String text) {
+
+        scene = new Scene(pane, Utilities.POPUP_WIDTH, Utilities.POPUP_HEIGHT / 2);
+        label = new Label(text);
 
         stage.initModality(Modality.APPLICATION_MODAL);
         stage.initStyle(StageStyle.UNDECORATED);
@@ -41,6 +62,11 @@ public class PageWarning {
 
     }
 
+    /**
+     * Method that implements singleton pattern.
+     * 
+     * @return PAGEWARNING
+     */
     public static PageWarning getLog() {
         return PAGEWARNING;
     }
