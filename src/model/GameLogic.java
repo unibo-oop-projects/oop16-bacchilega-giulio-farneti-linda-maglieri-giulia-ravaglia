@@ -2,6 +2,7 @@ package model;
 
 import java.util.HashMap;
 
+
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -171,16 +172,6 @@ public final class GameLogic implements Logic {
         this.kingObservers.values().forEach(x-> x.checkUpdates(p, first, second));
     }
 
-    /**
-     * @return singleton of this class
-     */
-    public static GameLogic getLog() {
-        if (log == null) {
-            log = new GameLogic();
-        }
-        return log;
-    }
-
     @Override
     public void putRemovedPawn(final Pawn removed, final Pair<Integer, Integer> pair) {
         C.putPawn(removed, pair, removed.getPlayer());
@@ -197,5 +188,23 @@ public final class GameLogic implements Logic {
     public void restoreMoves(final Pawn pawn, final Pair<Integer, Integer> next) {
         pawn.decrementMoves();
         this.setNextMove(pawn, next);
+    }
+
+    @Override
+    public void resetGame() {
+        C.setNewGame();
+        this.currentPlayer = Players.playerWhite;
+        this.setKingObservers();
+        MementoImpl.getLog().resetMemento();
+    }
+
+    /**
+     * @return singleton of this class
+     */
+    public static synchronized GameLogic getLog() {
+        if (log == null) {
+            log = new GameLogic();
+        }
+        return log;
     }
 }

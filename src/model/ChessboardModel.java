@@ -97,4 +97,9 @@ public interface ChessboardModel {
       * @return Pawn , the king of this player
       */
      Pawn getKingByPlayer(Players p);
+
+     /**
+      * Initialize another Chessboard with specific settings.
+      */
+     void setNewGame();
 }

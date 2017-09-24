@@ -50,4 +50,9 @@ public interface Memento {
       * @return a pair that contains the last removed pawn and the last position
       */
      Pair<Pawn, Pair<Integer, Integer>> getAddedPawn();
+
+     /**
+      * Restore initial settings of Memento.
+      */
+     void resetMemento();
 }

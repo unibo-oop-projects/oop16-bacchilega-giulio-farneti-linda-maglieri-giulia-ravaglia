@@ -128,4 +128,9 @@ public interface Logic {
      * @param next the last position of the pawn
      */
     void restoreMoves(Pawn pawn, final Pair<Integer, Integer> next);
+
+    /**
+     * Start another match.
+     */
+    void resetGame();
 }
