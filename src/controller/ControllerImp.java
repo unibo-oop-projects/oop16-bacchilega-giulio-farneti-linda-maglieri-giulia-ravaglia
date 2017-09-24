@@ -101,7 +101,8 @@ public class ControllerImp implements Controller{
 		
 	}
 	
-	public void movesCheck(){	
+	public void movesCheck(){
+	        System.out.println("ivocato moves check");
 		this.seePossibleMove = activeDeactive(this.seePossibleMove);
 		absMove = this.seePossibleMove ? new MovesActive() : new MovesDisabled();	
 	}
@@ -113,7 +114,8 @@ public class ControllerImp implements Controller{
 	}
 	
 	public void threatCheck(){	
-		seeThreatPawn=activeDeactive(this.seeThreatPawn);	
+		System.out.println("ivocato threat check");
+	    seeThreatPawn=activeDeactive(this.seeThreatPawn);	
 		absThreat = this.seeThreatPawn ? new ThreatActive() :  new ThreatDisabled();	
 	}
 	
@@ -126,39 +128,7 @@ public class ControllerImp implements Controller{
 		BoardLayout.getLog().start();
 		//VIEW.setPawnsIntoChessBoard(CH.getMapOfPlayers());
 	}
-	/*
-	public void onChessboardHit(Pair<Integer,Integer> hit){
-		if(isSelectedPawn()){ //se un pezzo viene selezionato e il secondo non è del giocatore attuale
-			if(!CH.isEmpty(hit)){	 //la casella contiene un pezzo
-				if (CH.getPawnByCoordinate(hit).getPlayer().equals(GL.getActualPlayer()) ){  //il pezzo è del giocatore attuale
-					VIEW.repaintTable();
-					this.selectedPawn=CH.getPawnByCoordinate(hit); //lo seleziono
-					
-					getPossibleMoves(hit); //ritorno le mosse possibili
-					
-					absMove.checkPossibleMoves(this.possibleMoves);
-				}else{
-					move(hit); // SE UN pezzo era selezionato e ne ho scelto uno non mio o una casella vuota
-				}
-			}else{
-				move(hit); // SE UN pezzo era selezionato e ne ho scelto uno non mio o una casella vuota
-			}
-		}else{ //nessun pezzo era selezionato O 
-			if(!CH.isEmpty(hit)){	 //la casella contiene un pezzo
-				if (CH.getPawnByCoordinate(hit).getPlayer().equals(GL.getActualPlayer()) ){  //il pezzo è del giocatore attuale
-					VIEW.repaintTable();
-					this.selectedPawn=CH.getPawnByCoordinate(hit); /lo seleziono
-					
-					getPossibleMoves(hit); //ritorno le mosse possibili
-					
-					absMove.checkPossibleMoves(this.possibleMoves);
-				}
-			}else{ //la caselle non contiene un pezzo
-				selectedPawn=null;
-				this.possibleMoves=null;
-			}	
-		}
-	}*/ //CONTROLLARE BENE QUANDO è SCACCO MATTO
+	
 	
 	public void onChessboardHit(Pair<Integer,Integer> hit){
 		if((isSelectedPawn() &&( (!CH.isEmpty(hit) && !(GL.getActualPlayer().equals( CH.getPawnByCoordinate(hit).getPlayer()))) || (CH.isEmpty(hit)) ))){			
@@ -347,8 +317,8 @@ public class ControllerImp implements Controller{
 		
 		addPawnInEaten(eaten);
 		
-		//System.out.println(eatenPawn);
-		PawnsRemoved.getLog().pawnsDisplay(eatenPawn); //scommentareeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+		System.out.println(eatenPawn);
+		//PawnsRemoved.getLog().pawnsDisplay(eatenPawn); //scommentareeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
 	
 		MEM.setNewRemoved(CH.getPawnByCoordinate(endPosition), endPosition);
 		CH.removePawn(endPosition, Players.opposite());//notifico il model
@@ -358,15 +328,18 @@ public class ControllerImp implements Controller{
 	
 	private void addPawnInEaten(Pawn eaten){
 	    boolean isIn = false;
-	    for(Pair<Pawn, Integer> pw: eatenPawn.get(Players.opposite())){
-                if(eaten.equals(pw.getX())){      //il pezzo è gia all'interno
+	    System.out.println("..."+eatenPawn.get(Players.opposite()));
+	    
+	    for(Pair<Pawn,Integer> pw: eatenPawn.get(Players.opposite())){
+                if(eaten.compare(pw.getX().getType())){ //il pezzo è gia all'interno
                     isIn=true;
-                    //Pair<Pawn,Integer> p = new Pair<>(pw.getX(),pw.getY()+1);
+                    //System.out.println("2 volta");
                     eatenPawn.get(Players.opposite()).remove(pw);
                     eatenPawn.get(Players.opposite()).add(new Pair<>(pw.getX(),pw.getY()+1));
                 }    
             }
             if(!isIn){
+                //System.out.println("1 volta");
                 eatenPawn.get(Players.opposite()).add(new Pair<>(eaten,1));
             }
 	}
