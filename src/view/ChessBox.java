@@ -45,7 +45,7 @@ public final class ChessBox {
             label3.setId("label3");
             hbox.getChildren().addAll(label1, label2, label3);
             hbox.setAlignment(Pos.CENTER);
-            Image gifVictory = new Image(File.pathSeparator + "image" + File.pathSeparator + "alert.gif");
+            Image gifVictory = new Image(File.separator + "image" + File.separator + "alert.gif");
             ImageView ivGif = new ImageView(gifVictory);
             ivGif.setFitWidth(Utilities.IMAGE_WIDTH);
             ivGif.setFitHeight(Utilities.IMAGE_HEIGHT);

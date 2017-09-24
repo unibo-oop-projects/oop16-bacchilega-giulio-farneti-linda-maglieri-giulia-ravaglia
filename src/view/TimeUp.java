@@ -34,7 +34,7 @@ public final class TimeUp {
         Stage stage = new Stage();
             Scene scene;
             StackPane s = new StackPane();
-            ImageView iv = new ImageView(new Image(File.pathSeparator + "image" + File.pathSeparator + "clock.gif"));
+            ImageView iv = new ImageView(new Image(File.separator + "image" + File.separator + "clock.gif"));
             HBox hbox1 = new HBox(Utilities.SPACE_HBOX);
             VBox vbox = new VBox(10);
             Label lab1 = new Label("Time is up!");

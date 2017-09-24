@@ -171,7 +171,7 @@ public class Chess  {
                           * @return imageView
                           */
                          private ImageView getGraphic(final Players p, final PawnTypes type) {
-                             String v = File.pathSeparator + "Pawns" + File.pathSeparator + this.getPawnStyle() + File.pathSeparator;
+                             String v = File.separator + "Pawns" + File.separator + this.getPawnStyle() + File.separator;
                              String s = p.equals(Players.playerWhite) ? "w_" + type + ".png" : "b_" + type + ".png"; 
                              v = v.concat(s);
                              ImageView iv = new ImageView(new Image(Chess.class.getResource(v).toExternalForm()));
