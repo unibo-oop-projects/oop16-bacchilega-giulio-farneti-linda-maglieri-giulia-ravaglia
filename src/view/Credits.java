@@ -16,7 +16,7 @@ import javafx.scene.text.Text;
 /**
  * Class that displays the project's authors and the division of the work.
  * 
- * @author Linda Farneti
+ * Author: Linda Farneti.
  *
  */
 public class Credits extends Application {
@@ -65,7 +65,7 @@ public class Credits extends Application {
      * 
      * @param e
      */
-    public void actionPerformed(ActionEvent e) {
+    public void actionPerformed(final ActionEvent e) {
         MainMenu mainMenuInterface = new MainMenu();
         mainMenuInterface.start(stage);
     }
