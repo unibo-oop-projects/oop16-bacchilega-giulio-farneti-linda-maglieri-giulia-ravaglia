@@ -55,7 +55,7 @@ public interface Controller {
     /**
      * active the possibility to see the threat moves
      */
-    public void threatCheck(){
+    public void threatCheck();
     
     
     

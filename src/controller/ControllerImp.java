@@ -212,7 +212,7 @@ public class ControllerImp implements Controller{
 	            GL.putRemovedPawn(removedPawn.getX(), removedPawn.getY());
 	            removePawnFromEaten(removedPawn.getX());
 	            System.out.println(eatenPawn);
-	            //PawnsRemoved.getLog().pawnsDisplay(eatenPawn);//scommentareeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+	            PawnsRemoved.getLog().pawnsDisplay(eatenPawn);//scommentareeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
 	        }
 			if(addedPawn != null){
 				GL.removeAddedPawn(addedPawn.getX(), addedPawn.getY());
@@ -332,7 +332,7 @@ public class ControllerImp implements Controller{
 		addPawnInEaten(eaten);
 		
 		System.out.println(eatenPawn);
-		//PawnsRemoved.getLog().pawnsDisplay(eatenPawn); //scommentareeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+		PawnsRemoved.getLog().pawnsDisplay(eatenPawn); //scommentareeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
 	
 		MEM.setNewRemoved(CH.getPawnByCoordinate(endPosition), endPosition);
 		CH.removePawn(endPosition, Players.opposite());//notifico il model
@@ -430,8 +430,8 @@ public class ControllerImp implements Controller{
 		this.turno++;
 		
 		if(GL.isCheckMate()){  /*SCACCO MATTO va contollato dopo che cambio il turno*/
-			VIEW.checkMate(GL.getActualPlayer());
-			/*qualcosa finita la partita*/
+		    VIEW.checkMate(GL.getActualPlayer());
+		    /*qualcosa finita la partita*/
 		}
 		
 		absThreat.viewThreatPawn(CH.threatenedPawnsInCoordinates());//eventualmente da aggiungere anche nel onChessboardHit
