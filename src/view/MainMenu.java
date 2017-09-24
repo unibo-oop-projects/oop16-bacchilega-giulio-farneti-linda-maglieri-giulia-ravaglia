@@ -6,6 +6,9 @@ import javafx.event.EventHandler;
 import javafx.geometry.Pos;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
+import utilitiesView.ScreenDimension.ScreenDim;
+import utilitiesView.Utilities;
 import view.OptionsMenu;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -44,6 +47,7 @@ public class MainMenu extends Application {
         this.stage = primaryStage;
         stage.setTitle("CheckMate!");
         stage.getIcons().add(new Image(getClass().getResourceAsStream("/Menu/chessIcon.png")));
+        stage.initStyle(StageStyle.UNDECORATED);
 
         border = new BorderPane();
         GridPane grid = new GridPane();
@@ -54,8 +58,8 @@ public class MainMenu extends Application {
         scenetitle.setId("title-text");
         border.setTop(scenetitle);
 
-        bBox = new VBox(20);
-        bBox.setPrefSize(160, 60);
+        bBox = new VBox(10);
+        bBox.setPrefSize(Utilities.HEIGHT_MENU / 3, Utililies.HEIGHT_MENU / 8);
         bBox.setAlignment(Pos.BOTTOM_CENTER);
 
         for (int i = 0; i < 4; i++) {
@@ -85,12 +89,12 @@ public class MainMenu extends Application {
         border.setCenter(bBox);
 
         chessImage = new ImageView(new Image(getClass().getResource("/Menu/chess2.png").toExternalForm()));
-        chessImage.setFitHeight(300);
-        chessImage.setFitWidth(300);
+        chessImage.setFitHeight(Utilities.HEIGHT_MENU / Utilities.NUMBER);
+        chessImage.setFitWidth(Utilities.HEIGHT_MENU / Utilities.NUMBER);
 
         border.setLeft(chessImage);
 
-        scene = new Scene(grid, 900, 550);
+        scene = new Scene(grid, Utilities.WIDTH_MENU, Utilities.HEIGHT_MENU);
         stage.setScene(scene);
 
         scene.getStylesheets().add(MainMenu.class.getResource("InitialMenu.css").toExternalForm());
@@ -98,9 +102,9 @@ public class MainMenu extends Application {
     }
 
     /**
+     * Useful method for button's actionListener.
      * 
-     * 
-     * @param e
+     * @param e event
      */
     public void actionPerformed(final ActionEvent e) {
         int idx = buttons.indexOf(e.getSource());
@@ -129,7 +133,7 @@ public class MainMenu extends Application {
      * 
      * @return stage
      */
-    public Stage getPrimaryStage(){
+    public Stage getPrimaryStage() {
         return this.getPrimaryStage();
     }
 }
