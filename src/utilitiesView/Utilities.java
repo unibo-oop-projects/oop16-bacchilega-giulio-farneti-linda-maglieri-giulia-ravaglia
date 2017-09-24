@@ -107,11 +107,11 @@ public final class Utilities {
     /**
      * width of the main menu.
      */
-    public static final double WIDTH_MENU = ScreenDim.getHeight() / 1.6;
+    public static final double HEIGHT_MENU = ScreenDim.getHeight() / 1.6;
     /**
      * height of the main menu.
      */
-    public static final double HEIGHT_MENU = ScreenDim.getHeight();
+    public static final double WIDTH_MENU = ScreenDim.getHeight();
     /**
      * utilities number for the main menu.
      */

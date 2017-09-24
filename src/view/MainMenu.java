@@ -47,7 +47,7 @@ public class MainMenu extends Application {
         this.stage = primaryStage;
         stage.setTitle("CheckMate!");
         stage.getIcons().add(new Image(getClass().getResourceAsStream("/Menu/chessIcon.png")));
-        stage.initStyle(StageStyle.UNDECORATED);
+        stage.setResizable(false);
 
         border = new BorderPane();
         GridPane grid = new GridPane();
@@ -59,7 +59,7 @@ public class MainMenu extends Application {
         border.setTop(scenetitle);
 
         bBox = new VBox(10);
-        bBox.setPrefSize(Utilities.HEIGHT_MENU / 3, Utililies.HEIGHT_MENU / 8);
+        bBox.setPrefSize(Utilities.HEIGHT_MENU / 3, Utilities.HEIGHT_MENU / 8);
         bBox.setAlignment(Pos.BOTTOM_CENTER);
 
         for (int i = 0; i < 4; i++) {
@@ -89,8 +89,8 @@ public class MainMenu extends Application {
         border.setCenter(bBox);
 
         chessImage = new ImageView(new Image(getClass().getResource("/Menu/chess2.png").toExternalForm()));
-        chessImage.setFitHeight(Utilities.HEIGHT_MENU / Utilities.NUMBER);
-        chessImage.setFitWidth(Utilities.HEIGHT_MENU / Utilities.NUMBER);
+        chessImage.setFitHeight(Utilities.HEIGHT_MENU / Utilities.UTILITIES_NUMBER);
+        chessImage.setFitWidth(Utilities.HEIGHT_MENU / Utilities.UTILITIES_NUMBER);
 
         border.setLeft(chessImage);
 

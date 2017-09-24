@@ -11,6 +11,7 @@ import javafx.event.EventHandler;
 import javafx.geometry.Pos;
 import javafx.stage.Stage;
 import javafx.util.Pair;
+import utilitiesView.Utilities;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
@@ -111,9 +112,9 @@ public class OptionsMenu extends Application {
         }
 
         final ToggleGroup pawnsGroup = new ToggleGroup();
-        pawnsStandard = new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Pawns/Standard/b_Knight.png"), 80, 80, true, true));
+        pawnsStandard = new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Pawns/Standard/b_Knight.png"), Utilities.HBOX_HEIGHT, Utilities.HBOX_HEIGHT, true, true));
         gridPawns.add(pawnsStandard, 0, 0);
-        pawnsShadow = new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Pawns/Shadow/b_Knight.png"), 70, 70, true, true));
+        pawnsShadow = new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Pawns/Shadow/b_Knight.png"), Utilities.HBOX_HEIGHT, Utilities.HBOX_HEIGHT, true, true));
         gridPawns.add(pawnsShadow, 1, 0);
         standardChoice = new RadioButton();
         gridPawns.add(standardChoice, 0, 1);
@@ -124,9 +125,9 @@ public class OptionsMenu extends Application {
 
         final ToggleGroup boardsGroup = new ToggleGroup();
         gridBoards.setVgap(3);
-        brownBoard = new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Menu/brownBoard.png"), 80, 80, true, true));
+        brownBoard = new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Menu/brownBoard.png"), Utilities.HBOX_HEIGHT, Utilities.HBOX_HEIGHT, true, true));
         gridBoards.add(brownBoard, 0, 0);
-        blueBoard = new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Menu/blueBoard.png"), 80, 80, true, true));
+        blueBoard = new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Menu/blueBoard.png"), Utilities.HBOX_HEIGHT, Utilities.HBOX_HEIGHT, true, true));
         gridBoards.add(blueBoard, 2, 0);
         gridBoards.add(brownChoice, 0, 1);
         brownChoice.setToggleGroup(boardsGroup);
@@ -135,11 +136,11 @@ public class OptionsMenu extends Application {
         blueChoice.setToggleGroup(boardsGroup);
 
         home = new Button();
-        home.setGraphic(new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Menu/home.png"), 40, 40, true, true)));
+        home.setGraphic(new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Menu/home.png"), Utilities.MENU_ICON, Utilities.MENU_ICON, true, true)));
         gridBase.add(home, 1, 0);
         home.setOnAction(e -> this.actionPerformed(e));
 
-        scene = new Scene(gridBase, 900, 550);
+        scene = new Scene(gridBase, Utilities.WIDTH_MENU, Utilities.HEIGHT_MENU);
         stage.setScene(scene);
 
         scene.getStylesheets().add(MainMenu.class.getResource("InitialMenu.css").toExternalForm());

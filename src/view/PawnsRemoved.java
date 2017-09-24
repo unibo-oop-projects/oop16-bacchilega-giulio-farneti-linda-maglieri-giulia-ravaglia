@@ -13,6 +13,7 @@ import model.utilities.*;
 import model.utilities.pawns.Pawn;
 import utilities.Pair;
 import utilities.Players;
+import utilitiesView.Utilities;
 
 public class PawnsRemoved {
 
@@ -31,17 +32,20 @@ public class PawnsRemoved {
 
     public void pawnsDisplay (Map <Players,Set<Pair<Pawn, Integer>>> map) {
         resetPanel();
+        System.out.println(map);
         for (Players p : map.keySet()) {
             String s = p.equals(Players.playerWhite) ? "w_" : "b_";
             for (Pair<Pawn, Integer> pw : map.get(p)) {
                 String path = new String();
                 path = "/Pawns/" + Chess.getLog().getPawnStyle() + "/" + s + pw.getX().getType() + ".png";
-                ImageView image = new ImageView(new Image(PawnsRemoved.class.getResourceAsStream(path), 60, 60, true, true));
+                ImageView image = new ImageView(new Image(PawnsRemoved.class.getResourceAsStream(path), Utilities.MENU_ICON, Utilities.MENU_ICON, true, true));
                 for (int i = 0; i < pw.getY(); i++) {
                     if (p.equals(Players.playerBlack)) {
+                        System.out.println(path);
                         blackPanel.getChildren().add(image);
                     }
                     else {
+                        System.out.println(path);
                         whitePanel.getChildren().add(image);
                     }
                 }

@@ -4,6 +4,7 @@ import javafx.application.Application;
 import javafx.event.ActionEvent;
 import javafx.geometry.Pos;
 import javafx.stage.Stage;
+import utilitiesView.Utilities;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -34,6 +35,7 @@ public class Credits extends Application {
         stage = primaryStage;
         primaryStage.setTitle("CheckMate!");
         primaryStage.getIcons().add(new Image(getClass().getResourceAsStream("/Menu/chessIcon.png")));
+        stage.setResizable(false);
 
         panel = new GridPane();
         panel.setHgap(2);
@@ -49,7 +51,7 @@ public class Credits extends Application {
         BorderPane.setAlignment(text, Pos.BOTTOM_CENTER);
 
         home = new Button();
-        home.setGraphic(new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Menu/home.png"), 40, 40, true, true)));
+        home.setGraphic(new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Menu/home.png"), Utilities.MENU_ICON, Utilities.MENU_ICON, true, true)));
         panel.add(home, 1, 0);
         home.setOnAction(e-> this.actionPerformed(e));
 

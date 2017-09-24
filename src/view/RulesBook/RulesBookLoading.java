@@ -6,6 +6,7 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.layout.AnchorPane;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import utilitiesView.ScreenDimension;
@@ -21,7 +22,7 @@ public class RulesBookLoading extends Application {
     public void start(final Stage primaryStage) {
         this.primaryStage = primaryStage;
         this.primaryStage.setTitle("CheckMate!");
-        this.primaryStage.initStyle(StageStyle.UNDECORATED);
+        this.primaryStage.initStyle(StageStyle.UNIFIED);
 
         initRootLayout();
     }
@@ -40,6 +41,7 @@ public class RulesBookLoading extends Application {
             Scene scene = new Scene(rootLayout);
             primaryStage.setScene(scene);
             primaryStage.show();
+            primaryStage.initModality(Modality.APPLICATION_MODAL);
         } catch (IOException e) {
             e.printStackTrace();
         }

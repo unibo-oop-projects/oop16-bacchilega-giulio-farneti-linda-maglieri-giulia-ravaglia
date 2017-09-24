@@ -18,7 +18,7 @@ public class PageWarning {
 
         Stage stage = new Stage();
         GridPane pane = new GridPane();
-        Scene scene = new Scene(pane, Utilities.POPUP_WIDTH / 2, Utilities.POPUP_HEIGHT / 2);
+        Scene scene = new Scene(pane, Utilities.POPUP_WIDTH, Utilities.POPUP_HEIGHT/2);
         Label label = new Label(text);
 
         stage.initModality(Modality.APPLICATION_MODAL);
