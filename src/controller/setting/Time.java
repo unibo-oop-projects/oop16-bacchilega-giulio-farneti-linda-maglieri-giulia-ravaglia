@@ -6,6 +6,7 @@ import java.text.SimpleDateFormat;
 
 import javax.swing.Timer;
 
+import javafx.application.Platform;
 import view.TopBox;
 
 
@@ -42,11 +43,30 @@ public abstract class Time {
         			t1.stop();
         			//VIEW O CONTROLLARE /*MESAGGIO SCONFITTA*/
         		}
+        		/*try {
+        		    Thread.sleep(1000);
+        		} catch (InterruptedException e1) {
+        		    e1.printStackTrace();
+                        }*/
         		SimpleDateFormat df = new SimpleDateFormat("mm:ss");
-        		TopBox.getLog().setTextWhite(df.format(DURATION - clockTime1));	
+        		Platform.runLater(new Runnable(){
+
+                            @Override
+                            public void run() {
+                            
+                                TopBox.getLog().setTextWhite(df.format(DURATION - clockTime1)); 
+                            }
+                                    
+                         });
+        		
+        		
+        		//TopBox.getLog().setTextWhite(df.format(DURATION - clockTime1));	
         		//System.out.println("P1 "+ df.format(DURATION - clockTime1));	
         	}       		
 		});	
+		
+		
+		
 		t2 = new Timer(100,new ActionListener(){
         	public void actionPerformed(ActionEvent e){
         		if(startTime2<0){
@@ -57,12 +77,23 @@ public abstract class Time {
         		if(clockTime2 >= DURATION){
         			clockTime2=DURATION;
         			t2.stop();
-        			//VIEW O CONTROLLARE /*MESAGGIO SCONFITTA*/
-        			
+        			//VIEW O CONTROLLARE /*MESAGGIO SCONFITTA*/			
         		}
+        		try {
+                            Thread.sleep(1000);
+                        } catch (InterruptedException e1) {
+                               e1.printStackTrace();
+                        }
         		SimpleDateFormat df = new SimpleDateFormat("mm:ss");     
-        		TopBox.getLog().setTextBlack(df.format(DURATION - clockTime2));
-        		//System.out.println("P2 "+ df.format(DURATION - clockTime2));	
+        		Platform.runLater(new Runnable(){
+
+                            @Override
+                            public void run() {
+                                // TODO Auto-generated method stub
+                                TopBox.getLog().setTextBlack(df.format(DURATION - clockTime2)); 
+                            }
+                                    
+                                });
         	}
 		});	
 	}
