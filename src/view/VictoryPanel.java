@@ -1,6 +1,4 @@
 package view;
-import java.io.File;
-
 import javafx.animation.PauseTransition;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;

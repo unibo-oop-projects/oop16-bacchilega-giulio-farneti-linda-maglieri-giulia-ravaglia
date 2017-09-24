@@ -1,4 +1,7 @@
 package utilitiesView;
+
+import utilitiesView.ScreenDimension.ScreenDim;
+
 /**
  * 
  * Author: Giulia Maglieri.
@@ -101,5 +104,21 @@ public final class Utilities {
      * show duration of the chessbox panel.
      */
     public static final double DURATION2 = 4000;
+    /**
+     * width of the main menu.
+     */
+    public static final double WIDTH_MENU = ScreenDim.getHeight() / 1.6;
+    /**
+     * height of the main menu.
+     */
+    public static final double HEIGHT_MENU = ScreenDim.getHeight();
+    /**
+     * utilities number for the main menu.
+     */
+    public static final double UTILITIES_NUMBER = 1.6;
+    /**
+     * size of the icons in the options menu.
+     */
+    public static final double MENU_ICON = 40;
     private Utilities() { }
 }
