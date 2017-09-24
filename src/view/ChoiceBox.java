@@ -16,45 +16,48 @@ import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import model.utilities.pawns.PawnTypes;
 import utilities.Players;
-import utilitiesView.Utilities;
+import utilitiesview.Utilities;
 /**
  * 
  * Author: Giulia Maglieri.
  *
  */
 public class ChoiceBox  {
+    private Stage stage;
     private List<Button> buttons;
     private Button btn;
+    private StackPane anchor;
+    private Scene scene;
+    private HBox choosePawns;
     /**
      * 
      * @param p  the player received from the controller.
      */
     public  void show(final Players p) {
-        Stage stage = new Stage();
-            Scene scene;
-            StackPane anchor = new StackPane();
-            HBox choosePawns = new HBox(10);
-            choosePawns.setAlignment(Pos.CENTER);
-            buttons = new ArrayList<>();
-            scene = new Scene(anchor, Utilities.POPUP_WIDTH, Utilities.POPUP_HEIGHT);
-            /* inserisco i bottoni*/
-            String s = p.equals(Players.playerWhite) ? "w" : "b";
-            String path = "/Pawns/" + this.getStyle() + "/" + s;		
-            for (int i = 0; i < 4; i++) {
-                btn = new Button();
-                buttons.add(btn);
-                choosePawns.getChildren().add(btn);
-                    switch(i) {
-                    case 0 : btn.setGraphic(new ImageView(new Image(ChoiceBox.class.getResource(path + "_Rook.png").toExternalForm(), Utilities.DIMENSION, Utilities.DIMENSION, true, true)));
-                    break;
-                    case 1 : btn.setGraphic(new ImageView(new Image(ChoiceBox.class.getResource(path + "_Knight.png").toExternalForm(), Utilities.DIMENSION, Utilities.DIMENSION, true, true)));
-                    break;
-                    case 2 : btn.setGraphic(new ImageView(new Image(ChoiceBox.class.getResource(path + "_Bishop.png").toExternalForm(), Utilities.DIMENSION, Utilities.DIMENSION, true, true)));
-                    break;
-                    case 3 : btn.setGraphic(new ImageView(new Image(ChoiceBox.class.getResource(path + "_Queen.png").toExternalForm(), Utilities.DIMENSION, Utilities.DIMENSION, true, true)));
-                    break;
-                    default : btn.setGraphic(null);
-                    btn.setPrefSize(Utilities.BTN_WIDTH, Utilities.BTN_HEIGHT);
+        stage = new Stage();
+        anchor = new StackPane();
+        scene = new Scene(anchor, Utilities.POPUP_WIDTH, Utilities.POPUP_HEIGHT);
+        buttons = new ArrayList<>();
+        choosePawns = new HBox(10);
+        choosePawns.setAlignment(Pos.CENTER);
+        /* inserisco i bottoni*/
+        String s = p.equals(Players.playerWhite) ? "w" : "b";
+        String path = "/Pawns/" + this.getStyle() + "/" + s;
+        for (int i = 0; i < 4; i++) {
+            btn = new Button();
+            buttons.add(btn);
+            choosePawns.getChildren().add(btn);
+            switch(i) {
+            case 0 : btn.setGraphic(new ImageView(new Image(ChoiceBox.class.getResource(path + "_Rook.png").toExternalForm(), Utilities.DIMENSION, Utilities.DIMENSION, true, true)));
+            break;
+            case 1 : btn.setGraphic(new ImageView(new Image(ChoiceBox.class.getResource(path + "_Knight.png").toExternalForm(), Utilities.DIMENSION, Utilities.DIMENSION, true, true)));
+            break;
+            case 2 : btn.setGraphic(new ImageView(new Image(ChoiceBox.class.getResource(path + "_Bishop.png").toExternalForm(), Utilities.DIMENSION, Utilities.DIMENSION, true, true)));
+            break;
+            case 3 : btn.setGraphic(new ImageView(new Image(ChoiceBox.class.getResource(path + "_Queen.png").toExternalForm(), Utilities.DIMENSION, Utilities.DIMENSION, true, true)));
+            break;
+            default : btn.setGraphic(null);
+            btn.setPrefSize(Utilities.BTN_WIDTH, Utilities.BTN_HEIGHT);
                }
                     btn.setOnAction(e -> {
                         this.actionPerformed(e);

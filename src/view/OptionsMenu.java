@@ -1,5 +1,8 @@
 package view;
-	
+
+import java.util.ArrayList;
+import java.util.List;
+
 import controller.Controller;
 import controller.ControllerImp;
 import javafx.application.Application;
@@ -7,6 +10,7 @@ import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.geometry.Pos;
 import javafx.stage.Stage;
+import javafx.util.Pair;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
@@ -20,147 +24,169 @@ import javafx.scene.text.Text;
 
 
 public class OptionsMenu extends Application {
-	
-	private Stage stage;
-	private RadioButton standardChoice = new RadioButton();
-	private RadioButton shadowChoice = new RadioButton();
-	private RadioButton brownChoice = new RadioButton();
-	private RadioButton blueChoice = new RadioButton();
-	
-	private static OptionsMenu OPTIONSMENU;
-	
-	@Override
-	public void start(Stage primaryStage) {
-		stage = primaryStage;
-		stage.setTitle("CheckMate!");
-		stage.getIcons().add(new Image(getClass().getResourceAsStream("/Menu/chessIcon.png")));
-		
-		GridPane gridBase = new GridPane();
-		GridPane gridOptions = new GridPane();
-		GridPane gridPawns = new GridPane();
-		GridPane gridBoards = new GridPane();
-		
-		gridBase.add(gridOptions, 0, 1);
-		gridBase.add(gridBoards, 1, 2);
-		gridBase.add(gridPawns, 0, 2);
-		
-		gridBase.setAlignment(Pos.CENTER);
-		gridBase.setHgap(2);
-		gridBase.setVgap(2);
-		
-		Text scenetitle = new Text("Options");
-		scenetitle.setId("title-text");
-		gridBase.add(scenetitle, 0, 0);
-		
-		gridOptions.setAlignment(Pos.TOP_LEFT);
-		gridOptions.setHgap(4);
-		gridOptions.setVgap(2);
-		
-		Label lTimer = new Label("Timer: ");
-		gridOptions.add(lTimer, 0, 0);
-		CheckBox cbTimer = new CheckBox();
-		cbTimer.setSelected(ControllerImp.getLog().getTime());
-		gridOptions.add(cbTimer, 1, 0);
-		
-		Label lMoves = new Label("Possible moves: ");
-		gridOptions.add(lMoves, 0, 1);
-		CheckBox cbMoves = new CheckBox();
-		cbMoves.setSelected(ControllerImp.getLog().getMoves());
-		gridOptions.add(cbMoves, 1, 1);
-		
-		Label lThreat = new Label("Threatened pawns: ");
-		gridOptions.add(lThreat, 0, 2);
-		CheckBox cbThreat = new CheckBox();
-		cbThreat.setSelected(ControllerImp.getLog().getThreat());
-		gridOptions.add(cbThreat, 1, 2);
-		
-		Label lSounds = new Label("Sounds: ");
-		gridOptions.add(lSounds, 0, 3);
-		CheckBox cbSounds = new CheckBox();
-		cbSounds.setSelected(ControllerImp.getLog().getSound());
-		gridOptions.add(cbSounds, 1, 3);
-			
-		
-		final ToggleGroup pawnsGroup = new ToggleGroup();
-		ImageView pawnsStandard = new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Pawns/Standard/b_Knight.png"), 80, 80, true, true));
-		gridPawns.add(pawnsStandard, 0, 0);
-		ImageView pawnsShadow = new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Pawns/Shadow/b_Knight.png"), 70, 70, true, true));
-		gridPawns.add(pawnsShadow, 1, 0);
-		standardChoice = new RadioButton();
-		gridPawns.add(standardChoice, 0, 1);
-		standardChoice.setToggleGroup(pawnsGroup);
-		standardChoice.setSelected(true);
-		gridPawns.add(shadowChoice, 1, 1);
-		shadowChoice.setToggleGroup(pawnsGroup);
-		
-		final ToggleGroup boardsGroup = new ToggleGroup();
-		gridBoards.setVgap(3);
-		ImageView blueBoard = new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Menu/blueBoard.png"), 80, 80, true, true));
-		gridBoards.add(blueBoard, 0, 0);
-		ImageView brownBoard = new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Menu/brownBoard.png"), 80, 80, true, true));
-		gridBoards.add(brownBoard, 2, 0);
-		gridBoards.add(blueChoice, 0, 1);
-		blueChoice.setToggleGroup(boardsGroup);
-		blueChoice.setSelected(true);
-		gridBoards.add(brownChoice, 1, 1);
-		brownChoice.setToggleGroup(boardsGroup);
-		
-		Button home = new Button();
-		home.setGraphic(new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Menu/home.png"), 40, 40, true, true)));
-		gridBase.add(home, 1, 0);
-		home.setOnAction(new EventHandler<ActionEvent> () {
-			public void handle(ActionEvent e) {
-				if (cbTimer.isSelected()) {
-					ControllerImp.getLog().timeCheck();
-				}
-				if (cbMoves.isSelected()) {
-					ControllerImp.getLog().movesCheck();
-				}
-				if (cbThreat.isSelected()) {
-					ControllerImp.getLog().threatCheck();
-				}
-				if (cbSounds.isSelected()) {
-					ControllerImp.getLog().soundsCheck();
-				}
-				BoardLayout.getLog().setColor(OptionsMenu.this.boardChoice());
-				Chess.getLog().setPawnsStyle(OptionsMenu.this.pawnsChoice());
-				MainMenu mainMenuInterface = new MainMenu();
-				mainMenuInterface.start(primaryStage);
-			}
-			
-		});
-		
-		Scene scene = new Scene(gridBase, 900, 550);
-		stage.setScene(scene);
-		
-		scene.getStylesheets().add(MainMenu.class.getResource("InitialMenu.css").toExternalForm());
-		
-		primaryStage.show();
-	}
-	
-	public static OptionsMenu getLog() {
-		if (OPTIONSMENU == null) {
-			OPTIONSMENU = new OptionsMenu();
-		}
-		return OPTIONSMENU;
-	}
-	
-	public String pawnsChoice() {
-		if (standardChoice.isSelected()) {
-			return "Standard";
-		}
-		return "Shadow";
-	}
-	
-	public String boardChoice() {
-		if (brownChoice.isSelected()) {
-			return "brown";
-		}
-		return "black";
-	}
-	
-	
-	public static void main(String[] args) {
-		launch(args);
-	}
+
+    private Stage stage;
+    private Scene scene;
+    private GridPane gridBase;
+    private GridPane gridOptions;
+    private GridPane gridPawns;
+    private GridPane gridBoards;
+
+    private Text scenetitle;
+    private List<Label> labelList = new ArrayList<>();
+    private List<CheckBox> checkBoxes = new ArrayList<>();
+
+    private RadioButton standardChoice = new RadioButton();
+    private RadioButton shadowChoice = new RadioButton();
+    private RadioButton brownChoice = new RadioButton();
+    private RadioButton blueChoice = new RadioButton();
+
+    private ImageView brownBoard = new ImageView();
+    private ImageView blueBoard = new ImageView();
+    private ImageView pawnsShadow = new ImageView();
+    private ImageView pawnsStandard = new ImageView();
+
+    private Button home = new Button();
+
+    private static OptionsMenu OPTIONSMENU;
+
+    @Override
+    public void start(Stage primaryStage) {
+        stage = primaryStage;
+        stage.setTitle("CheckMate!");
+        stage.getIcons().add(new Image(getClass().getResourceAsStream("/Menu/chessIcon.png")));
+
+        gridBase = new GridPane();
+        gridOptions = new GridPane();
+        gridPawns = new GridPane();
+        gridBoards = new GridPane();
+
+        gridBase.add(gridOptions, 0, 1);
+        gridBase.add(gridBoards, 1, 2);
+        gridBase.add(gridPawns, 0, 2);
+
+        gridBase.setAlignment(Pos.CENTER);
+        gridBase.setHgap(2);
+        gridBase.setVgap(2);
+
+        scenetitle = new Text("Options");
+        scenetitle.setId("title-text");
+        gridBase.add(scenetitle, 0, 0);
+
+        gridOptions.setAlignment(Pos.TOP_LEFT);
+        gridOptions.setHgap(4);
+        gridOptions.setVgap(2);
+
+        for (int i = 0; i < 4; i++) {
+            Label label = new Label();
+            labelList.add(label);
+            CheckBox checkB = new CheckBox();
+            checkBoxes.add(checkB);
+
+            switch(i) {
+            case 0: 
+                label.setText("Timer : ");
+                checkB.setSelected(ControllerImp.getLog().getTime());
+                break;
+            case 1:
+                label.setText("Possible moves: ");
+                checkB.setSelected(ControllerImp.getLog().getMoves());
+                break;
+            case 2:
+                label.setText("Threatened pawns: ");
+                checkB.setSelected(ControllerImp.getLog().getThreat());
+                break;
+            case 3:
+                label.setText("Sounds: ");
+                checkB.setSelected(ControllerImp.getLog().getSound());
+                break;
+            default:
+            }
+            gridOptions.add(label, 0, i);
+            gridOptions.add(checkB, 1, i);
+        }
+
+        final ToggleGroup pawnsGroup = new ToggleGroup();
+        pawnsStandard = new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Pawns/Standard/b_Knight.png"), 80, 80, true, true));
+        gridPawns.add(pawnsStandard, 0, 0);
+        pawnsShadow = new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Pawns/Shadow/b_Knight.png"), 70, 70, true, true));
+        gridPawns.add(pawnsShadow, 1, 0);
+        standardChoice = new RadioButton();
+        gridPawns.add(standardChoice, 0, 1);
+        standardChoice.setToggleGroup(pawnsGroup);
+        standardChoice.setSelected(true);
+        gridPawns.add(shadowChoice, 1, 1);
+        shadowChoice.setToggleGroup(pawnsGroup);
+
+        final ToggleGroup boardsGroup = new ToggleGroup();
+        gridBoards.setVgap(3);
+        brownBoard = new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Menu/brownBoard.png"), 80, 80, true, true));
+        gridBoards.add(brownBoard, 0, 0);
+        blueBoard = new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Menu/blueBoard.png"), 80, 80, true, true));
+        gridBoards.add(blueBoard, 2, 0);
+        gridBoards.add(brownChoice, 0, 1);
+        brownChoice.setToggleGroup(boardsGroup);
+        brownChoice.setSelected(true);
+        gridBoards.add(blueChoice, 1, 1);
+        blueChoice.setToggleGroup(boardsGroup);
+
+        home = new Button();
+        home.setGraphic(new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Menu/home.png"), 40, 40, true, true)));
+        gridBase.add(home, 1, 0);
+        home.setOnAction(e -> this.actionPerformed(e));
+
+        scene = new Scene(gridBase, 900, 550);
+        stage.setScene(scene);
+
+        scene.getStylesheets().add(MainMenu.class.getResource("InitialMenu.css").toExternalForm());
+
+        primaryStage.show();
+    }
+
+    public void actionPerformed(ActionEvent e) {
+        for (int i = 0; i < 4; i++) {
+            if (checkBoxes.get(i).isSelected()) {
+                switch(i) {
+                case 0: 
+                    ControllerImp.getLog().timeCheck();
+                    break;
+                case 1:
+                    ControllerImp.getLog().movesCheck();
+                    break;
+                case 2:
+                    ControllerImp.getLog().threatCheck();
+                    break;
+                case 3:
+                    ControllerImp.getLog().soundsCheck();
+                    break;
+                default:
+                }
+            }
+        }
+        BoardLayout.getLog().setColor(OptionsMenu.this.boardChoice());
+        Chess.getLog().setPawnsStyle(OptionsMenu.this.pawnsChoice());
+        MainMenu mainMenuInterface = new MainMenu();
+        mainMenuInterface.start(stage);
+    }
+
+    public static OptionsMenu getLog() {
+        if (OPTIONSMENU == null) {
+            OPTIONSMENU = new OptionsMenu();
+        }
+        return OPTIONSMENU;
+    }
+
+    public String pawnsChoice() {
+        if (standardChoice.isSelected()) {
+            return "Standard";
+        }
+        return "Shadow";
+    }
+
+    public String boardChoice() {
+        if (brownChoice.isSelected()) {
+            return "brown";
+        }
+        return "black";
+    }
 }

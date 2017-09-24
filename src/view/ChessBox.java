@@ -14,16 +14,20 @@ import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import javafx.util.Duration;
 import utilities.Players;
-import utilitiesView.Utilities;
+import utilitiesview.Utilities;
 /**
  * 
  * Author : Giulia Maglieri.
  *
  */
-public class ChessBox {
+public final class ChessBox {
     /**
      * 
      */
+      private ChessBox() { }
+      /**
+       * 
+       */
     public static void show() {
         Stage stage = new Stage();
             Scene scene;
