@@ -16,7 +16,7 @@ import javafx.stage.StageStyle;
  * Author: Linda Farneti.
  *
  */
-public class RulesBookLoading extends Application {
+public class RulesBookLoading extends Application implements BookLoadingInterface {
 
     private Stage primaryStage;
     private static final RulesBookLoading RULESBOOK = new RulesBookLoading();

@@ -51,8 +51,8 @@ public class PawnsRemoved {
             for (Pair<Pawn, Integer> pw : map.get(p)) {
                 String path = new String();
                 path = "/Pawns/" + Chess.getLog().getPawnStyle() + "/" + s + pw.getX().getType() + ".png";
-                ImageView image = new ImageView(new Image(PawnsRemoved.class.getResourceAsStream(path), Utilities.MENU_ICON, Utilities.MENU_ICON, true, true));
                 for (int i = 0; i < pw.getY(); i++) {
+                    ImageView image = new ImageView(new Image(PawnsRemoved.class.getResourceAsStream(path), Utilities.MENU_ICON, Utilities.MENU_ICON, true, true));
                     if (p.equals(Players.playerBlack)) {
                         System.out.println(path);
                         blackPanel.getChildren().add(image);

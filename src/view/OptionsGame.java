@@ -39,14 +39,12 @@ public class OptionsGame extends Application {
     //private List<Label> labelList = new ArrayList<>();
     //private List<CheckBox> checkBoxes = new ArrayList<>();
 
-    public OptionsGame() {
-        gridBase = new GridPane();
-        gridOptions = new GridPane();
-    }
 
     @Override
     public void start(final Stage primaryStage) {
         stage = primaryStage;
+        gridBase = new GridPane();
+        gridOptions = new GridPane();
         stage.setTitle("CheckMate!");
         stage.initStyle(StageStyle.UNDECORATED);
         stage.getIcons().add(new Image(getClass().getResourceAsStream("/Menu/chessIcon.png")));
