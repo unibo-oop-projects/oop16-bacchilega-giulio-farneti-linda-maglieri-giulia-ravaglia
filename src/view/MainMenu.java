@@ -105,11 +105,11 @@ public class MainMenu extends Application {
 			
 		});
 		
-		//ImageView chessImage = new ImageView(new Image(getClass().getResource("/menu/chessImage.jpg").toExternalForm()));
-		//chessImage.setFitHeight(300);
-		//chessImage.setFitWidth(300);
+		ImageView chessImage = new ImageView(new Image(getClass().getResource("/menu/chessImage.jpg").toExternalForm()));
+		chessImage.setFitHeight(300);
+		chessImage.setFitWidth(300);
 		
-		//border.setLeft(chessImage);
+		border.setLeft(chessImage);
 		
 		Scene scene = new Scene(grid, 900, 550);
 		stage.setScene(scene);

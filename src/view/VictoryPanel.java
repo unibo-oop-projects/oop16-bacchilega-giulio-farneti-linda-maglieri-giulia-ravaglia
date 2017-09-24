@@ -15,16 +15,16 @@ import javafx.stage.StageStyle;
 import javafx.util.Duration;
 import utilities.Players;
 import utilitiesView.Utilities;
-/*
- * VictoryPanel class
+/**
+ * VictoryPanel class.
  * Author : Giulia Maglieri
  *
  */
-public class VictoryPanel {
+public final class VictoryPanel {
     /**
      * constructor
      */
-    public VictoryPanel() { }
+    private  VictoryPanel() { }
     /**
      * 
      * @param title : String 

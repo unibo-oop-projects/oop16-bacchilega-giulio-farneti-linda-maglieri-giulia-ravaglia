@@ -23,8 +23,6 @@ public class TopBox {
     private Label labelWhite = new Label();
     private Label labelBlack = new Label();
     private Label turn = new Label();
-    private String s = null;
-    private String s1 = null;
     /**
      * 
      * @param title String
@@ -37,8 +35,6 @@ public class TopBox {
             topBox.setPrefHeight(Utilities.HBOX_HEIGHT);
             topBox.setAlignment(Pos.TOP_RIGHT);
             turn.setAlignment(Pos.TOP_LEFT);
-            setTextWhite(s);
-            setTextBlack(s1);
             topBox.setId("top-box");
             //topBox.getChildren().add(turn);
             //if(ControllerImp.getLog().getTime()){
@@ -79,7 +75,7 @@ public class TopBox {
       * 
       * @return TopBox
       */
-     public static TopBox getLog() {
+     public static synchronized TopBox getLog() {
          if (tb == null) {
              tb = new TopBox();
          }

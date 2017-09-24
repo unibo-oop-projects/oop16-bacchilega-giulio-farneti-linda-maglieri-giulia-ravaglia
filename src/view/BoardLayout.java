@@ -9,18 +9,21 @@ import utilitiesView.ScreenDimension.ScreenDim;
  *
  */
 public class BoardLayout {
-        private Stage stage = new Stage();
+        private Stage stage;
         private Scene scene;
         private SideMenu verticalBox;
-        private BorderPane b = new BorderPane();
+        private BorderPane b;
         private static BoardLayout board;
         private String color = "brown";
         /**
          * 
          */
         public void start() {
-            stage.setTitle("CHESSBOARD");
+            stage = new Stage();
+            b = new BorderPane();
+            scene = new Scene(b, ScreenDim.getWidth(), ScreenDim.getHeight());
             verticalBox = new SideMenu();
+            stage.setTitle("CHESSBOARD");
             b.setRight(verticalBox.display("sideMenu"));
             try {
                 b.setCenter(Chess.getLog().display("chessBoard"));
@@ -33,8 +36,7 @@ public class BoardLayout {
                 e.printStackTrace();
             }
             b.setLeft(PawnsRemoved.getLog().getPane());
-            scene = new Scene(b, ScreenDim.getWidth(), ScreenDim.getHeight());
-            if (this.color == null) {
+             if (this.color == null) {
                 this.color = "brown";
             }
             String path = this.color.concat("Board.css");
@@ -64,6 +66,7 @@ public class BoardLayout {
                   return board;
               }
               /**
+               * return the primary stage.
                * @return Stage
                */
                   public Stage getStage() {

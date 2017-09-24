@@ -14,9 +14,11 @@ import utilitiesView.Utilities;
  * Author: Giulia Maglieri.
  *
  */
-public class ConfirmBox {
+public final class ConfirmBox {
  /* with this class i create a comunication between the two windows created*/
  private static boolean answer;
+ 
+ private ConfirmBox() { }
  /**
   * 
   * @param title String
@@ -24,7 +26,6 @@ public class ConfirmBox {
   * @return boolean
   */
  public static boolean display(final String title, final String message) {
-     /* create the two button*/
      Stage window = new Stage();
          window.initModality(Modality.APPLICATION_MODAL);
          VBox layout = new VBox(10);

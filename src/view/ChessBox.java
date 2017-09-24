@@ -21,6 +21,7 @@ import utilitiesView.Utilities;
  *
  */
 public class ChessBox {
+   
     /**
      * 
      */

@@ -30,12 +30,28 @@ import utilitiesView.Utilities;
  *
  */
 public class Chess  {
-    private static Chess chess = new Chess();
+    private static Chess chess;
+    private Scene scene;
     private Map<Pair<Integer, Integer>, Button> coordinateMap;
     private Map<Button, Pair<Integer, Integer>> button;
     private ChoiceBox choice = new ChoiceBox();
     private Players actualPlayer = null;
+    private StackPane s;
+    private GridPane g;
     private String style;
+    private DropShadow shadow;
+    /**
+     * 
+     */
+      public Chess() {
+          chess = new Chess();
+          coordinateMap = new HashMap<>();
+          button = new HashMap<>();
+          s = new StackPane();
+          g = new GridPane();
+          shadow = new DropShadow();
+          scene = new Scene(s, Utilities.WIDTH_CHESSBOARD, Utilities.HEIGHT_CHESSBOARD);
+      }
     /**
      * 
      * @param title String
@@ -43,13 +59,7 @@ public class Chess  {
      * @throws Exception exception
      */
     public Node display(final String title) throws Exception {
-        Scene scene;
-        button = new HashMap<>();
-        StackPane s = new StackPane();
-        GridPane g = new GridPane();
-        DropShadow shadow = new DropShadow();
-        coordinateMap = new HashMap<>();
-        g.setPrefSize(Utilities.WIDTH_CHESSBOARD, Utilities.HEIGHT_CHESSBOARD);
+            g.setPrefSize(Utilities.WIDTH_CHESSBOARD, Utilities.HEIGHT_CHESSBOARD);
             for (int column = (int) (Utilities.NUMBER_OF_TILE - 1); column >= 0; column--) {
                 for (int row = 0; row < Utilities.NUMBER_OF_TILE; row++) {
                     Button b = new Button();
@@ -66,7 +76,6 @@ public class Chess  {
                     b.setOnAction(new EventHandler<ActionEvent>() {
                     @Override
                     public void handle(final ActionEvent event) {
-                        /* dice al controller la coordinata corrente*/
                         ControllerImp.getLog().onChessboardHit(button.get(event.getSource()));
                     }
                     });
@@ -86,7 +95,6 @@ public class Chess  {
             }
                     g.setAlignment(Pos.CENTER);
                     s.getChildren().add(g);
-                    scene = new Scene(s, Utilities.WIDTH_CHESSBOARD, Utilities.HEIGHT_CHESSBOARD);
                     scene.getStylesheets().addAll(BoardLayout.class.getResource(OptionsMenu.getLog().boardChoice() + "Board.css").toExternalForm());
                     this.setPawn();
                     return g;
