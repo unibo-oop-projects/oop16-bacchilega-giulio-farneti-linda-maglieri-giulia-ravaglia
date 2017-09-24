@@ -16,7 +16,7 @@ public class RulesBookLoading extends Application {
     private static final RulesBookLoading RULESBOOK = new RulesBookLoading();
 
     @Override
-    public void start(Stage primaryStage) {
+    public void start(final Stage primaryStage) {
         this.primaryStage = primaryStage;
         this.primaryStage.setTitle("CheckMate!");
 
@@ -42,89 +42,86 @@ public class RulesBookLoading extends Application {
         }
     }
 
-    
     public void openChapter(int chapterNum) {
-    	String chapterName;
-    	switch (chapterNum) {
-	    	case 0:
-	    		chapterName = "Index";
-	    		break;
-	    	case 1:
-	    		chapterName = "Chapter1";
-	    		break;
-	    	case 2:
-	    		chapterName = "Chapter2";
-	    		break;
-	    	case 3: 
-	    		chapterName = "Chapter2_1";
-	    		break;
-	    	case 4:
-	    		chapterName = "Chapter2_2";
-	    		break;
-	    	case 5:
-	    		chapterName = "Chapter2_3";
-	    		break;
-	    	case 6:
-	    		chapterName = "Chapter2_4";
-	    		break;
-	    	case 7:
-	    		chapterName = "Chapter2_5";
-	    		break;
-	    	case 8:
-	    		chapterName = "Chapter2_6";
-	    		break;
-	    	case 9:
-	    		chapterName = "Chapter3";
-	    		break;
-	    	case 10:
-	    		chapterName = "Chapter3_1";
-	    		break;
-	    	case 11:
-	    		chapterName = "Chapter3_2";
-	    		break;
-	    	case 12:
-	    		chapterName = "Chapter4";
-	    		break;
-	    	case 13:
-	    		chapterName = "Chapter5";
-	    		break;
-	    	case 14:
-	    		chapterName = "Chapter6";
-	    		break;
-	    	case 15:
-	    		chapterName = "Chapter6_1";
-	    		break;
-	    	case 16: 
-	    		chapterName = "Chapter6_2";
-	    		break;
-	    	default:
-	    		chapterName = "";
-    	}
-    	System.out.println(chapterName);
-    	try {
-    		FXMLLoader loader = new FXMLLoader();
+        String chapterName;
+        switch (chapterNum) {
+            case 0:
+                chapterName = "Index";
+                break;
+            case 1:
+                chapterName = "Chapter1";
+                break;
+            case 2:
+                chapterName = "Chapter2";
+                break;
+            case 3: 
+                chapterName = "Chapter2_1";
+                break;
+            case 4:
+                chapterName = "Chapter2_2";
+                break;
+            case 5:
+                chapterName = "Chapter2_3";
+                break;
+            case 6:
+                chapterName = "Chapter2_4";
+                break;
+            case 7:
+                chapterName = "Chapter2_5";
+                break;
+            case 8:
+                chapterName = "Chapter2_6";
+                break;
+            case 9:
+                chapterName = "Chapter3";
+                break;
+            case 10:
+                chapterName = "Chapter3_1";
+                break;
+            case 11:
+                chapterName = "Chapter3_2";
+                break;
+            case 12:
+                chapterName = "Chapter4";
+                break;
+            case 13:
+                chapterName = "Chapter5";
+                break;
+            case 14:
+                chapterName = "Chapter6";
+                break;
+            case 15:
+                chapterName = "Chapter6_1";
+                break;
+            case 16: 
+                chapterName = "Chapter6_2";
+                break;
+            default:
+                chapterName = "";
+        }
+        System.out.println(chapterName);
+        try {
+            FXMLLoader loader = new FXMLLoader();
             loader.setLocation(RulesBookLoading.class.getResource(chapterName + ".fxml"));
             AnchorPane secondaryRoot = new AnchorPane();
             secondaryRoot = (AnchorPane) loader.load();
             Scene secondaryScene = new Scene(secondaryRoot);
             primaryStage.setScene(secondaryScene);
             primaryStage.show();
-      
-    	} catch (IOException e) {
+        } catch (IOException e) {
             e.printStackTrace();
         }
     }
-    
 
     /**
      * Returns the main stage.
-     * @return
+     * @return primaryStage
      */
     public Stage getPrimaryStage() {
         return primaryStage;
     }
-    
+
     public static RulesBookLoading getLog() {
-    	return RULESBOOK;
+        return RULESBOOK;
     }
 }

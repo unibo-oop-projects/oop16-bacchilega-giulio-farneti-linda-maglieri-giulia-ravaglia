@@ -25,20 +25,26 @@ import controller.MainApplication;
 
 
 public class MainMenu extends Application {
-	
-	private Stage stage;
-	private List<Button> buttons = new ArrayList<>();
-	
+
+    private Stage stage;
+    private List<Button> buttons = new ArrayList<>();
+    private BorderPane border;
+    private Text scenetitle;
+    private VBox bBox;
+    private ImageView chessImage;
+    private Scene scene;
+
     @Override
     public void start(Stage primaryStage) {
-    	this.stage = primaryStage;
+        this.stage = primaryStage;
         stage.setTitle("CheckMate!");
         stage.getIcons().add(new Image(getClass().getResourceAsStream("/Menu/chessIcon.png")));
 
-        BorderPane border = new BorderPane();
+        border = new BorderPane();
         GridPane grid = new GridPane();
         grid.setAlignment(Pos.CENTER);
         grid.add(border, 0, 0);
+<<<<<<< HEAD
 		
 		
 		Text scenetitle = new Text("Welcome on CheckMate!");
@@ -120,11 +126,80 @@ public class MainMenu extends Application {
 		stage.show();
 	}
     
-    public Stage getPrimaryStage(){
-    	return this.getPrimaryStage();
+=======
+
+        scenetitle = new Text("Welcome on CheckMate!");
+        scenetitle.setId("title-text");
+        border.setTop(scenetitle);
+
+        bBox = new VBox(20);
+        bBox.setPrefSize(160, 60);
+        bBox.setAlignment(Pos.BOTTOM_CENTER);
+
+        for (int i = 0; i < 4; i++) {
+            Button btn = new Button();
+            btn.setMinSize(bBox.getPrefWidth(), bBox.getPrefHeight());
+            switch(i) {
+                case 0:
+                    btn.setText("Play");
+                    break;
+                case 1:
+                    btn.setText("Options");
+                    break;
+                case 2:
+                    btn.setText("Credits");
+                    break;
+                case 3:
+                    btn.setText("Exit");
+                    break;
+                default:
+            }
+            buttons.add(btn);
+            btn.setOnAction(e -> this.actionPerformed(e));
+        }
+
+        bBox.getChildren().addAll(buttons);
+        bBox.setAlignment(Pos.BOTTOM_RIGHT);
+        border.setCenter(bBox);
+
+        chessImage = new ImageView(new Image(getClass().getResource("/menu/chess2.png").toExternalForm()));
+        chessImage.setFitHeight(300);
+        chessImage.setFitWidth(300);
+
+        border.setLeft(chessImage);
+
+        scene = new Scene(grid, 900, 550);
+        stage.setScene(scene);
+
+        scene.getStylesheets().add(MainMenu.class.getResource("InitialMenu.css").toExternalForm());
+        stage.show();
     }
-	
-	public static void main(String[] args) {
-		launch(args);
-	}
+
+    public void actionPerformed(ActionEvent e) {
+        int idx = buttons.indexOf(e.getSource());
+        switch(idx) {
+            case 0: 
+                ControllerImp.getLog().gameStart();
+                stage.close();
+                break;
+            case 1:
+                OptionsMenu optionInterface = new OptionsMenu();
+                optionInterface.start(stage);
+                break;
+            case 2:
+                Credits creditsInterface = new Credits();
+                creditsInterface.start(stage);
+                break;
+            case 3:
+                stage.close();
+                break;
+            default:
+        }
+    }
+
+
+>>>>>>> LindaDevelopView
+    public Stage getPrimaryStage(){
+        return this.getPrimaryStage();
+    }
 }
