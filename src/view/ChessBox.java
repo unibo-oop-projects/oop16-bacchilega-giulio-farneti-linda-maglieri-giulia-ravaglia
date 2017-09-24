@@ -1,5 +1,7 @@
 package view;
 
+import java.io.File;
+
 import javafx.animation.PauseTransition;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -32,7 +34,7 @@ public final class ChessBox {
         Stage stage = new Stage();
             Scene scene;
             StackPane s = new StackPane();
-            HBox hbox = new HBox(5);
+            HBox hbox = new HBox(Utilities.SPACE_HBOX1);
             VBox vbox = new VBox(10);
             scene = new Scene(s, Utilities.POPUP_WIDTH, Utilities.POPUP_HEIGHT);
             Label label1 = new Label("Player");
@@ -43,15 +45,15 @@ public final class ChessBox {
             label3.setId("label3");
             hbox.getChildren().addAll(label1, label2, label3);
             hbox.setAlignment(Pos.CENTER);
-            Image gifVictory = new Image("/image/alert.gif");
+            Image gifVictory = new Image(File.pathSeparator + "image" + File.pathSeparator + "alert.gif");
             ImageView ivGif = new ImageView(gifVictory);
-            ivGif.setFitWidth(150);
-            ivGif.setFitHeight(120);
+            ivGif.setFitWidth(Utilities.IMAGE_WIDTH);
+            ivGif.setFitHeight(Utilities.IMAGE_HEIGHT);
             vbox.getChildren().addAll(ivGif, hbox);
             vbox.setAlignment(Pos.CENTER);
             s.getChildren().add(vbox);
             scene.getStylesheets().addAll(ChessBox.class.getResource("checkmated.css").toExternalForm());
-            PauseTransition pause = new PauseTransition(Duration.millis(4000));
+            PauseTransition pause = new PauseTransition(Duration.millis(Utilities.DURATION2));
             pause.setOnFinished(e -> {
                 stage.hide();
                 });

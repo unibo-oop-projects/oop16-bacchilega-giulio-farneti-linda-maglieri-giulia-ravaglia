@@ -61,9 +61,45 @@ public final class Utilities {
      * height of the buttons of the sideMenu.
      */
     public static final double BTN_HEIGHT = 50;
- 
     /**
-     * constructor.
+     * space between vbox's element of the Victory panel.
      */
+    public static final double SPACE_VBOX = 20;
+    /**
+     * parameter for a text effect in the Victory Panel.
+     */
+    public static final double REFRACTION = 0.8;
+    /**
+     * show duration of the victory panel.
+     */
+    public static final double DURATION = 9000;
+    /**
+     * space between hbox's element of the TimeUp panel.
+     */
+    public static final double SPACE_HBOX = 5;
+    /**
+     * show duration of the timeUp panel.
+     */
+    public static final double DURATION1 = 5000;
+    /**
+     * number of buttons in the side menu.
+     */
+    public static final double BUTTONS = 6;
+    /**
+     * space between hbox's element of the ChessBox panel.
+     */
+    public static final double SPACE_HBOX1 = 5;
+    /**
+     * width of the ImageView in chessbox.
+     */
+    public static final double IMAGE_WIDTH = 150;
+    /**
+     * height of the ImageView in chessbox.
+     */
+    public static final double IMAGE_HEIGHT = 120;
+    /**
+     * show duration of the chessbox panel.
+     */
+    public static final double DURATION2 = 4000;
     private Utilities() { }
 }

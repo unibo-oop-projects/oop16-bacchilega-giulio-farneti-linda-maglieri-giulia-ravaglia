@@ -1,4 +1,5 @@
 package view;
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -42,7 +43,7 @@ public class ChoiceBox  {
         choosePawns.setAlignment(Pos.CENTER);
         /* inserisco i bottoni*/
         String s = p.equals(Players.playerWhite) ? "w" : "b";
-        String path = "/Pawns/" + this.getStyle() + "/" + s;
+        String path = File.pathSeparator + "Pawns" + File.pathSeparator + this.getStyle() + File.pathSeparator + s;
         for (int i = 0; i < 4; i++) {
             btn = new Button();
             buttons.add(btn);

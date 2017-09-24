@@ -1,5 +1,6 @@
 package view;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 import controller.ControllerImp;
@@ -36,12 +37,12 @@ public class SideMenu {
         VBox sideMenu = new VBox();
             sideMenu.setPrefWidth(Utilities.VBOX_WIDTH);
             sideMenu.setId("vertical-menu");
-            for (int i = 0; i < 6; i++) {
+            for (int i = 0; i < Utilities.BUTTONS; i++) {
                 Button btn = new Button();
                 buttons.add(btn);
                 btn.setPrefSize(Utilities.BTN_WIDTH, Utilities.BTN_HEIGHT);
                 btn.setId("button");
-                iv = new ImageView(new Image(SideMenu.class.getResource("/image/" + String.valueOf(i) + ".png").toExternalForm()));
+                iv = new ImageView(new Image(SideMenu.class.getResource(File.separator + "image" + File.separator + String.valueOf(i) + ".png").toExternalForm()));
                 this.buttons.get(i).setGraphic(iv);
                 sideMenu.getChildren().add(btn);
                 btn.setOnAction(e -> this.actionPerformed(e));
@@ -72,7 +73,8 @@ public class SideMenu {
             break;
             case 4 : ControllerImp.getLog().undoMove();
             break;
-            case 5 : ConfirmBox.display("Confirm", "Are you sure you want to close the application?");
+            case 5 : 
+                    ConfirmBox.display("Confirm", "Are you sure you want to close the application?");
             break;
             default : break;
             }
