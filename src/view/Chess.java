@@ -24,7 +24,7 @@ import model.utilities.pawns.Pawn;
 import model.utilities.pawns.PawnTypes;
 import utilities.Pair;
 import utilities.Players;
-import utilitiesview.Utilities;
+import utilitiesView.Utilities;
 /**
  * 
  * Author: Giulia Maglieri.

@@ -1,4 +1,4 @@
-package utilitiesview;
+package utilitiesView;
 /**
  * 
  * Author: Giulia Maglieri.

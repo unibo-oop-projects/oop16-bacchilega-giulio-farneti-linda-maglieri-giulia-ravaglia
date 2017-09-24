@@ -16,7 +16,7 @@ import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import javafx.util.Duration;
 import utilities.Players;
-import utilitiesview.Utilities;
+import utilitiesView.Utilities;
 /**
  * 
  * Author : Giulia Maglieri.

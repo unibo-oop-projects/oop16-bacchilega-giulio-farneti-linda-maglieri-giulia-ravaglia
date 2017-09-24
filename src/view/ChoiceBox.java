@@ -17,7 +17,7 @@ import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import model.utilities.pawns.PawnTypes;
 import utilities.Players;
-import utilitiesview.Utilities;
+import utilitiesView.Utilities;
 /**
  * 
  * Author: Giulia Maglieri.

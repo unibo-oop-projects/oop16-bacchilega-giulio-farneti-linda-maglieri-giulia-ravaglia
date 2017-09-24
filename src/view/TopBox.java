@@ -8,8 +8,8 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import utilities.Players;
-import utilitiesview.Utilities;
-import utilitiesview.ScreenDimension.ScreenDim;
+import utilitiesView.Utilities;
+import utilitiesView.ScreenDimension.ScreenDim;
 
 /**
  * Class that contains the timer labels and the label that shows the actual player.
