@@ -9,13 +9,9 @@ import view.MainMenu;
 import view.SplashScreenLoader;
 
 public class MainApplication {
-	
-	//public MainApplication(){}
-	
-	public static void main(String[] args) {
-		
-	    LauncherImpl.launchApplication(MainMenu.class,SplashScreenLoader.class,args);
-		
-	    //Application.launch(BoardLayout.class);
-	}
+
+    public static void main(final String[] args){
+
+       LauncherImpl.launchApplication(MainMenu.class,SplashScreenLoader.class,args);
+    }
 }
