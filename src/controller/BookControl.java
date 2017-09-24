@@ -2,7 +2,8 @@ package controller;
 import view.*;
 import view.RulesBook.PageWarning;
 import view.RulesBook.RulesBookLoading;
-public class BookControl implements BookControlInterface {
+
+public final class BookControl implements BookControlInterface {
 	
 	private static BookControl BOOKCONTROLL;
 	private static final RulesBookLoading RULESBOOK = RulesBookLoading.getLog(); 
