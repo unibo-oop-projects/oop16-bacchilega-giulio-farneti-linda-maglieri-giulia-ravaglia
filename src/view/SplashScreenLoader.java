@@ -7,11 +7,20 @@ import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 
+/**
+ * Class that implements the splash screen.
+ * 
+ * Author: Linda Farneti.
+ *
+ */
 public class SplashScreenLoader extends Preloader {
 
     private Stage splashScreen;
 
-    public void start(Stage stage) throws Exception {
+    /**
+     * Method that initializes the stage.
+     */
+    public void start(final Stage stage) throws Exception {
         stage.setTitle("CheckMate!");
         stage.initStyle(StageStyle.UNDECORATED);
         splashScreen = stage;
@@ -19,6 +28,11 @@ public class SplashScreenLoader extends Preloader {
         splashScreen.show();
     }
 
+    /**
+     * Method that load the style of splash screen.
+     * 
+     * @return scene
+     */
     public Scene createScene() {
 
         try {
@@ -34,7 +48,7 @@ public class SplashScreenLoader extends Preloader {
     }
 
     @Override
-    public void handleStateChangeNotification(StateChangeNotification event) {
+    public void handleStateChangeNotification(final StateChangeNotification event) {
         if (event.getType() == StateChangeNotification.Type.BEFORE_START) {
             splashScreen.hide();
         }
