@@ -37,6 +37,7 @@ public class Chess  {
     private Map<Button, Pair<Integer, Integer>> button;
     private ChoiceBox choice = new ChoiceBox();
     private Players actualPlayer = null;
+    private MainMenu main;
     private StackPane s;
     private GridPane g;
     private String style;
@@ -45,7 +46,7 @@ public class Chess  {
      * 
      */
       public Chess() {
- 
+          main = new MainMenu();
           coordinateMap = new HashMap<>();
           button = new HashMap<>();
           s = new StackPane();
@@ -171,7 +172,7 @@ public class Chess  {
                           * @return imageView
                           */
                          private ImageView getGraphic(final Players p, final PawnTypes type) {
-                             String v = File.separator + "Pawns" + File.separator + this.getPawnStyle() + File.separator;
+                             String v = "/Pawns/" + this.getPawnStyle() + "/";
                              System.out.println(v);
                              String s = p.equals(Players.playerWhite) ? "w_" + type + ".png" : "b_" + type + ".png"; 
                              v = v.concat(s);
@@ -239,6 +240,8 @@ public class Chess  {
                             */
                            public void timeIsUp(final Players p) {
                                TimeUp.show();
+                               BoardLayout.getLog().getStage().close();
+                               main.getPrimaryStage().show();
                            }
                            /**
                             * method that shows the actual player.
