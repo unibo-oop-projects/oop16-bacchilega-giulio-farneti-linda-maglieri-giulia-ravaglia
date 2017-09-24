@@ -74,6 +74,14 @@ public final class MementoImpl implements Memento {
         return added;
     }
 
+    @Override
+    public void resetMemento() {
+        this.mementoMap = new HashMap<>();
+        this.removedPawn = new HashMap<>();
+        this.addedPawn = new HashMap<>();
+        this.counter = 0;
+    }
+
     /**
      * Return the Singleton of this class.
      * @return MementoImpl

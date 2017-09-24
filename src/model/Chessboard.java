@@ -1,6 +1,6 @@
 package model;
 
-import java.util.ArrayList;
+
 
 
 
@@ -19,10 +19,9 @@ import model.utilities.pawns.PawnGenerator;
 import model.utilities.pawns.PawnTypes;
 import utilities.Players;
 import model.utilities.pawns.SimplePawn;
-import utilities.StartingCoordinate;
 
 /**
- * 
+ * @author : Giulio Bacchilega.
  */
 public final class Chessboard implements ChessboardModel {
     private static Chessboard chessboard;
@@ -33,41 +32,7 @@ public final class Chessboard implements ChessboardModel {
     private Map<Pair<Integer, Integer>, Pawn> pawnsMap = new HashMap<>();
 
     private Chessboard() {
-        this.buildPawnsCoordinateMap();
-        this.buildPawnsMap();
-    }
-
-    private void buildPawnsCoordinateMap() {
-        Map<PawnTypes, List<Pair<Integer, Integer>>> pawnsWhiteMap = new HashMap<>();
-        StartingCoordinate.getMap().keySet().forEach(x-> pawnsWhiteMap.put(x, StartingCoordinate.get(x)));
-        this.setPlayersMap(pawnsWhiteMap);
-    }
-
-    private void setPlayersMap(final Map<PawnTypes, List<Pair<Integer, Integer>>> pawnsWhiteMap) {
-        List<Pawn> player1 = new ArrayList<>();
-        List<Pawn> player2 = new ArrayList<>();
-        for (PawnTypes p : pawnsWhiteMap.keySet()) {
-            pawnsWhiteMap.get(p).stream()
-                                 .map(x-> pg.build(p, Players.playerWhite, x))
-                                 .forEach(e-> player1.add(e));
-        }
-        player2 = this.getSpecular(player1);
-        this.playersMap.put(Players.playerWhite, player1);
-        this.playersMap.put(Players.playerBlack, player2); 
-    }
-
-    private List<Pawn> getSpecular(final List<Pawn> list) {
-        List<Pawn> specular = new ArrayList<>();
-        for (Pawn p : list) {
-            Pair<Integer, Integer> specularPosition = new Pair<>(p.getActualPosition().getX(), LIMIT - p.getActualPosition().getY());
-            Pawn pawn = this.pg.build(p.getType(), Players.playerBlack, specularPosition);
-            specular.add(pawn);
-        }
-        return specular;
-    }
-
-    private void buildPawnsMap() {
-        this.playersMap.values().forEach(x-> x.stream().forEach(y-> this.pawnsMap.put(y.getActualPosition(), y)));
+        this.setNewGame();
     }
 
     /**
@@ -170,5 +135,12 @@ public final class Chessboard implements ChessboardModel {
         return this.playersMap.get(p).stream()
                                      .filter(x-> x.compare(PawnTypes.King))
                                      .findFirst().get();
+    }
+
+    @Override
+    public void setNewGame() {
+        Initializator.getLog().restoreChessboard();
+        this.playersMap = Initializator.getLog().getPlayersMap();
+        this.pawnsMap = Initializator.getLog().getPawnsMap();
     }
 }
