@@ -129,7 +129,7 @@ public class ControllerImp implements Controller{
 	
 	public void gameStart(){/*metodo chiamato dalla view quando bisogna stampare i pezzi*/
 		//VIEW.setPawnsIntoChessBoard(CH.getMapOfPlayers());
-		BoardLayout.getLog().start(new Stage());
+		BoardLayout.getLog().start(/*new Stage()*/);
 	}
 	
 	public void onChessboardHit(Pair<Integer,Integer> hit){

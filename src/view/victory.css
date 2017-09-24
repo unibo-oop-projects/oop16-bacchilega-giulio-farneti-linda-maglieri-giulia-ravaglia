@@ -5,7 +5,7 @@
 }
 
 .label {
-	-fx-font-size: 40px;
+	-fx-font-size : 40px;
 	-fx-font-family: "Kristen ITC";
 	-fx-text-fill: blue;
 	-fx-font-weight: bold;

@@ -1,82 +1,72 @@
 package view;
-import javafx.application.Application;
-import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
-import javafx.stage.StageStyle;
-import utilities.Players;
 import utilitiesView.ScreenDimension.ScreenDim;
-
-public class BoardLayout extends Application {
-	Stage stage;
-	Scene scene;
-	/* principal panel*/
-	BorderPane b = new BorderPane();
-	private static BoardLayout board;
-
-	private String color = "brown";
-	
-	
-	SideMenu verticalBox;
-	
-	@Override
-	public void start(Stage arg0) {
-		this.stage = arg0;
-		stage.setTitle("CHESSBOARD");
-		verticalBox = new SideMenu();
-		
-		b.setRight(verticalBox.display("sideMenu")) ;
-		try {
-			b.setTop(TopBox.getLog().display("topBox"));
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-		try {
-			b.setCenter(Chess.getLog().display("chessBoard"));
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-		
-		
-		//String s = actualPlayer == Players.playerWhite ? "Player White:"  : "Player Black:" ;
-		//turn.setText(s);
-		//String s = OptionsMenu.getLog().boardChoice();
-		//System.out.println(s);
-		b.setLeft(PawnsRemoved.getLog().getPane());
-		scene = new Scene(b, ScreenDim.getWidth(), ScreenDim.getHeight());
-		if (this.color == null){
-			this.color = "brown";
-		}
-		String path = this.color.concat("Board.css");
-		System.out.println("COLOR: "+path);
-		scene.getStylesheets().addAll(BoardLayout.class.getResource(path).toExternalForm());
-		stage.setScene(scene);
-
-		//stage.setResizable(false);
-		//stage.initStyle(StageStyle.UNDECORATED);
-
-		stage.show();
-		
-	}
-	
-		
-		public void setColor (String s){
-			System.out.println("COLOR : " + s);
-			this.color = s;
-		}
-		
-	
-	
-	public static BoardLayout getLog(){
-		if(board == null){
-			 board = new BoardLayout();
-		}
-		return board;
-	}
-	
-	//public static void main(String[] args) {launch(args);}
-
-	
+/**
+ * 
+ * Author: Giulia Maglieri.
+ *
+ */
+public class BoardLayout {
+        private Stage stage = new Stage();
+        private Scene scene;
+        private SideMenu verticalBox;
+        private BorderPane b = new BorderPane();
+        private static BoardLayout board;
+        private String color = "brown";
+        /**
+         * 
+         */
+        public void start() {
+            stage.setTitle("CHESSBOARD");
+            verticalBox = new SideMenu();
+            b.setRight(verticalBox.display("sideMenu"));
+            try {
+                b.setCenter(Chess.getLog().display("chessBoard"));
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+            try {
+                b.setTop(TopBox.getLog().display("topBox"));
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+            b.setLeft(PawnsRemoved.getLog().getPane());
+            scene = new Scene(b, ScreenDim.getWidth(), ScreenDim.getHeight());
+            if (this.color == null) {
+                this.color = "brown";
+            }
+            String path = this.color.concat("Board.css");
+            System.out.println("COLOR: " + path);
+            scene.getStylesheets().addAll(BoardLayout.class.getResource(path).toExternalForm());
+            stage.setScene(scene);
+            //stage.setResizable(false);
+            //stage.initStyle(StageStyle.UNDECORATED);
+            stage.show();
+        }
+        /**
+         * method for setting the board color.
+         * @param s String
+         */
+            public void setColor(final String s) {
+                System.out.println("COLOR : " + s);
+                this.color = s;
+            }
+            /**
+             * method that return the BoardLayout object.
+             * @return BoardLayout
+             */
+              public static BoardLayout getLog() {
+                  if (board == null) {
+                      board = new BoardLayout();
+                  }
+                  return board;
+              }
+              /**
+               * @return Stage
+               */
+                  public Stage getStage() {
+                      return this.stage;
+                   }
 }

@@ -15,52 +15,59 @@ import javafx.stage.StageStyle;
 import javafx.util.Duration;
 import utilities.Players;
 import utilitiesView.Utilities;
-
+/**
+ * 
+ * Author : Giulia Maglieri.
+ *
+ */
 public class ChessBox {
-	
-	public static void show(){
-		Stage stage = new Stage();
-		Scene scene;
-		StackPane s = new StackPane();
-		HBox hbox = new HBox(5);
-		VBox vbox = new VBox(10);
-		scene = new Scene(s,Utilities.POPUP_WIDTH,Utilities.POPUP_HEIGHT);
-		Label label1 = new Label("Player");
-		label1.setId("label1");
-		Label label2 = new Label();
-		label2.setText(winner());
-		Label label3 = new Label("Checkmated");
-		label3.setId("label3");
-		
-		hbox.getChildren().addAll(label1, label2, label3);
-		hbox.setAlignment(Pos.CENTER);
-		Image gifVictory = new Image("/image/alert.gif");
-		ImageView ivGif = new ImageView(gifVictory);
-		ivGif.setFitWidth(150);
-		ivGif.setFitHeight(120);
-		vbox.getChildren().addAll(ivGif, hbox);
-		vbox.setAlignment(Pos.CENTER);
-		s.getChildren().add(vbox);
-		scene.getStylesheets().addAll(ChessBox.class.getResource("checkmated.css").toExternalForm());
-		
-		
-		PauseTransition pause = new PauseTransition(Duration.millis(4000));
-		pause.setOnFinished( e -> {stage.hide();});
-		pause.play();
-		stage.initStyle(StageStyle.UNDECORATED);
-		stage.setScene(scene);
-		stage.initModality(Modality.APPLICATION_MODAL);
-		stage.showAndWait();
-	}
-	
-	private static String winner(){
-		if(Chess.getLog().getActualPlayer().equals(Players.playerWhite)){
-			return "Black";
-		}else {
-			return "White";
-		}
-		
-	}
+    /**
+     * 
+     */
+    public static void show() {
+        Stage stage = new Stage();
+            Scene scene;
+            StackPane s = new StackPane();
+            HBox hbox = new HBox(5);
+            VBox vbox = new VBox(10);
+            scene = new Scene(s, Utilities.POPUP_WIDTH, Utilities.POPUP_HEIGHT);
+            Label label1 = new Label("Player");
+            label1.setId("label1");
+            Label label2 = new Label();
+            label2.setText(winner());
+            Label label3 = new Label("Checkmated");
+            label3.setId("label3");
+            hbox.getChildren().addAll(label1, label2, label3);
+            hbox.setAlignment(Pos.CENTER);
+            Image gifVictory = new Image("/image/alert.gif");
+            ImageView ivGif = new ImageView(gifVictory);
+            ivGif.setFitWidth(150);
+            ivGif.setFitHeight(120);
+            vbox.getChildren().addAll(ivGif, hbox);
+            vbox.setAlignment(Pos.CENTER);
+            s.getChildren().add(vbox);
+            scene.getStylesheets().addAll(ChessBox.class.getResource("checkmated.css").toExternalForm());
+            PauseTransition pause = new PauseTransition(Duration.millis(4000));
+            pause.setOnFinished(e -> {
+                stage.hide();
+                });
+            pause.play();
+            stage.initStyle(StageStyle.UNDECORATED);
+            stage.setScene(scene);
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.showAndWait();
+    }
+    /**
+     * 
+     * @return String
+     */
+    private static String winner() {
+        if (Chess.getLog().getActualPlayer().equals(Players.playerWhite)) {
+            return "Black";
+        } else {
+            return "White";
+        }
+    }
 }
 
 

@@ -15,60 +15,61 @@ import javafx.stage.StageStyle;
 import javafx.util.Duration;
 import utilities.Players;
 import utilitiesView.Utilities;
+/*
+ * VictoryPanel class
+ * Author : Giulia Maglieri
+ *
+ */
 public class VictoryPanel {
-	
-	
-	public static void display (String title)  {
-		
-		Stage stage = new Stage();
-		Scene scene;
-		StackPane s = new StackPane();
-		HBox hbox = new HBox(8);
-		VBox vbox = new VBox(20);
-		
-		
-		/* label effect*/
-		Reflection reflection = new Reflection();
-		reflection.setFraction(0.8);
-		
-		scene = new Scene(s, Utilities.POPUP_WIDTH,Utilities.POPUP_HEIGHT);
-		Label label1 = new Label("Player");
-		label1.setEffect(reflection);
-		label1.setId("label1");
-		Label label2 = new Label();
-		label2.setText(winner());
-		label2.setEffect(reflection);
-		Label label3 = new Label("Won");
-		label3.setEffect(reflection);
-		label3.setId("label3");
-		
-		
-		
-		hbox.getChildren().addAll(label1, label2, label3);
-		hbox.setAlignment(Pos.CENTER);
-		Image gifVictory = new Image("/image/tromba.gif");
-		ImageView ivGif = new ImageView(gifVictory);
-		vbox.getChildren().addAll(hbox, ivGif);
-		vbox.setAlignment(Pos.CENTER);
-		s.getChildren().addAll(vbox);
-		scene.getStylesheets().addAll(VictoryPanel.class.getResource("victory.css").toExternalForm());
-		
-		
-		PauseTransition pause = new PauseTransition(Duration.millis(9000));
-		pause.setOnFinished( e -> {stage.hide();});
-		pause.play();
-		stage.initStyle(StageStyle.UNDECORATED);
-		stage.setScene(scene);
-		stage.initModality(Modality.APPLICATION_MODAL);
-		stage.showAndWait();
-	}
-	
-	private static String winner(){
-		if(Chess.getLog().getActualPlayer().equals(Players.playerWhite)){
-			return "White";
-		}else {
-			return "Black";
-		}
-		//return "black" ;
-	}
+    /**
+     * constructor
+     */
+    public VictoryPanel() { }
+    /**
+     * 
+     * @param title : String 
+     */
+    public static void display(final String title) {
+        Stage stage = new Stage();
+            Scene scene;
+            StackPane s = new StackPane();
+            HBox hbox = new HBox(8);
+            VBox vbox = new VBox(20);
+            Label label1 = new Label("Player");
+            Label label2 = new Label();
+            Label label3 = new Label("Won");
+            Reflection reflection = new Reflection();
+            Image gifVictory = new Image("/image/tromba.gif");
+            ImageView ivGif = new ImageView(gifVictory);
+            reflection.setFraction(0.8);
+            scene = new Scene(s, Utilities.POPUP_WIDTH, Utilities.POPUP_HEIGHT);
+            label1.setEffect(reflection);
+            label1.setId("label1");
+            label2.setText(winner());
+            label2.setEffect(reflection);
+            label3.setEffect(reflection);
+            label3.setId("label3");
+            hbox.getChildren().addAll(label1, label2, label3);
+            hbox.setAlignment(Pos.CENTER);
+            vbox.getChildren().addAll(hbox, ivGif);
+            vbox.setAlignment(Pos.CENTER);
+            s.getChildren().addAll(vbox);
+            scene.getStylesheets().addAll(VictoryPanel.class.getResource("victory.css").toExternalForm());
+            PauseTransition pause = new PauseTransition(Duration.millis(9000));
+            pause.setOnFinished(e -> { 
+                stage.hide(); 
+            });
+            pause.play();
+            stage.initStyle(StageStyle.UNDECORATED);
+            stage.setScene(scene);
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.showAndWait();
+    }
+    private static String winner() {
+        if (Chess.getLog().getActualPlayer().equals(Players.playerWhite)) {
+            return "Black";
+            } else {
+                   return "White";
+            }
+    }
 }
