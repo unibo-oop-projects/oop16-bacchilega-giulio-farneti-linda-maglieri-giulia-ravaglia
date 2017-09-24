@@ -249,8 +249,7 @@ public class ControllerImp implements Controller{
 			if (removedPawn != null){
 				GL.putRemovedPawn(removedPawn.getX(), removedPawn.getY());
 				removePawnFromEaten(removedPawn);
-				//if(eatenPawn.get(GL.getActualPlayer()).
-				//eatenPawn.get(GL.getActualPlayer()).remove(removedPawn.getX());
+				
 				//PawnsRemoved.getLog().pawnsDisplay(eatenPawn);/*scommentareeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
 			}
 			if(addedPawn != null){
