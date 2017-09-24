@@ -38,7 +38,7 @@ public final class VictoryPanel {
             Label label2 = new Label();
             Label label3 = new Label("Won");
             Reflection reflection = new Reflection();
-            Image gifVictory = new Image("image/tromba.gif");
+            Image gifVictory = new Image("/image/tromba.gif");
             ImageView ivGif = new ImageView(gifVictory);
             reflection.setFraction(Utilities.REFRACTION);
             scene = new Scene(s, Utilities.POPUP_WIDTH, Utilities.POPUP_HEIGHT);
