@@ -44,7 +44,7 @@ public class MainMenu extends Application {
         GridPane grid = new GridPane();
         grid.setAlignment(Pos.CENTER);
         grid.add(border, 0, 0);
-
+        
         scenetitle = new Text("Welcome on CheckMate!");
         scenetitle.setId("title-text");
         border.setTop(scenetitle);
@@ -114,7 +114,7 @@ public class MainMenu extends Application {
         }
     }
 
-
+    
     public Stage getPrimaryStage(){
         return this.getPrimaryStage();
     }

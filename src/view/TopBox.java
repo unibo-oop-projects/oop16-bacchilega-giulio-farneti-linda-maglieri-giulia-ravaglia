@@ -8,8 +8,8 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import utilities.Players;
-import utilitiesView.ScreenDimension.ScreenDim;
-import utilitiesView.Utilities;
+import utilitiesview.Utilities;
+import utilitiesview.ScreenDimension.ScreenDim;
 
 /**
  * Class that contains the timer labels and the label that shows the actual player.
@@ -20,11 +20,9 @@ public class TopBox {
     private static TopBox tb;
     private Scene scene;
     private HBox topBox = new HBox(180);
-    private Label labelWhite = new Label();
-    private Label labelBlack = new Label();
+    private Label labelWhite = new Label(" ");
+    private Label labelBlack = new Label(" ");
     private Label turn = new Label();
-    private String s = null;
-    private String s1 = null;
     /**
      * 
      * @param title String
@@ -35,14 +33,15 @@ public class TopBox {
             labelWhite.setAlignment(Pos.TOP_CENTER);
             labelBlack.setAlignment(Pos.TOP_RIGHT);
             topBox.setPrefHeight(Utilities.HBOX_HEIGHT);
-            topBox.setAlignment(Pos.TOP_RIGHT);
             turn.setAlignment(Pos.TOP_LEFT);
-            setTextWhite(s);
-            setTextBlack(s1);
             topBox.setId("top-box");
             //topBox.getChildren().add(turn);
             //if(ControllerImp.getLog().getTime()){
-            topBox.getChildren().addAll(turn, labelWhite, labelBlack);
+            topBox.getChildren().addAll(turn);
+            if (ControllerImp.getLog().getTime()) {
+                topBox.getChildren().addAll(labelWhite, labelBlack);
+                System.out.println("stampa");
+            }
             //}
             scene = new Scene(topBox, ScreenDim.getWidth(), Utilities.HBOX_HEIGHT);
             //scene.getStylesheets().addAll(BoardLayout.class.getResource(OptionsMenu.getLog().boardChoice()+"Board.css").toExternalForm());
@@ -53,10 +52,7 @@ public class TopBox {
       * @param s the string received from the controller
       */
      public void setTextWhite(final String s) {
-    
              labelWhite.setText("Timer White:" + s);
-        
-         
      }
      /**
       * @param s the string received from the controller
@@ -64,7 +60,7 @@ public class TopBox {
      public void setTextBlack(final String s) {
              labelBlack.setText("Timer Black:" + s);
      }
-    /**	
+    /**
       * @param p the actual player received from the controller
       * 
       */
@@ -79,7 +75,7 @@ public class TopBox {
       * 
       * @return TopBox
       */
-     public static TopBox getLog() {
+     public static synchronized TopBox getLog() {
          if (tb == null) {
              tb = new TopBox();
          }

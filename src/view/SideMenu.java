@@ -12,8 +12,8 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import utilitiesView.ScreenDimension.ScreenDim;
-import utilitiesView.Utilities;
+import utilitiesview.Utilities;
+import utilitiesview.ScreenDimension.ScreenDim;
 import view.RulesBook.RulesBookLoading;
 /**
  * 
@@ -62,7 +62,7 @@ public class SideMenu {
             case 0: System.out.println("Gestisci suoni");
             break;
             case 1 : 
-            ConfirmBox1.display("Confirm", "Are you sure you want to leave the game?");
+            ConfirmBox.display("Confirm", "Are you sure you want to leave the game?");
             main.start(new Stage()); 
             //ControllerImp.getLog().newGame();
             break;
@@ -78,7 +78,7 @@ public class SideMenu {
             }
 }
     /**
-     * 
+     * method for settings action listener to the button on the sideMenu.
      * @param btn button
      */
     public void menuDecorator(final Button btn) {

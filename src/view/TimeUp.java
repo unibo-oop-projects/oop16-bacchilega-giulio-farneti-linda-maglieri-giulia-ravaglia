@@ -14,13 +14,17 @@ import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import javafx.util.Duration;
 import utilities.Players;
-import utilitiesView.Utilities;
+import utilitiesview.Utilities;
 /**
  * 
  * Author: Giulia Maglieri.
  *
  */
-public class TimeUp {
+public final class TimeUp {
+    /**
+     * 
+     */
+    private TimeUp() { }
     /**
      * 
      */
@@ -44,7 +48,9 @@ public class TimeUp {
             s.getChildren().addAll(vbox);
             scene.getStylesheets().addAll(TimeUp.class.getResource("victory.css").toExternalForm());
             PauseTransition pause = new PauseTransition(Duration.millis(5000));
-            pause.setOnFinished(e -> { stage.hide(); } );
+            pause.setOnFinished(e -> { 
+                stage.hide(); 
+                });
             pause.play();
             stage.initStyle(StageStyle.UNDECORATED);
             stage.setScene(scene);
@@ -57,9 +63,9 @@ public class TimeUp {
      */
     private static String winner() {
         if (Chess.getLog().getActualPlayer().equals(Players.playerWhite)) {
-            return "White";
+            return "Black";
                } else {
-                   return "Black";
+                   return "White";
                }
     }
 }
