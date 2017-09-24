@@ -41,7 +41,7 @@ public class PageWarning {
 
     }
 
-    public PageWarning getLog() {
+    public static PageWarning getLog() {
         return PAGEWARNING;
     }
 
