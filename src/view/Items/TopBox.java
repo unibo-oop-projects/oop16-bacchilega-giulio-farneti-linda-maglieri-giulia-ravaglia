@@ -9,6 +9,8 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import utilities.Players;
 import view.Utilities.Utilities;
+import view.BoardLayout;
+import view.Menu.OptionsMenu;
 import view.Utilities.ScreenDimension.ScreenDim;
 
 /**
@@ -44,8 +46,8 @@ public class TopBox {
             }
             //}
             scene = new Scene(topBox, ScreenDim.getWidth(), Utilities.HBOX_HEIGHT);
-            //scene.getStylesheets().addAll(BoardLayout.class.getResource(OptionsMenu.getLog().boardChoice()+"Board.css").toExternalForm());
-            scene.getStylesheets().addAll(this.getClass().getResource("blackBoard.css").toExternalForm());
+            scene.getStylesheets().addAll(BoardLayout.class.getResource(OptionsMenu.getLog().boardChoice()+"Board.css").toExternalForm());
+            //scene.getStylesheets().addAll(this.getClass().getResource("blackBoard.css").toExternalForm());
             return topBox;
             }
      /**

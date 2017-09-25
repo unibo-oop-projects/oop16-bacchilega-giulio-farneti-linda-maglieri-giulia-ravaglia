@@ -18,6 +18,7 @@ import model.utilities.pawns.PawnTypes;
 import utilities.Players;
 import view.Chess;
 import view.Utilities.Utilities;
+import view.*;
 /**
  * 
  * Author: Giulia Maglieri.
