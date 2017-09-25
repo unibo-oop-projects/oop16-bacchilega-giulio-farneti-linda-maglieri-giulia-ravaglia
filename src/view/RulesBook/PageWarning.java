@@ -18,10 +18,11 @@ import view.Utilities.Utilities;
  */
 public final class PageWarning {
 
-    private static Stage stage;
-    private static GridPane pane;
-    private static Scene scene;
-    private static Label label;
+    private Stage stage;
+    private GridPane pane;
+    private Scene scene;
+    private Label label;
+    private Button button;
     private static final PageWarning PAGEWARNING = new PageWarning();
 
     /**
@@ -37,18 +38,18 @@ public final class PageWarning {
      * 
      * @param text of the message
      */
-    public static void display(final String text) {
+    public void display(final String text) {
+        
+        stage.initModality(Modality.APPLICATION_MODAL);
+        stage.initStyle(StageStyle.UNDECORATED);
 
         scene = new Scene(pane, Utilities.POPUP_WIDTH, Utilities.POPUP_HEIGHT / 2);
         label = new Label(text);
 
-        stage.initModality(Modality.APPLICATION_MODAL);
-        stage.initStyle(StageStyle.UNDECORATED);
-
         pane.setVgap(1);
         pane.setHgap(2);
 
-        Button button = new Button("Ok");
+        button = new Button("Ok");
         pane.add(label, 0, 0);
         pane.add(button, 0, 1);
         pane.setAlignment(Pos.CENTER);
@@ -67,7 +68,7 @@ public final class PageWarning {
      * 
      * @return PAGEWARNING
      */
-    public static PageWarning getLog() {
+    public static synchronized PageWarning getLog() {
         return PAGEWARNING;
     }
 

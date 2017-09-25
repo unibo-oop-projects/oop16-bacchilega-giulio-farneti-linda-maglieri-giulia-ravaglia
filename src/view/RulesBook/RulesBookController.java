@@ -19,25 +19,25 @@ public class RulesBookController {
 
     private Stage primaryStage;
 
-    @FXML // ResourceBundle that was given to the FXMLLoader
+    @FXML
     private ResourceBundle resources;
 
-    @FXML // URL location of the FXML file that was given to the FXMLLoader
+    @FXML
     private URL location;
 
-    @FXML // fx:id="previousPage"
-    private Button previousPage; // Value injected by FXMLLoader
+    @FXML
+    private Button previousPage;
 
-    @FXML // fx:id="nextPage"
-    private Button nextPage; // Value injected by FXMLLoader
+    @FXML
+    private Button nextPage;
 
-    @FXML // fx:id="returnIndex"
-    private Button returnIndex; // Value injected by FXMLLoader
+    @FXML
+    private Button returnIndex;
 
-    @FXML // fx:id="returnGame"
-    private Button returnGame; // Value injected by FXMLLoader
+    @FXML
+    private Button returnGame;
 
-    @FXML // This method is called by the FXMLLoader when initialization is complete
+    @FXML
     private void initialize() {
         assert previousPage != null : "fx:id=\"previousPage\" was not injected: check your FXML file 'RulesBook.fxml'.";
         assert nextPage != null : "fx:id=\"nextPage\" was not injected: check your FXML file 'RulesBook.fxml'."; 

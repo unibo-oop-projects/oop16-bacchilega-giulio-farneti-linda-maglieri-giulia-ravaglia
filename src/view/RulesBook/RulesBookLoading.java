@@ -35,12 +35,10 @@ public class RulesBookLoading extends Application implements BookLoadingInterfac
      */
     private void initRootLayout() {
         try {
-            // Load root layout from fxml file.
             FXMLLoader loader = new FXMLLoader();
             loader.setLocation(RulesBookLoading.class.getResource("Index.fxml"));
             AnchorPane rootLayout = (AnchorPane) loader.load();
 
-            // Show the scene containing the root layout.
             Scene scene = new Scene(rootLayout);
             primaryStage.setScene(scene);
             primaryStage.show();
@@ -116,10 +114,10 @@ public class RulesBookLoading extends Application implements BookLoadingInterfac
         try {
             FXMLLoader loader = new FXMLLoader();
             loader.setLocation(RulesBookLoading.class.getResource(chapterName + ".fxml"));
-            AnchorPane secondaryRoot = new AnchorPane();
-            secondaryRoot = (AnchorPane) loader.load();
-            Scene secondaryScene = new Scene(secondaryRoot);
-            primaryStage.setScene(secondaryScene);
+            AnchorPane rootLayout = new AnchorPane();
+            rootLayout = (AnchorPane) loader.load();
+            Scene scene = new Scene(rootLayout);
+            primaryStage.setScene(scene);
             primaryStage.show();
         } catch (IOException e) {
             e.printStackTrace();
@@ -139,7 +137,7 @@ public class RulesBookLoading extends Application implements BookLoadingInterfac
      * 
      * @return RULESBOOK
      */
-    public static RulesBookLoading getLog() {
+    public static synchronized RulesBookLoading getLog() {
         return RULESBOOK;
     }
 }

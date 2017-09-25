@@ -22,15 +22,15 @@ import javafx.scene.control.Button;
  */
 public class ChaptersController implements ChaptersInterface {
 
-    @FXML // ResourceBundle that was given to the FXMLLoader
+    @FXML
     private ResourceBundle resources;
 
-    @FXML // URL location of the FXML file that was given to the FXMLLoader
+    @FXML
     private URL location;
     private List<Button> buttons = new ArrayList<>(); 
     private Map<String, Integer> map = new HashMap<>();
 
-    @FXML // This method is called by the FXMLLoader when initialization is complete
+    @FXML
     private void initialize() {
         for (int i = 0; i < 15; i++) {
             Button btn = new Button();
@@ -41,7 +41,6 @@ public class ChaptersController implements ChaptersInterface {
                     try {
                         doSetPage(event);
                     } catch (Exception e) {
-                        // TODO Auto-generated catch block
                         e.printStackTrace();
                     }
                 }
