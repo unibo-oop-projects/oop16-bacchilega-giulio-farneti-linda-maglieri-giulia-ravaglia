@@ -66,7 +66,7 @@ public class OptionsGame extends Application implements MenuInterface {
 
         labelList = new ArrayList<>();
         checkBoxes = new ArrayList<>();
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < 2; i++) {
             Label label = new Label();
             labelList.add(label);
             CheckBox checkB = new CheckBox();
@@ -80,10 +80,6 @@ public class OptionsGame extends Application implements MenuInterface {
             case 1:
                 label.setText("Threatened pawns: ");
                 checkB.setSelected(ControllerImp.getLog().getThreat());
-                break;
-            case 2:
-                label.setText("Sounds: ");
-                checkB.setSelected(ControllerImp.getLog().getSound());
                 break;
             default:
             }
@@ -119,10 +115,6 @@ public class OptionsGame extends Application implements MenuInterface {
         if ((checkBoxes.get(1).isSelected() && !ControllerImp.getLog().getThreat()) || (!checkBoxes.get(1).isSelected() && ControllerImp.getLog().getThreat())) {
                 System.out.println("Threat selezionato");
                 ControllerImp.getLog().threatCheck();
-        }
-        if ((checkBoxes.get(2).isSelected() && !ControllerImp.getLog().getSound()) || (!checkBoxes.get(2).isSelected() && ControllerImp.getLog().getSound())) {
-                System.out.println("Sound selezionato");
-                ControllerImp.getLog().soundsCheck();
         }
         stage.close();
     }

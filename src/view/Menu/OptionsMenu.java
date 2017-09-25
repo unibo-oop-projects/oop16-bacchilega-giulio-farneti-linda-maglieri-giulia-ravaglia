@@ -78,7 +78,7 @@ public class OptionsMenu extends Application implements MenuInterface {
         gridOptions.setHgap(4);
         gridOptions.setVgap(2);
 
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < 3; i++) {
             Label label = new Label();
             labelList.add(label);
             CheckBox checkB = new CheckBox();
@@ -96,10 +96,6 @@ public class OptionsMenu extends Application implements MenuInterface {
             case 2:
                 label.setText("Threatened pawns: ");
                 checkB.setSelected(ControllerImp.getLog().getThreat());
-                break;
-            case 3:
-                label.setText("Sounds: ");
-                checkB.setSelected(ControllerImp.getLog().getSound());
                 break;
             default:
             }
@@ -162,7 +158,7 @@ public class OptionsMenu extends Application implements MenuInterface {
      * @param e event
      */
     private void actionPerformed(final ActionEvent e) {
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < 3; i++) {
             if (checkBoxes.get(i).isSelected()) {
                 switch(i) {
                 case 0: 
@@ -173,9 +169,6 @@ public class OptionsMenu extends Application implements MenuInterface {
                     break;
                 case 2:
                     ControllerImp.getLog().threatCheck();
-                    break;
-                case 3:
-                    ControllerImp.getLog().soundsCheck();
                     break;
                 default:
                 }
