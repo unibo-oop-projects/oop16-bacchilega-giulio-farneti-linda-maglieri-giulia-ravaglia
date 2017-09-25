@@ -1,4 +1,4 @@
-package view;
+package view.Items;
 
 import java.util.Map;
 import java.util.Set;
@@ -12,7 +12,8 @@ import model.utilities.*;
 import model.utilities.pawns.Pawn;
 import utilities.Pair;
 import utilities.Players;
-import utilitiesView.Utilities;
+import view.Chess;
+import view.Utilities.Utilities;
 
 /**
  * Classe that shows the pawns eaten during the game in real time

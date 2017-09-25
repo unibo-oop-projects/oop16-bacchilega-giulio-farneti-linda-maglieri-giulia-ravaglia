@@ -1,13 +1,18 @@
 package controller.setting;
 
 import java.util.Set;
-
 import utilities.Pair;
 
+/**
+ * this object must be instantiate when in the setting game the possible moves must not be shown
+ * @author Alex
+ *
+ */
 public class MovesDisabled extends PossibleMoves{
 
-	public void checkPossibleMoves(Set<Pair<Integer, Integer>> possibleMoves) {
-		//System.out.println("CHIAMA DISABLED");
-	}
+    /**
+     * nothing happen because the possible moves not must be shown
+     */
+    public void checkPossibleMoves(final Set<Pair<Integer, Integer>> possibleMoves) {}
 
 }

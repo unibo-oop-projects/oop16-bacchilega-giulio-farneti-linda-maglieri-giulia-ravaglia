@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.ResourceBundle;
 
-import controller.BookControl;
+import controller.RulesBook.BookControl;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
@@ -20,7 +20,7 @@ import javafx.scene.control.Button;
  * Author: Linda Farneti.
  *
  */
-public class ChaptersController {
+public class ChaptersController implements ChaptersInterface {
 
     @FXML // ResourceBundle that was given to the FXMLLoader
     private ResourceBundle resources;

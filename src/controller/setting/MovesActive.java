@@ -2,13 +2,20 @@ package controller.setting;
 
 import java.util.Set;
 import utilities.Pair;
-import view.Chess;
 
+
+/**
+ * this object must be instantiate when in the setting game the possible moves must be shown
+ * @author Alex Ravaglia
+ *
+ */
 public class MovesActive extends PossibleMoves{
 
-	public void checkPossibleMoves(Set<Pair<Integer,Integer>> possibleMoves) {
-		//System.out.println("CHIAMA ACTIVE");
-		VIEW.showAllowedMoves(possibleMoves); 
-	}
+    /**
+     * update the view to show the possible moves of a selected pawn
+     */
+    public void checkPossibleMoves(final Set<Pair<Integer,Integer>> possibleMoves) {
+        VIEW.showAllowedMoves(possibleMoves); 
+    }
 
 }
