@@ -14,6 +14,12 @@ import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 
+/**
+ * Class that allows you to move through the chapters of the rule book
+ * 
+ * Author: Linda Farneti.
+ *
+ */
 public class ChaptersController {
 
     @FXML // ResourceBundle that was given to the FXMLLoader
@@ -75,6 +81,12 @@ public class ChaptersController {
         map.put("6.2", 16);
     }
 
+    /**
+     * Method that uses the name of the chapter to set the page.
+     * 
+     * @param event button pressed
+     * @throws Exception if loading fails
+     */
     @FXML
     public void doSetPage(final ActionEvent event) throws Exception {
         int n;
