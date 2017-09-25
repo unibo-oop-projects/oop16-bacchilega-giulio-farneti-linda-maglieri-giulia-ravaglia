@@ -44,7 +44,7 @@ public class RulesBookLoading extends Application implements BookLoadingInterfac
             Scene scene = new Scene(rootLayout);
             primaryStage.setScene(scene);
             primaryStage.show();
-            primaryStage.initModality(Modality.APPLICATION_MODAL);
+           // primaryStage.initModality(Modality.APPLICATION_MODAL);
         } catch (IOException e) {
             e.printStackTrace();
         }

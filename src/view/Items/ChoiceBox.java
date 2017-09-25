@@ -1,5 +1,6 @@
 package view.Items;
 import java.util.ArrayList;
+
 import java.util.List;
 
 import controller.ControllerImp;
@@ -18,6 +19,7 @@ import model.utilities.pawns.PawnTypes;
 import utilities.Players;
 import view.Chess;
 import view.Utilities.Utilities;
+import view.*;
 /**
  * 
  * Author: Giulia Maglieri.
@@ -66,7 +68,7 @@ public class ChoiceBox  {
                     });
             }
             anchor.getChildren().add(choosePawns);
-            scene.getStylesheets().addAll(ChoiceBox.class.getResource("choice.css").toExternalForm());
+            scene.getStylesheets().addAll(ChoiceBox.class.getResource("/view/choice.css").toExternalForm());
             stage.setScene(scene);
             stage.initModality(Modality.WINDOW_MODAL);
             stage.initStyle(StageStyle.UNDECORATED);

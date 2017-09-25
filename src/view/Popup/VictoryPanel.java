@@ -53,7 +53,7 @@ public final class VictoryPanel {
             vbox.getChildren().addAll(hbox, ivGif);
             vbox.setAlignment(Pos.CENTER);
             s.getChildren().addAll(vbox);
-            scene.getStylesheets().addAll(VictoryPanel.class.getResource("victory.css").toExternalForm());
+            scene.getStylesheets().addAll(VictoryPanel.class.getResource("/view/victory.css").toExternalForm());
             PauseTransition pause = new PauseTransition(Duration.millis(Utilities.DURATION));
             pause.setOnFinished(e -> { 
                 stage.hide(); 

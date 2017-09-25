@@ -48,7 +48,7 @@ public final class ChessBox {
             vbox.getChildren().addAll(ivGif, hbox);
             vbox.setAlignment(Pos.CENTER);
             s.getChildren().add(vbox);
-            scene.getStylesheets().addAll(ChessBox.class.getResource("checkmated.css").toExternalForm());
+            scene.getStylesheets().addAll(ChessBox.class.getResource("/view/checkmated.css").toExternalForm());
             PauseTransition pause = new PauseTransition(Duration.millis(Utilities.DURATION2));
             pause.setOnFinished(e -> {
                 stage.hide();
