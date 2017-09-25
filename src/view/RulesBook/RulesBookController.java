@@ -7,7 +7,6 @@ import controller.RulesBook.BookControl;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import javafx.stage.Stage;
 
 /**
  * Class that implements functions of rule book's base
@@ -16,8 +15,6 @@ import javafx.stage.Stage;
  *
  */
 public class RulesBookController {
-
-    private Stage primaryStage;
 
     @FXML
     private ResourceBundle resources;
@@ -58,7 +55,6 @@ public class RulesBookController {
     @FXML 
     private void openGame(final ActionEvent event) {
         RulesBookLoading.getLog().getPrimaryStage().close();
-        this.primaryStage.close();
     }
 
     @FXML 

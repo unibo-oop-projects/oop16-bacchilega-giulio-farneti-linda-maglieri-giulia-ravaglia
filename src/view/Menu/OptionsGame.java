@@ -109,11 +109,9 @@ public class OptionsGame extends Application implements MenuInterface {
      */
      private void actionPerformed(final ActionEvent e) {
         if ((checkBoxes.get(0).isSelected() && !ControllerImp.getLog().getMoves()) || (!checkBoxes.get(0).isSelected() && ControllerImp.getLog().getMoves())) {
-                System.out.println("Moves selezionato");
                 ControllerImp.getLog().movesCheck();
         }
         if ((checkBoxes.get(1).isSelected() && !ControllerImp.getLog().getThreat()) || (!checkBoxes.get(1).isSelected() && ControllerImp.getLog().getThreat())) {
-                System.out.println("Threat selezionato");
                 ControllerImp.getLog().threatCheck();
         }
         stage.close();

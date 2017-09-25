@@ -13,8 +13,8 @@ public final class BookControl implements BookControlInterface {
 	private static BookControl bookControl;
 	private static final RulesBookLoading RULESBOOK = RulesBookLoading.getLog(); 
 	private static final PageWarning PAGE_NOT_FUOND = PageWarning.getLog();
-	private static final String FIRST_PAGE = "WARNING :\n THIS IS THE FIRST PAGE";
-	private static final String END_PAGE = "WARNING :\n THIS IS THE LAST PAGE";
+	private static final String FIRST_PAGE = "WARNING :\n This is the first page";
+	private static final String END_PAGE = "WARNING :\n This is the last page";
 	private static final int MAX_PAGE = 16;
 	private static final int MIN_PAGE = 0;
 	private int page = MIN_PAGE;

@@ -123,18 +123,18 @@ public final class Utilities {
     /**
      * numbers of chapters of the rulesBook.
      */
-    public static final double CHAPTERS_TOT = 15;
+    public static final int CHAPTERS_TOT = 15;
     /**
      * index of the chapter.
      */
-    public static final double IDX_CHAPTERS = 6;
+    public static final int IDX_CHAPTERS = 6;
     /**
      * index sub-chapters chap two.
      */
-    public static final double IDX_CHAPTWO = 6;
+    public static final int IDX_CHAPTWO = 6;
     /**
      * index sub-chapters chap three.
      */
-    public static final double IDX_CHAPTHREE = 2;
+    public static final int IDX_CHAPTHREE = 2;
     private Utilities() { }
 }

@@ -1,5 +1,5 @@
 .root {
-	-fx-background-image : url("Menu/little-wallpaper.png") ;
+	-fx-background-image : url("/Menu/little-wallpaper.png") ;
 	-fx-border-color: "#331900";
 	-fx-border-width: 3;
 }

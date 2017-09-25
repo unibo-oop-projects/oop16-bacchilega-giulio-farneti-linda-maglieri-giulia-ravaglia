@@ -46,7 +46,6 @@ public class PawnsRemoved {
      */
     public void pawnsDisplay(final Map <Players, Set<Pair<Pawn, Integer>>> map) {
         resetPanel();
-        System.out.println(map);
         for (Players p : map.keySet()) {
             String s = p.equals(Players.playerWhite) ? "w_" : "b_";
             for (Pair<Pawn, Integer> pw : map.get(p)) {

@@ -212,9 +212,9 @@ public class Chess implements ChessInterface  {
                                   for (int row = 0; row < Utilities.NUMBER_OF_TILE; row++) {
                                       Pair<Integer, Integer> pair = new Pair<>(row, column);
                                       if ((row + column) % 2 == 0) {
-                                          this.coordinateMap.get(pair).setId("light-chess-button");
-                                      } else {
                                           this.coordinateMap.get(pair).setId("dark-chess-button");
+                                      } else {
+                                          this.coordinateMap.get(pair).setId("light-chess-button");
                                       }
                                   }
                               }

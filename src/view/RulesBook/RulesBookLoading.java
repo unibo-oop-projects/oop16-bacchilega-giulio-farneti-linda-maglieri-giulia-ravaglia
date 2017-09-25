@@ -108,7 +108,6 @@ public class RulesBookLoading extends Application implements BookLoadingInterfac
             default:
                 chapterName = "";
         }
-        System.out.println(chapterName);
         try {
             FXMLLoader loader = new FXMLLoader();
             loader.setLocation(RulesBookLoading.class.getResource(chapterName + ".fxml"));

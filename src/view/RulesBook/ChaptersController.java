@@ -13,6 +13,7 @@ import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import view.Utilities.Utilities;
 
 /**
  * Class that allows you to move through the chapters of the rule book
@@ -52,11 +53,11 @@ public class ChaptersController implements ChaptersInterface {
             assert "btn" + i != null : "fx:id=\"btn" + i + "\" was not injected check your FXML file 'Index.fxml'.";
         }
 
-        for (int i = Utilities.IDX_CHAPTERS; i < Utilities.IDX_CHAP2 + Utilities.IDX_CHAPTERS; i++) {
+        for (int i = Utilities.IDX_CHAPTERS; i < Utilities.IDX_CHAPTWO + Utilities.IDX_CHAPTERS; i++) {
             assert "btn" + i != null : "fx:id=\"btn" + i + "\" was not injected check your FXML file 'Chapter2.fxml'.";
         }
 
-        for (int i = Utilities.IDX_CHAP2 + Utilities.IDX_CHAPTERS; i < Utilities.IDX_CHAP2 + Utilities.IDX_CHAPTERS + Utilities.IDX_CHAP3; i++) {
+        for (int i = Utilities.IDX_CHAPTWO + Utilities.IDX_CHAPTERS; i < Utilities.IDX_CHAPTWO + Utilities.IDX_CHAPTERS + Utilities.IDX_CHAPTHREE; i++) {
             assert "btn" + i != null : "fx:id=\"btn" + i + "\" was not injected check your FXML file 'Chapter3.fxml'.";
         }
     }
