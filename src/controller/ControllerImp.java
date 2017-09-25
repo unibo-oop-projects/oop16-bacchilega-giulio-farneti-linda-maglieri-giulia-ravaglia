@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
-
 import javax.swing.SwingUtilities;
 
 import controller.setting.MovesActive;
@@ -19,19 +18,18 @@ import controller.setting.ThreatPawns;
 import controller.setting.Time;
 import controller.setting.TimeActive;
 import controller.setting.TimeDisabled;
-import javafx.stage.Stage;
-import model.Chessboard;
-import model.GameLogic;
-import model.Memento;
-import model.MementoImpl;
-import model.Movement;
 import utilities.Castling;
 import utilities.Pair;
 import utilities.Players;
 import view.BoardLayout;
 import view.Chess;
 import view.Items.PawnsRemoved;
+import model.chessboard.Chessboard;
+import model.logic.GameLogic;
+import model.memento.Memento;
+import model.memento.MementoImpl;
 import model.utilities.pawns.*;
+
 /**
  * 
  * @author Alex Ravaglia
@@ -57,7 +55,6 @@ public final class ControllerImp implements Controller{
     private Pair<Integer, Integer> storedRookPosition;
     private boolean seePossibleMove=false; 
     private boolean seeThreatPawn=false;
-    private boolean sound=false;
     private boolean timeGame=false;
 
     /**
@@ -87,10 +84,6 @@ public final class ControllerImp implements Controller{
     public void movesCheck() {
         this.seePossibleMove = activeDeactive(this.seePossibleMove);
         absMove = this.seePossibleMove ? new MovesActive() : new MovesDisabled();	
-    }
-
-    public void soundsCheck() {
-        this.sound = activeDeactive(this.sound);
     }
 
     public void threatCheck() {	
@@ -182,7 +175,6 @@ public final class ControllerImp implements Controller{
             if (removedPawn != null){
                 GL.putRemovedPawn(removedPawn.getX(), removedPawn.getY());
                 removePawnFromEaten(removedPawn.getX());
-                System.out.println(eatenPawn);
                 PawnsRemoved.getLog().pawnsDisplay(eatenPawn);
             }
             if(addedPawn != null){
@@ -196,7 +188,7 @@ public final class ControllerImp implements Controller{
             this.storedRookPosition = null;
         }
     }
-    
+
     /**
      * remove a pawn by the map of eaten pawn of each players.
      * it is called when you want to restore a past situation, so the
@@ -370,10 +362,6 @@ public final class ControllerImp implements Controller{
         return this.seeThreatPawn;
     }
 
-    public boolean getSound(){
-        return this.sound;
-    }
-
     public boolean getTime(){
         return this.timeGame;
     }
@@ -407,7 +395,6 @@ public final class ControllerImp implements Controller{
         GL.resetGame();
         this.seePossibleMove=false;
         this.seeThreatPawn=false;
-        this.sound=false;
         this.timeGame=false;
         this.absMove = new MovesDisabled();
         this.absThreat = new ThreatDisabled();

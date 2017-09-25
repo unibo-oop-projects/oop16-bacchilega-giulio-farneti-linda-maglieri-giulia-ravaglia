@@ -2,7 +2,7 @@ package controller.RulesBook;
 
 /**
  * interface for the Rules Book controller
- * @author Alex
+ * @author Alex Ravaglia
  *
  */
 public interface BookControlInterface {

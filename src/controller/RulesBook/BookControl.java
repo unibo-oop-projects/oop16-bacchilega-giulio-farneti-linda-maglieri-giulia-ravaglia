@@ -3,6 +3,11 @@ package controller.RulesBook;
 import view.RulesBook.PageWarning;
 import view.RulesBook.RulesBookLoading;
 
+/**
+ * BookControl instantiate a Singleton object that control the Rules Book in view
+ * @author Alex Ravaglia
+ *
+ */
 public final class BookControl implements BookControlInterface {
 	
 	private static BookControl bookControl;
@@ -10,14 +15,14 @@ public final class BookControl implements BookControlInterface {
 	private static final PageWarning PAGE_NOT_FUOND = PageWarning.getLog();
 	private static final String FIRST_PAGE = "WARNING :\n THIS IS THE FIRST PAGE";
 	private static final String END_PAGE = "WARNING :\n THIS IS THE LAST PAGE";
-	
-	
 	private static final int MAX_PAGE = 16;
 	private static final int MIN_PAGE = 0;
 	private int page = MIN_PAGE;
 	
+	/**
+	 * private constructor: only one object is instantiated
+	 */
 	private BookControl(){}
-	
 	
 	public void nextPage(){
 	    if(this.page < MAX_PAGE){		
@@ -47,12 +52,14 @@ public final class BookControl implements BookControlInterface {
 	    this.page=MIN_PAGE;
 	}
 	
-	
-	
+	/**
+	 * get the SINGLETON object of the BookControl
+	 * @return the BookControl Object
+	 */
 	public static synchronized BookControl getLog(){
-		if(bookControl==null){
-		    bookControl=new BookControl();
-		}
-		return bookControl;
+	    if(bookControl==null){
+	        bookControl=new BookControl();
+	    }
+	    return bookControl;
 	}
 }

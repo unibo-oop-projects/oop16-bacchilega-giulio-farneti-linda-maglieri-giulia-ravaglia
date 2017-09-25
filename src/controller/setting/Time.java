@@ -17,7 +17,7 @@ import view.Items.TopBox;
  */
 public abstract class Time {
 
-    private static final int MINUTI = 1;
+    private static final int MINUTI = 5;
     private static final long DURATION = (60000 * MINUTI);	
     final private Timer t1;
     final private Timer t2;	
