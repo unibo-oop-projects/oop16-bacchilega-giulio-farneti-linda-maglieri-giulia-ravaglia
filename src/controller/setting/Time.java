@@ -3,10 +3,7 @@ package controller.setting;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.text.SimpleDateFormat;
-
 import javax.swing.Timer;
-
-import controller.ControllerImp;
 import javafx.application.Platform;
 import utilities.Players;
 import view.Chess;
@@ -20,7 +17,7 @@ import view.Items.TopBox;
  */
 public abstract class Time {
 
-    private static final int MINUTI = 1;
+    private static final int MINUTI = 5;
     private static final long DURATION = (60000 * MINUTI);	
     final private Timer t1;
     final private Timer t2;	

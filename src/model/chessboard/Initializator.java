@@ -1,4 +1,4 @@
-package model;
+package model.chessboard;
 
 import java.util.ArrayList;
 import java.util.HashMap;

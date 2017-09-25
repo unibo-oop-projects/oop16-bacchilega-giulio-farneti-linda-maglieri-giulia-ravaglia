@@ -7,7 +7,7 @@ import utilities.Pair;
 
 /**
  * this object must be instantiate when in the setting game the threat pawns must be shown
- * @author Alex
+ * @author Alex Ravaglia
  *
  */
 public class ThreatActive extends ThreatPawns{

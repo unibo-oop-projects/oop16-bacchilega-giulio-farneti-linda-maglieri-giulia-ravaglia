@@ -1,4 +1,4 @@
-package model;
+package model.movement;
 
 import java.util.List;
 import java.util.Optional;
@@ -7,7 +7,7 @@ import java.util.Set;
 import utilities.Directions;
 import utilities.Pair;
 /**
- *
+ * @author : Giulio Bacchilega.
  */
 public interface MovementLogic {
 

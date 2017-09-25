@@ -2,6 +2,7 @@ package model.utilities.pawns;
 
 import java.util.ArrayList;
 
+
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
@@ -9,15 +10,15 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import model.Chessboard;
-import model.GameLogic;
-import model.Movement;
+import model.chessboard.Chessboard;
+import model.logic.GameLogic;
+import model.movement.Movement;
 import utilities.Directions;
 import utilities.Pair;
 import utilities.Players;
 
 /**
- * Class SimplePawn.
+ * @author : Giulio Bacchilega
  */
 public class SimplePawn extends Pawn {
 
