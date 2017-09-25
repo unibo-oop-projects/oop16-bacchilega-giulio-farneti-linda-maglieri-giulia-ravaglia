@@ -3,6 +3,7 @@ package view.RulesBook;
 import javafx.stage.Stage;
 
 /**
+ * Interface of rule book
  * 
  * Author: Linda Farneti.
  *

@@ -3,6 +3,7 @@ package view.RulesBook;
 import javafx.event.ActionEvent;
 
 /**
+ * Interface useful for setting a page in rule book
  * 
  * Author: Linda Farneti.
  *

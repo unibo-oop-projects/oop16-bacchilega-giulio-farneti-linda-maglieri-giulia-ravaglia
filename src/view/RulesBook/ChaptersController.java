@@ -32,7 +32,7 @@ public class ChaptersController implements ChaptersInterface {
 
     @FXML
     private void initialize() {
-        for (int i = 0; i < 15; i++) {
+        for (int i = 0; i < Utilities.CHAPTERS_TOT; i++) {
             Button btn = new Button();
             buttons.add(btn);
             btn.setOnAction(new EventHandler<ActionEvent>() {
@@ -48,15 +48,15 @@ public class ChaptersController implements ChaptersInterface {
             populateMap();
         }
 
-        for (int i = 0; i < 6; i++) {
+        for (int i = 0; i < Utilities.IDX_CHAPTERS; i++) {
             assert "btn" + i != null : "fx:id=\"btn" + i + "\" was not injected check your FXML file 'Index.fxml'.";
         }
 
-        for (int i = 0; i < 12; i++) {
+        for (int i = Utilities.IDX_CHAPTERS; i < Utilities.IDX_CHAP2 + Utilities.IDX_CHAPTERS; i++) {
             assert "btn" + i != null : "fx:id=\"btn" + i + "\" was not injected check your FXML file 'Chapter2.fxml'.";
         }
 
-        for (int i = 0; i < 15; i++) {
+        for (int i = Utilities.IDX_CHAP2 + Utilities.IDX_CHAPTERS; i < Utilities.IDX_CHAP2 + Utilities.IDX_CHAPTERS + Utilities.IDX_CHAP3; i++) {
             assert "btn" + i != null : "fx:id=\"btn" + i + "\" was not injected check your FXML file 'Chapter3.fxml'.";
         }
     }
