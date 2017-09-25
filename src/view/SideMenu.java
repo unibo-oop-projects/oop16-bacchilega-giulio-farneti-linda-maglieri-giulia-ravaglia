@@ -11,9 +11,11 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import utilitiesView.Utilities;
-import utilitiesView.ScreenDimension.ScreenDim;
+import view.Menu.OptionsGame;
+import view.Popup.ConfirmBox;
 import view.RulesBook.RulesBookLoading;
+import view.Utilities.Utilities;
+import view.Utilities.ScreenDimension.ScreenDim;
 /**
  * 
  * Author: Giulia Maglieri.
@@ -55,14 +57,14 @@ public class SideMenu {
      * 
      * @param e button's event
      */
-    public void actionPerformed(final ActionEvent e) {
+    private void actionPerformed(final ActionEvent e) {
         int idx = buttons.indexOf(e.getSource());
             switch (idx) {
             case 0: System.out.println("Gestisci suoni");
             break;
             case 1 : 
             ConfirmBox1.display("Confirm", "Are you sure you want to leave the game?");
-            //ControllerImp.getLog().newGame();
+                        ControllerImp.getLog().newGame();
             break;
             case 2 : options.start(new Stage());
             break;
@@ -80,7 +82,7 @@ public class SideMenu {
      * method for settings action listener to the button on the sideMenu.
      * @param btn button
      */
-    public void menuDecorator(final Button btn) {
+    private void menuDecorator(final Button btn) {
         btn.setOnMouseEntered(e -> { 
             btn.setId("button-listener");
          });

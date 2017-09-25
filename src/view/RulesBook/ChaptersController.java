@@ -8,13 +8,19 @@ import java.util.List;
 import java.util.Map;
 import java.util.ResourceBundle;
 
-import controller.BookControl;
+import controller.RulesBook.BookControl;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 
-public class ChaptersController {
+/**
+ * Class that allows you to move through the chapters of the rule book
+ * 
+ * Author: Linda Farneti.
+ *
+ */
+public class ChaptersController implements ChaptersInterface {
 
     @FXML // ResourceBundle that was given to the FXMLLoader
     private ResourceBundle resources;
@@ -25,7 +31,7 @@ public class ChaptersController {
     private Map<String, Integer> map = new HashMap<>();
 
     @FXML // This method is called by the FXMLLoader when initialization is complete
-    void initialize() {
+    private void initialize() {
         for (int i = 0; i < 15; i++) {
             Button btn = new Button();
             buttons.add(btn);
@@ -75,6 +81,12 @@ public class ChaptersController {
         map.put("6.2", 16);
     }
 
+    /**
+     * Method that uses the name of the chapter to set the page.
+     * 
+     * @param event button pressed
+     * @throws Exception if loading fails
+     */
     @FXML
     public void doSetPage(final ActionEvent event) throws Exception {
         int n;

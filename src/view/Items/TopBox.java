@@ -1,4 +1,4 @@
-package view;
+package view.Items;
 
 import controller.ControllerImp;
 
@@ -8,8 +8,10 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import utilities.Players;
-import utilitiesView.Utilities;
-import utilitiesView.ScreenDimension.ScreenDim;
+import view.Utilities.Utilities;
+import view.BoardLayout;
+import view.Menu.OptionsMenu;
+import view.Utilities.ScreenDimension.ScreenDim;
 
 /**
  * Class that contains the timer labels and the label that shows the actual player.
@@ -44,8 +46,8 @@ public class TopBox {
             }
             //}
             scene = new Scene(topBox, ScreenDim.getWidth(), Utilities.HBOX_HEIGHT);
-            //scene.getStylesheets().addAll(BoardLayout.class.getResource(OptionsMenu.getLog().boardChoice()+"Board.css").toExternalForm());
-            scene.getStylesheets().addAll(this.getClass().getResource("blackBoard.css").toExternalForm());
+            scene.getStylesheets().addAll(BoardLayout.class.getResource(OptionsMenu.getLog().boardChoice()+"Board.css").toExternalForm());
+            //scene.getStylesheets().addAll(this.getClass().getResource("blackBoard.css").toExternalForm());
             return topBox;
             }
      /**
