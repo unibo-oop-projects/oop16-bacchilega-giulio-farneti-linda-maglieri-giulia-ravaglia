@@ -39,7 +39,7 @@ import model.utilities.pawns.*;
  */
 public final class ControllerImp implements Controller{
 
-    private static ControllerImp controller = null;
+    private static ControllerImp controller;
     private static final GameLogic GL = GameLogic.getLog();
     private static final Chessboard CH = Chessboard.getLog();
     private static final Chess VIEW = Chess.getLog();
@@ -94,7 +94,6 @@ public final class ControllerImp implements Controller{
     }
 
     public void threatCheck() {	
-        System.out.println("ivocato threat check");
         seeThreatPawn=activeDeactive(this.seeThreatPawn);	
         absThreat = this.seeThreatPawn ? new ThreatActive() :  new ThreatDisabled();	
     }

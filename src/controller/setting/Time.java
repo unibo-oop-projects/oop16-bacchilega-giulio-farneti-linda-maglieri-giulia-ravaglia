@@ -3,10 +3,7 @@ package controller.setting;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.text.SimpleDateFormat;
-
 import javax.swing.Timer;
-
-import controller.ControllerImp;
 import javafx.application.Platform;
 import utilities.Players;
 import view.Chess;
