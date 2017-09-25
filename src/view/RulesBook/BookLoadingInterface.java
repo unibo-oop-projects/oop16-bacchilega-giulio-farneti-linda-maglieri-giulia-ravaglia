@@ -17,11 +17,6 @@ public interface BookLoadingInterface {
     void start(Stage primaryStage);
 
     /**
-     * Initializes the root layout.
-     */
-    void initRootLayout();
-
-    /**
      * Opens the required chapters.
      * 
      * @param chapterNum to open
