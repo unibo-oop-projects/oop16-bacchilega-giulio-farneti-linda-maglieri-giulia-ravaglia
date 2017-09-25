@@ -8,7 +8,9 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
-import utilitiesView.Utilities;
+import view.Menu.MainMenu;
+import view.Popup.ConfirmBox;
+import view.Utilities.Utilities;
 /**
  * 
  * Author: Giulia Maglieri.

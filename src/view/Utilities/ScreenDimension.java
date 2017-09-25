@@ -1,4 +1,4 @@
-package utilitiesView;
+package view.Utilities;
 import javafx.stage.Screen;
 
 /**

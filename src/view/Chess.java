@@ -24,7 +24,14 @@ import model.utilities.pawns.Pawn;
 import model.utilities.pawns.PawnTypes;
 import utilities.Pair;
 import utilities.Players;
-import utilitiesView.Utilities;
+import view.Items.ChoiceBox;
+import view.Items.TopBox;
+import view.Menu.MainMenu;
+import view.Menu.OptionsMenu;
+import view.Popup.ChessBox;
+import view.Popup.TimeUp;
+import view.Popup.VictoryPanel;
+import view.Utilities.Utilities;
 /**
  * 
  * Author: Giulia Maglieri.

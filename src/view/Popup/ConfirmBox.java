@@ -1,4 +1,4 @@
-package view;
+package view.Popup;
 
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -8,7 +8,8 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
-import utilitiesView.Utilities;
+import view.BoardLayout;
+import view.Utilities.Utilities;
 /**
  * 
  * Author: Giulia Maglieri.

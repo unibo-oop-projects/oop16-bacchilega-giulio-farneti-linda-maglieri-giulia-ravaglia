@@ -4,11 +4,19 @@ import java.util.Set;
 
 import utilities.Pair;
 
+
+/**
+ * this object must be instantiate when in the setting game the threat pawns must be shown
+ * @author Alex
+ *
+ */
 public class ThreatActive extends ThreatPawns{
 
-
-	public void viewThreatPawn(Set<Pair<Integer, Integer>> threatPawns){
-		VIEW.showThreatenedPawns(threatPawns);
-	}
+    /**
+     * update the view to show the threat pawns by the opposite 
+     */
+    public void viewThreatPawn(final Set<Pair<Integer, Integer>> threatPawns){
+        VIEW.showThreatenedPawns(threatPawns);
+    }
 
 }

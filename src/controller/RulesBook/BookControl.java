@@ -1,10 +1,11 @@
-package controller;
+package controller.RulesBook;
 import view.*;
 import view.RulesBook.PageWarning;
 import view.RulesBook.RulesBookLoading;
-public class BookControl implements BookControlInterface {
+
+public final class BookControl implements BookControlInterface {
 	
-	private static BookControl BOOKCONTROLL;
+	private static BookControl bookControl=null;
 	private static final RulesBookLoading RULESBOOK = RulesBookLoading.getLog(); 
 	private static final PageWarning PAGE_NOT_FOUND = PageWarning.getLog();
 	private static final String FIRST_PAGE = "WARNING :\n THIS IS THE FIRST PAGE";
@@ -49,9 +50,9 @@ public class BookControl implements BookControlInterface {
 	
 	
 	public static synchronized BookControl getLog(){
-		if(BOOKCONTROLL==null){
-			BOOKCONTROLL=new BookControl();
+		if(bookControl==null){
+		    bookControl=new BookControl();
 		}
-		return BOOKCONTROLL;
+		return bookControl;
 	}
 }
