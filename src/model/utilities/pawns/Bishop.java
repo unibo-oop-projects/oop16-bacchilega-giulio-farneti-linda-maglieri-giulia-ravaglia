@@ -1,19 +1,20 @@
 package model.utilities.pawns;
 
 import java.util.ArrayList;
+
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
-import model.Movement;
+import model.movement.Movement;
 import utilities.Directions;
 import utilities.Pair;
 import utilities.Players;
 
 /**
- *
+ * @author : Giulio Bacchilega
  */
 public class Bishop extends Pawn {
 private List<Directions> directions = new ArrayList<>(Arrays.asList(Directions.DIAGONAL_1, Directions.DIAGONAL_2));

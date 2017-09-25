@@ -1,4 +1,4 @@
-package model;
+package model.logic;
 
 import java.util.ArrayList;
 
@@ -12,6 +12,8 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import utilities.Castling;
 import utilities.Directions;
+import model.chessboard.Chessboard;
+import model.movement.Movement;
 import model.utilities.pawns.King;
 import utilities.Pair;
 import model.utilities.pawns.Pawn;
@@ -21,7 +23,7 @@ import model.utilities.pawns.Rook;
 
 /**
  * Class that contains the logic of movement of the king, and the all pawn in his horizon.
- * Author: Giulio Bacchilega
+ * @author: Giulio Bacchilega
  */
 public class KingObserver implements Observer {
 

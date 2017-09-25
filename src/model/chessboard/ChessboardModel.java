@@ -1,4 +1,4 @@
-package model;
+package model.chessboard;
 
 import java.util.List;
 
@@ -13,7 +13,7 @@ import utilities.Players;
 import model.utilities.pawns.SimplePawn;
 
 /**
- * 
+ * @author : Giulio Bacchilega
  */
 public interface ChessboardModel {
 

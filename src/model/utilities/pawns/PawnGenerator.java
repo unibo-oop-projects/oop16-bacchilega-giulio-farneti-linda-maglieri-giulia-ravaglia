@@ -7,7 +7,7 @@ import utilities.Pair;
 import utilities.Players;
 
 /**
- * 
+ * @author : Giulio Bacchilega
  */
 public class PawnGenerator implements Generator {
 

@@ -7,7 +7,7 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * 
+ * @author : Giulio Bacchilega
  */
 public enum Directions {
 

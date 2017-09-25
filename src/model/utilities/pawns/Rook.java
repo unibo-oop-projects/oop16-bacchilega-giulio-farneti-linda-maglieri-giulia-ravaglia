@@ -1,20 +1,21 @@
 package model.utilities.pawns;
 
 import java.util.ArrayList;
+
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
-import model.Movement;
+import model.movement.Movement;
 import utilities.Castling;
 import utilities.Directions;
 import utilities.Pair;
 import utilities.Players;
 
 /**
- * Class Rook.
+ * @author : Giulio Bacchilega
  */
 public class Rook extends Pawn {
 
