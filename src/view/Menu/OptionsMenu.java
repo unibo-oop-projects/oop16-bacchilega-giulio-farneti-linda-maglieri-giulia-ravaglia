@@ -3,11 +3,9 @@ package view.Menu;
 import java.util.ArrayList;
 import java.util.List;
 
-import controller.Controller;
 import controller.ControllerImp;
 import javafx.application.Application;
 import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import javafx.geometry.Pos;
 import javafx.stage.Stage;
 import javafx.util.Pair;

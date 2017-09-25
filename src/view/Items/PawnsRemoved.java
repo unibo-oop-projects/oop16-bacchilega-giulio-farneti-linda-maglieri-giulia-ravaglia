@@ -55,11 +55,9 @@ public class PawnsRemoved {
                 for (int i = 0; i < pw.getY(); i++) {
                     ImageView image = new ImageView(new Image(PawnsRemoved.class.getResourceAsStream(path), Utilities.MENU_ICON, Utilities.MENU_ICON, true, true));
                     if (p.equals(Players.playerBlack)) {
-                        System.out.println(path);
                         blackPanel.getChildren().add(image);
                     }
                     else {
-                        System.out.println(path);
                         whitePanel.getChildren().add(image);
                     }
                 }
