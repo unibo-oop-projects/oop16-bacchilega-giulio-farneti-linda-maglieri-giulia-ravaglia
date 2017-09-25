@@ -1,6 +1,7 @@
 package model.utilities.pawns;
 
 import java.util.ArrayList;
+
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -9,14 +10,14 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
-import model.Movement;
+import model.movement.Movement;
 import utilities.Castling;
 import utilities.Directions;
 import utilities.Pair;
 import utilities.Players;
 
 /**
- *
+ * @author : Giulio Bacchilega
  */
 public class King extends Pawn {
 

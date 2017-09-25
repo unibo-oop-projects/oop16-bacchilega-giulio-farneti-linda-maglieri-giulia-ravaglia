@@ -1,17 +1,18 @@
 package model.utilities.pawns;
 
 import java.util.ArrayList;
+
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
-import model.Movement;
+import model.movement.Movement;
 import utilities.Directions;
 import utilities.Pair;
 import utilities.Players;
 /**
- * 
+ * @author : Giulio Bacchilega
  */
 public class Knight extends Pawn {
 
@@ -32,5 +33,5 @@ public class Knight extends Pawn {
     }
 
     @Override
-    public void setAfterCreation() {}
+    public void setAfterCreation() { }
 }

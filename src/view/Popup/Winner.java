@@ -1,6 +1,7 @@
-package view;
+package view.Popup;
 
 import utilities.Players;
+import view.Chess;
 /**
  * 
  * Author : Giulia Maglieri.

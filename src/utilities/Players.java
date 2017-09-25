@@ -1,9 +1,9 @@
 package utilities;
 
-import model.GameLogic;
+import model.logic.GameLogic;
 
 /**
- * 
+ * @author : Giulio Bacchilega
  */
 public enum Players {
 

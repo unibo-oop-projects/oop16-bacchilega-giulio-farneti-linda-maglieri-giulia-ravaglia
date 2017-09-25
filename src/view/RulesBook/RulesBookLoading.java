@@ -33,7 +33,7 @@ public class RulesBookLoading extends Application implements BookLoadingInterfac
     /**
      * Initializes the root layout.
      */
-    public void initRootLayout() {
+    private void initRootLayout() {
         try {
             // Load root layout from fxml file.
             FXMLLoader loader = new FXMLLoader();

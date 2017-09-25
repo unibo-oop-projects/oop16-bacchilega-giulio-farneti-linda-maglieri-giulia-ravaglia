@@ -20,7 +20,7 @@ import javafx.scene.control.Button;
  * Author: Linda Farneti.
  *
  */
-public class ChaptersController {
+public class ChaptersController implements ChaptersInterface {
 
     @FXML // ResourceBundle that was given to the FXMLLoader
     private ResourceBundle resources;
@@ -31,7 +31,7 @@ public class ChaptersController {
     private Map<String, Integer> map = new HashMap<>();
 
     @FXML // This method is called by the FXMLLoader when initialization is complete
-    void initialize() {
+    private void initialize() {
         for (int i = 0; i < 15; i++) {
             Button btn = new Button();
             buttons.add(btn);

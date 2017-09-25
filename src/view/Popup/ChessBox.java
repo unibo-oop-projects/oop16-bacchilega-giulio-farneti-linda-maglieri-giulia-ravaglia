@@ -1,4 +1,4 @@
-package view;
+package view.Popup;
 import javafx.animation.PauseTransition;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -12,7 +12,7 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import javafx.util.Duration;
-import utilitiesView.Utilities;
+import view.Utilities.Utilities;
 /**
  * 
  * Author : Giulia Maglieri.

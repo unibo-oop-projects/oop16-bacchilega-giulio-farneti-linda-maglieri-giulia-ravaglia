@@ -1,4 +1,4 @@
-package view;
+package view.Menu;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -11,7 +11,9 @@ import javafx.event.EventHandler;
 import javafx.geometry.Pos;
 import javafx.stage.Stage;
 import javafx.util.Pair;
-import utilitiesView.Utilities;
+import view.BoardLayout;
+import view.Chess;
+import view.Utilities.Utilities;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
@@ -28,7 +30,7 @@ import javafx.scene.text.Text;
  * Author: Linda Farneti.
  *
  */
-public class OptionsMenu extends Application {
+public class OptionsMenu extends Application implements MenuInterface {
 
     private Stage stage;
     private Scene scene;
@@ -41,15 +43,11 @@ public class OptionsMenu extends Application {
     private List<Label> labelList = new ArrayList<>();
     private List<CheckBox> checkBoxes = new ArrayList<>();
 
-    private RadioButton standardChoice = new RadioButton();
-    private RadioButton shadowChoice = new RadioButton();
     private RadioButton brownChoice = new RadioButton();
     private RadioButton blueChoice = new RadioButton();
-
     private ImageView brownBoard = new ImageView();
     private ImageView blueBoard = new ImageView();
-    private ImageView pawnsShadow = new ImageView();
-    private ImageView pawnsStandard = new ImageView();
+    private List<Pair<ImageView, RadioButton>> pawnStyle;
 
     private Button home = new Button();
 
@@ -112,16 +110,28 @@ public class OptionsMenu extends Application {
         }
 
         final ToggleGroup pawnsGroup = new ToggleGroup();
-        pawnsStandard = new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Pawns/Standard/b_Knight.png"), Utilities.HBOX_HEIGHT, Utilities.HBOX_HEIGHT, true, true));
-        gridPawns.add(pawnsStandard, 0, 0);
-        pawnsShadow = new ImageView(new Image(OptionsMenu.class.getResourceAsStream("/Pawns/Shadow/b_Knight.png"), Utilities.HBOX_HEIGHT, Utilities.HBOX_HEIGHT, true, true));
-        gridPawns.add(pawnsShadow, 1, 0);
-        standardChoice = new RadioButton();
-        gridPawns.add(standardChoice, 0, 1);
-        standardChoice.setToggleGroup(pawnsGroup);
-        standardChoice.setSelected(true);
-        gridPawns.add(shadowChoice, 1, 1);
-        shadowChoice.setToggleGroup(pawnsGroup);
+        pawnStyle = new ArrayList<>();
+        for (int i = 0; i < 2; i++) {
+            String s = "";
+            ImageView image;
+            RadioButton choice = new RadioButton();
+            switch(i) {
+                case 0: 
+                    s = "/Pawns/Standard/b_Knight.png";
+                    break;
+                case 1:
+                    s = "/Pawns/Shadow/b_Knight.png";
+                    break;
+                default:
+             }
+            image = new ImageView(new Image(OptionsMenu.class.getResourceAsStream(s), Utilities.HBOX_HEIGHT, Utilities.HBOX_HEIGHT, true, true));
+            gridPawns.add(image, i, 0);
+            gridPawns.add(choice, i, 1);
+            choice.setToggleGroup(pawnsGroup);
+            pawnStyle.add(new Pair<>(image, choice));
+        }
+
+        pawnStyle.get(0).getValue().setSelected(true);
 
         final ToggleGroup boardsGroup = new ToggleGroup();
         gridBoards.setVgap(3);
@@ -153,7 +163,7 @@ public class OptionsMenu extends Application {
      * 
      * @param e event
      */
-    public void actionPerformed(final ActionEvent e) {
+    private void actionPerformed(final ActionEvent e) {
         for (int i = 0; i < 4; i++) {
             if (checkBoxes.get(i).isSelected()) {
                 switch(i) {
@@ -197,7 +207,7 @@ public class OptionsMenu extends Application {
      * @return string
      */
     public String pawnsChoice() {
-        if (standardChoice.isSelected()) {
+        if (pawnStyle.get(0).getValue().isSelected()) {
             return "Standard";
         }
         return "Shadow";
@@ -213,5 +223,14 @@ public class OptionsMenu extends Application {
             return "brown";
         }
         return "black";
+    }
+
+    /**
+     * Method that return the primaryStage.
+     * 
+     * @return stage
+     */
+    public Stage getPrimaryStage() {
+        return this.stage;
     }
 }

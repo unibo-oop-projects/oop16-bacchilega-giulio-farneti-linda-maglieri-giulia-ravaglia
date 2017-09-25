@@ -1,4 +1,4 @@
-package model;
+package model.memento;
 
 import java.util.List;
 

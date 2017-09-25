@@ -1,4 +1,7 @@
-package view;
+package view.Menu;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import controller.ControllerImp;
 import javafx.application.Application;
@@ -7,7 +10,7 @@ import javafx.geometry.Pos;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
-import utilitiesView.Utilities;
+import view.Utilities.Utilities;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
@@ -22,22 +25,16 @@ import javafx.scene.text.Text;
  * Author: Linda Farneti
  *
  */
-public class OptionsGame extends Application {
+public class OptionsGame extends Application implements MenuInterface {
 
     private Stage stage;
     private GridPane gridBase;
     private GridPane gridOptions;
     private Text scenetitle;
-    private Label lMoves;
-    private Label lThreat;
-    private Label lSounds;
-    private CheckBox cbMoves;
-    private CheckBox cbThreat;
-    private CheckBox cbSounds;
     private Button home;
 
-    //private List<Label> labelList = new ArrayList<>();
-    //private List<CheckBox> checkBoxes = new ArrayList<>();
+    private List<Label> labelList;
+    private List<CheckBox> checkBoxes;
 
 
     @Override
@@ -66,25 +63,10 @@ public class OptionsGame extends Application {
         gridOptions.setHgap(3);
         gridOptions.setVgap(2);
 
-        lMoves = new Label("Possible moves: ");
-        gridOptions.add(lMoves, 0, 1);
-        cbMoves = new CheckBox();
-        cbMoves.setSelected(ControllerImp.getLog().getMoves());
-        gridOptions.add(cbMoves, 1, 1);
 
-        lThreat = new Label("Threatened pawns: ");
-        gridOptions.add(lThreat, 0, 2);
-        cbThreat = new CheckBox();
-        cbThreat.setSelected(ControllerImp.getLog().getThreat());
-        gridOptions.add(cbThreat, 1, 2);
-
-        lSounds = new Label("Sounds: ");
-        gridOptions.add(lSounds, 0, 3);
-        cbSounds = new CheckBox();
-        cbSounds.setSelected(ControllerImp.getLog().getSound());
-        gridOptions.add(cbSounds, 1, 3);
-
-        /*for (int i = 0; i < 3; i++) {
+        labelList = new ArrayList<>();
+        checkBoxes = new ArrayList<>();
+        for (int i = 0; i < 3; i++) {
             Label label = new Label();
             labelList.add(label);
             CheckBox checkB = new CheckBox();
@@ -107,7 +89,8 @@ public class OptionsGame extends Application {
             }
             gridOptions.add(label, 0, i + 1);
             gridOptions.add(checkB, 1, i + 1);
-        }*/
+        }
+
 
 
         home = new Button("Back to the game");
@@ -128,38 +111,18 @@ public class OptionsGame extends Application {
      * 
      * @param e event
      */
-    public void actionPerformed(final ActionEvent e) {
-       /* for (int i = 0; i < 3; i++) {
-            switch(i) {
-            case 0: 
-                if ((checkBoxes.get(i).isSelected() && !ControllerImp.getLog().getMoves()) || (!checkBoxes.get(i).isSelected() && ControllerImp.getLog().getMoves())) {
-                    ControllerImp.getLog().movesCheck();
-                }
-                break;
-            case 1:
-                if ((checkBoxes.get(i).isSelected() && !ControllerImp.getLog().getThreat()) || (!checkBoxes.get(i).isSelected() && ControllerImp.getLog().getThreat())) {
-                    ControllerImp.getLog().threatCheck();
-                }
-                break;
-            case 2:
-                if ((checkBoxes.get(i).isSelected() && !ControllerImp.getLog().getSound()) || (!checkBoxes.get(i).isSelected() && ControllerImp.getLog().getSound())) {
-                    ControllerImp.getLog().soundsCheck();
-                }
-                break;
-            default:
-            }
-            stage.close();
+     private void actionPerformed(final ActionEvent e) {
+        if ((checkBoxes.get(0).isSelected() && !ControllerImp.getLog().getMoves()) || (!checkBoxes.get(0).isSelected() && ControllerImp.getLog().getMoves())) {
+                System.out.println("Moves selezionato");
+                ControllerImp.getLog().movesCheck();
         }
-
-    */
-        if ((cbMoves.isSelected() && !ControllerImp.getLog().getMoves()) || (!cbMoves.isSelected() && ControllerImp.getLog().getMoves())) {
-            ControllerImp.getLog().movesCheck();
+        if ((checkBoxes.get(1).isSelected() && !ControllerImp.getLog().getThreat()) || (!checkBoxes.get(1).isSelected() && ControllerImp.getLog().getThreat())) {
+                System.out.println("Threat selezionato");
+                ControllerImp.getLog().threatCheck();
         }
-        if ((cbThreat.isSelected() && !ControllerImp.getLog().getThreat()) || (!cbThreat.isSelected() && ControllerImp.getLog().getThreat())) {
-            ControllerImp.getLog().threatCheck();
-        }
-        if ((cbSounds.isSelected() && !ControllerImp.getLog().getSound()) || (!cbSounds.isSelected() && ControllerImp.getLog().getSound())) {
-            ControllerImp.getLog().soundsCheck();
+        if ((checkBoxes.get(2).isSelected() && !ControllerImp.getLog().getSound()) || (!checkBoxes.get(2).isSelected() && ControllerImp.getLog().getSound())) {
+                System.out.println("Sound selezionato");
+                ControllerImp.getLog().soundsCheck();
         }
         stage.close();
     }

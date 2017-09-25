@@ -1,10 +1,10 @@
-package view;
+package view.Menu;
 
 import javafx.application.Application;
 import javafx.event.ActionEvent;
 import javafx.geometry.Pos;
 import javafx.stage.Stage;
-import utilitiesView.Utilities;
+import view.Utilities.Utilities;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
@@ -23,7 +23,7 @@ import controller.ControllerImp;
  * Author: Linda Farneti.
  *
  */
-public class MainMenu extends Application {
+public class MainMenu extends Application implements MenuInterface {
 
     private Stage stage;
     private List<Button> buttons;
@@ -104,7 +104,7 @@ public class MainMenu extends Application {
      * 
      * @param e event
      */
-    public void actionPerformed(final ActionEvent e) {
+    private void actionPerformed(final ActionEvent e) {
         int idx = buttons.indexOf(e.getSource());
         switch(idx) {
             case 0: 
@@ -133,6 +133,5 @@ public class MainMenu extends Application {
      */
     public Stage getPrimaryStage() {
         return this.stage;
-       // return this.getPrimaryStage();
     }
 }
