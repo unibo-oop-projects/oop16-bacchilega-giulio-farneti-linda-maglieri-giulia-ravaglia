@@ -1,4 +1,4 @@
-package controller;
+package controller.RulesBook;
 import view.*;
 import view.RulesBook.PageWarning;
 import view.RulesBook.RulesBookLoading;

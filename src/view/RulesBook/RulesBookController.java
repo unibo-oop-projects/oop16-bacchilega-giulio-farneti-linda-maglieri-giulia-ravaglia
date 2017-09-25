@@ -3,7 +3,7 @@ package view.RulesBook;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-import controller.BookControl;
+import controller.RulesBook.BookControl;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;

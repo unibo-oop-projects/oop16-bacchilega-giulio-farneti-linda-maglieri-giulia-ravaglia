@@ -1,4 +1,4 @@
-package controller;
+package controller.RulesBook;
 
 /**
  * interface for the Rules Book controller
