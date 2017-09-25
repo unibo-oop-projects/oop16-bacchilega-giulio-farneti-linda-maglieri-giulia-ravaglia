@@ -8,7 +8,7 @@ import utilitiesView.ScreenDimension.ScreenDim;
  * Author: Giulia Maglieri.
  *
  */
-public class BoardLayout {
+public class BoardLayout implements BoardInterface {
         private Stage stage;
         private Scene scene;
         private SideMenu verticalBox;
