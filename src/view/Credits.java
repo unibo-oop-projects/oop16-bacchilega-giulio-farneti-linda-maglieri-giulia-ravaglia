@@ -20,7 +20,7 @@ import javafx.scene.text.Text;
  * Author: Linda Farneti.
  *
  */
-public class Credits extends Application {
+public class Credits extends Application implements MenuInterface {
 
     private Stage stage;
     private Scene scene;
@@ -73,7 +73,7 @@ public class Credits extends Application {
      * 
      * @param e event
      */
-    public void actionPerformed(final ActionEvent e) {
+    private void actionPerformed(final ActionEvent e) {
         MainMenu mainMenuInterface = new MainMenu();
         mainMenuInterface.start(stage);
     }
