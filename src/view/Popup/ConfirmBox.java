@@ -55,7 +55,7 @@ public final class ConfirmBox {
              window.close();
          });
          window.setScene(scene);
-         scene.getStylesheets().addAll(ConfirmBox.class.getResource("confirm.css").toExternalForm());
+         scene.getStylesheets().addAll(ConfirmBox.class.getResource("/view/confirm.css").toExternalForm());
          window.initModality(Modality.APPLICATION_MODAL);
          window.initStyle(StageStyle.UNDECORATED);
          window.showAndWait();

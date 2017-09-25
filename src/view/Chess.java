@@ -72,9 +72,9 @@ public class Chess implements ChessInterface  {
                 for (int row = 0; row < Utilities.NUMBER_OF_TILE; row++) {
                     Button b = new Button();
                     if ((row + column) % 2 == 0) {
-                        b.setId("light-chess-button");
-                    } else {
                         b.setId("dark-chess-button");
+                    } else {
+                        b.setId("light-chess-button");
                     }
                     Pair<Integer, Integer> p = new Pair<Integer, Integer>(row, column);
                     button.put(b, p);
@@ -158,7 +158,6 @@ public class Chess implements ChessInterface  {
                          * @param s String
                          */
                         public void setPawnsStyle(final String s) {
-                            System.out.println(s);
                             this.style = s;
                         }
                         /**
@@ -179,7 +178,6 @@ public class Chess implements ChessInterface  {
                           */
                          private ImageView getGraphic(final Players p, final PawnTypes type) {
                              String v = "/Pawns/" + this.getPawnStyle() + "/";
-                             System.out.println(v);
                              String s = p.equals(Players.playerWhite) ? "w_" + type + ".png" : "b_" + type + ".png"; 
                              v = v.concat(s);
                              ImageView iv = new ImageView(new Image(Chess.class.getResource(v).toExternalForm()));
@@ -247,7 +245,6 @@ public class Chess implements ChessInterface  {
                            public void timeIsUp(final Players p) {
                                TimeUp.show();
                                BoardLayout.getLog().getStage().close();
-                               main.start(new Stage());
                            }
                            /**
                             * method that shows the actual player.

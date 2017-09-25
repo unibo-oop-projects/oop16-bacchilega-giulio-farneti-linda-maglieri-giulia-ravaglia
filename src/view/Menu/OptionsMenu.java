@@ -222,7 +222,7 @@ public class OptionsMenu extends Application implements MenuInterface {
         if (brownChoice.isSelected()) {
             return "brown";
         }
-        return "black";
+        return "blue";
     }
 
     /**
