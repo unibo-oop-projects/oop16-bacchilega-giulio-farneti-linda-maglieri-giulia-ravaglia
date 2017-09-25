@@ -1,6 +1,7 @@
 package view;
 import java.util.HashMap;
 
+
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -19,7 +20,7 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
-import model.Chessboard;
+import model.chessboard.Chessboard;
 import model.utilities.pawns.Pawn;
 import model.utilities.pawns.PawnTypes;
 import utilities.Pair;
