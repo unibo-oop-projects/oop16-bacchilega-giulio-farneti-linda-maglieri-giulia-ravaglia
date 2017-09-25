@@ -1,6 +1,6 @@
-package utilitiesView;
+package view.Utilities;
 
-import utilitiesView.ScreenDimension.ScreenDim;
+import view.Utilities.ScreenDimension.ScreenDim;
 
 /**
  * 

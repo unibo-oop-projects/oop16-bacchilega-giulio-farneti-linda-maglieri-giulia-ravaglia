@@ -30,7 +30,7 @@ import utilities.Pair;
 import utilities.Players;
 import view.BoardLayout;
 import view.Chess;
-import view.PawnsRemoved;
+import view.Items.PawnsRemoved;
 import model.utilities.pawns.*;
 /**
  * 

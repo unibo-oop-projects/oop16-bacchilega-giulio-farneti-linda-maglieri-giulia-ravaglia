@@ -2,8 +2,8 @@ package controller;
 
 import com.sun.javafx.application.LauncherImpl;
 
-import view.MainMenu;
 import view.SplashScreenLoader;
+import view.Menu.MainMenu;
 
 /**
  * launch the Application

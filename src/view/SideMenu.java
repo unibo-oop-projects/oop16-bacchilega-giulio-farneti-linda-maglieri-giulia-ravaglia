@@ -11,9 +11,11 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import utilitiesView.Utilities;
-import utilitiesView.ScreenDimension.ScreenDim;
+import view.Menu.OptionsGame;
+import view.Popup.ConfirmBox;
 import view.RulesBook.RulesBookLoading;
+import view.Utilities.Utilities;
+import view.Utilities.ScreenDimension.ScreenDim;
 /**
  * 
  * Author: Giulia Maglieri.

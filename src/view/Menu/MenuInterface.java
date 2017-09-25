@@ -1,4 +1,4 @@
-package view;
+package view.Menu;
 
 import javafx.stage.Stage;
 

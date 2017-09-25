@@ -1,4 +1,4 @@
-package view;
+package view.Menu;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -11,7 +11,9 @@ import javafx.event.EventHandler;
 import javafx.geometry.Pos;
 import javafx.stage.Stage;
 import javafx.util.Pair;
-import utilitiesView.Utilities;
+import view.BoardLayout;
+import view.Chess;
+import view.Utilities.Utilities;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;

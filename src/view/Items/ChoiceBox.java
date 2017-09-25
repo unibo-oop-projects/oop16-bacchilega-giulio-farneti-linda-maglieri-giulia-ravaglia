@@ -1,4 +1,4 @@
-package view;
+package view.Items;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -16,7 +16,8 @@ import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import model.utilities.pawns.PawnTypes;
 import utilities.Players;
-import utilitiesView.Utilities;
+import view.Chess;
+import view.Utilities.Utilities;
 /**
  * 
  * Author: Giulia Maglieri.

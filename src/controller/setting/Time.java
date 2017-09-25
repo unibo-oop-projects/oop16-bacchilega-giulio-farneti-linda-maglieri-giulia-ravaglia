@@ -10,7 +10,7 @@ import controller.ControllerImp;
 import javafx.application.Platform;
 import utilities.Players;
 import view.Chess;
-import view.TopBox;
+import view.Items.TopBox;
 
 /**
  * Abstract class that implement 2 timer

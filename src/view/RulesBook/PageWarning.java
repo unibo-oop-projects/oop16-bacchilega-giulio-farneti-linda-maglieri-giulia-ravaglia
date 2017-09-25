@@ -8,7 +8,7 @@ import javafx.scene.layout.GridPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
-import utilitiesView.Utilities;
+import view.Utilities.Utilities;
 
 /**
  * Class that implements an advertisement pop-up when the page is the first or the last
