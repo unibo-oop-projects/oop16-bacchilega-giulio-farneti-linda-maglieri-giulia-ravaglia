@@ -1,4 +1,4 @@
-package model;
+package model.logic;
 
 import java.util.Map;
 
@@ -12,6 +12,7 @@ import model.utilities.pawns.Pawn;
 
 /**
  * King's observer interface.
+ * @author : Giulio Bacchilega.
  */
 public interface Observer {
 

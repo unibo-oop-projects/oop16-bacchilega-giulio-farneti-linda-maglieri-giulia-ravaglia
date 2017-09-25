@@ -87,7 +87,7 @@ public final class Utilities {
     /**
      * number of buttons in the side menu.
      */
-    public static final double BUTTONS = 6;
+    public static final double BUTTONS = 4;
     /**
      * space between hbox's element of the ChessBox panel.
      */
@@ -120,5 +120,21 @@ public final class Utilities {
      * size of the icons in the options menu.
      */
     public static final double MENU_ICON = 40;
+    /**
+     * numbers of chapters of the rulesBook.
+     */
+    public static final double CHAPTERS_TOT = 15;
+    /**
+     * index of the chapter.
+     */
+    public static final double IDX_CHAPTERS = 6;
+    /**
+     * index sub-chapters chap two.
+     */
+    public static final double IDX_CHAPTWO = 6;
+    /**
+     * index sub-chapters chap three.
+     */
+    public static final double IDX_CHAPTHREE = 2;
     private Utilities() { }
 }

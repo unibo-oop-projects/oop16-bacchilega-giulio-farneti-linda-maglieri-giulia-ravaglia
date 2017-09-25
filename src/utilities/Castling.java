@@ -8,6 +8,7 @@ import java.util.Set;
 
 /**
  * Enumeration that contains all type of castlings.
+ * @author : Giulio Bacchilega
  */
 public enum Castling {
 

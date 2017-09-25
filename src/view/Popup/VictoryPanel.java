@@ -38,7 +38,7 @@ public final class VictoryPanel {
             Label label2 = new Label();
             Label label3 = new Label("Won");
             Reflection reflection = new Reflection();
-            Image gifVictory = new Image("image/tromba.gif");
+            Image gifVictory = new Image("/image/tromba.gif");
             ImageView ivGif = new ImageView(gifVictory);
             reflection.setFraction(Utilities.REFRACTION);
             scene = new Scene(s, Utilities.POPUP_WIDTH, Utilities.POPUP_HEIGHT);
@@ -53,7 +53,7 @@ public final class VictoryPanel {
             vbox.getChildren().addAll(hbox, ivGif);
             vbox.setAlignment(Pos.CENTER);
             s.getChildren().addAll(vbox);
-            scene.getStylesheets().addAll(VictoryPanel.class.getResource("victory.css").toExternalForm());
+            scene.getStylesheets().addAll(VictoryPanel.class.getResource("/view/victory.css").toExternalForm());
             PauseTransition pause = new PauseTransition(Duration.millis(Utilities.DURATION));
             pause.setOnFinished(e -> { 
                 stage.hide(); 

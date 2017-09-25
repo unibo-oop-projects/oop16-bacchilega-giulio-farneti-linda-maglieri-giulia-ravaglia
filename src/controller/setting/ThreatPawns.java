@@ -9,7 +9,7 @@ import view.Chess;
  * abstract class for the possibility to show the threatened pawns . it will be extended by 2 classes
  * that will implement in 2 different way in fuction of the game setting.
  * 
- * @author Alex
+ * @author Alex Ravaglia
  *
  */
 public abstract class ThreatPawns {

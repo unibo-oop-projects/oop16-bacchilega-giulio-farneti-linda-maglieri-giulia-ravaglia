@@ -1,4 +1,4 @@
-package model;
+package model.logic;
 
 import java.util.Map;
 
@@ -16,7 +16,7 @@ import model.utilities.pawns.Rook;
 
 /**
  * Interface Logic.
- * Author: Giulio Bacchilega
+ * @author: Giulio Bacchilega
  */
 public interface Logic {
 

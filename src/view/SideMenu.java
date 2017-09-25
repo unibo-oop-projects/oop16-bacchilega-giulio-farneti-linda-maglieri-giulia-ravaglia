@@ -16,6 +16,7 @@ import view.Popup.ConfirmBox;
 import view.RulesBook.RulesBookLoading;
 import view.Utilities.Utilities;
 import view.Utilities.ScreenDimension.ScreenDim;
+import view.Popup.*;
 /**
  * 
  * Author: Giulia Maglieri.
@@ -50,7 +51,7 @@ public class SideMenu {
             }
                 sideMenu.setAlignment(Pos.CENTER);
                 scene = new Scene(sideMenu, Utilities.VBOX_WIDTH, ScreenDim.getHeight());
-                scene.getStylesheets().addAll(this.getClass().getResource("blackBoard.css").toExternalForm());
+                scene.getStylesheets().addAll(this.getClass().getResource("blueBoard.css").toExternalForm());
                 return sideMenu;
     }
     /**
@@ -60,19 +61,13 @@ public class SideMenu {
     private void actionPerformed(final ActionEvent e) {
         int idx = buttons.indexOf(e.getSource());
             switch (idx) {
-            case 0: System.out.println("Gestisci suoni");
+            case 0 : options.start(new Stage());
             break;
-            case 1 : 
-            ConfirmBox1.display("Confirm", "Are you sure you want to leave the game?");
-                        ControllerImp.getLog().newGame();
+            case 1 :  RulesBookLoading.getLog().start(new Stage());
             break;
-            case 2 : options.start(new Stage());
+            case 2 : ControllerImp.getLog().undoMove();
             break;
-            case 3 :  RulesBookLoading.getLog().start(new Stage());
-            break;
-            case 4 : ControllerImp.getLog().undoMove();
-            break;
-            case 5 : 
+            case 3 : 
                     ConfirmBox.display("Confirm", "Are you sure you want to close the application?");
             break;
             default : break;

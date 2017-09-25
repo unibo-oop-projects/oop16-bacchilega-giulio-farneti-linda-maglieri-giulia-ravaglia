@@ -10,6 +10,7 @@ import model.utilities.pawns.PawnTypes;
 
 /**
  * Class StartingCoordinate.
+ * @author : Giulio Bacchilega
  */
 public final class StartingCoordinate {
 

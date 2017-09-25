@@ -9,7 +9,7 @@ import java.util.Set;
 
 import org.junit.Test;
 
-import model.GameLogic;
+import model.logic.GameLogic;
 import utilities.Pair;
 import utilities.Players;
 

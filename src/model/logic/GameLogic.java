@@ -1,4 +1,4 @@
-package model;
+package model.logic;
 
 import java.util.HashMap;
 
@@ -10,6 +10,8 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import utilities.Castling;
+import model.chessboard.Chessboard;
+import model.memento.MementoImpl;
 import model.utilities.pawns.King;
 import utilities.Pair;
 import model.utilities.pawns.Pawn;
@@ -20,7 +22,7 @@ import model.utilities.pawns.SimplePawn;
 
 /**
  * GameLogic class.
- * Author: Giulio Bacchilega
+ * @author: Giulio Bacchilega
  */
 public final class GameLogic implements Logic {
 

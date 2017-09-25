@@ -44,7 +44,7 @@ public final class TimeUp {
             hbox1.getChildren().addAll(lab2, lab3, lab4);
             vbox.getChildren().addAll(iv, lab1, hbox1);
             s.getChildren().addAll(vbox);
-            scene.getStylesheets().addAll(TimeUp.class.getResource("victory.css").toExternalForm());
+            scene.getStylesheets().addAll(TimeUp.class.getResource("/view/victory.css").toExternalForm());
             PauseTransition pause = new PauseTransition(Duration.millis(Utilities.DURATION1));
             pause.setOnFinished(e -> { 
                 stage.hide(); 

@@ -1,4 +1,4 @@
-package model;
+package model.chessboard;
 
 
 
@@ -13,6 +13,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import utilities.Pair;
+import model.logic.GameLogic;
 import model.utilities.pawns.Generator;
 import model.utilities.pawns.Pawn;
 import model.utilities.pawns.PawnGenerator;

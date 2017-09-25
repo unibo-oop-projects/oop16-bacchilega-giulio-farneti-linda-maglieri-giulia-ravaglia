@@ -2,6 +2,7 @@ package view.Items;
 
 import controller.ControllerImp;
 
+
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Scene;
@@ -9,9 +10,9 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import utilities.Players;
 import view.Utilities.Utilities;
-import view.BoardLayout;
 import view.Menu.OptionsMenu;
 import view.Utilities.ScreenDimension.ScreenDim;
+import view.*;
 
 /**
  * Class that contains the timer labels and the label that shows the actual player.
@@ -42,12 +43,12 @@ public class TopBox {
             topBox.getChildren().addAll(turn);
             if (ControllerImp.getLog().getTime()) {
                 topBox.getChildren().addAll(labelWhite, labelBlack);
-                System.out.println("stampa");
-            }
+              }
             //}
             scene = new Scene(topBox, ScreenDim.getWidth(), Utilities.HBOX_HEIGHT);
-            scene.getStylesheets().addAll(BoardLayout.class.getResource(OptionsMenu.getLog().boardChoice()+"Board.css").toExternalForm());
-            //scene.getStylesheets().addAll(this.getClass().getResource("blackBoard.css").toExternalForm());
+      scene.getStylesheets().addAll(TopBox.class.getResource("/view/"+OptionsMenu.getLog().boardChoice()+"Board.css").toExternalForm());
+            //scene.getStylesheets().addAll(this.getClass().getResource("blueBoard.css").toExternalForm());
+
             return topBox;
             }
      /**

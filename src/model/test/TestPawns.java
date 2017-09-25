@@ -1,18 +1,17 @@
 package model.test;
 
-import static org.junit.Assert.assertFalse;
+
 import static org.junit.Assert.assertTrue;
 
 import java.util.Arrays;
 
 import org.junit.Test;
 
-import model.Chessboard;
-import model.GameLogic;
+import model.chessboard.Chessboard;
+import model.logic.GameLogic;
 import model.utilities.pawns.King;
 import model.utilities.pawns.Pawn;
 import model.utilities.pawns.PawnTypes;
-import model.utilities.pawns.Queen;
 import model.utilities.pawns.SimplePawn;
 import utilities.Pair;
 import utilities.Players;

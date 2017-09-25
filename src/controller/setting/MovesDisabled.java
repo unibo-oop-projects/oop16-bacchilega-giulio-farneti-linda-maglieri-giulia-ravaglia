@@ -5,7 +5,7 @@ import utilities.Pair;
 
 /**
  * this object must be instantiate when in the setting game the possible moves must not be shown
- * @author Alex
+ * @author Alex Ravaglia
  *
  */
 public class MovesDisabled extends PossibleMoves{
