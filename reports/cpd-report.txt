@@ -1,0 +1,126 @@
+Found a 14 line (101 tokens) duplication in the following files: 
+Starting at line 27 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bacchilega-giulio-farneti-linda-maglieri-giulia-ravaglia/src/model/utilities/pawns/Bishop.java
+Starting at line 29 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bacchilega-giulio-farneti-linda-maglieri-giulia-ravaglia/src/model/utilities/pawns/Queen.java
+
+    public Bishop(final PawnTypes type, final Players p, final Pair<Integer, Integer> actualPosition) {
+        super(type, p, actualPosition);
+    }
+
+    @Override
+    public Set<Pair<Integer, Integer>> getPossibleMoves() {
+        Set<Pair<Integer, Integer>> moves = new HashSet<>();
+        moves.addAll(Movement.getLog().getMoves(directions, Optional.empty(), this.getActualPosition()));
+        return moves;
+    }
+
+    @Override
+    public void setAfterCreation() { }
+}
+=====================================================================
+Found a 14 line (70 tokens) duplication in the following files: 
+Starting at line 222 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bacchilega-giulio-farneti-linda-maglieri-giulia-ravaglia/src/controller/ControllerImp.java
+Starting at line 325 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bacchilega-giulio-farneti-linda-maglieri-giulia-ravaglia/src/controller/ControllerImp.java
+
+            }
+
+        }
+        eatenPawn.get(Players.playerWhite).removeAll(eatenPawn.get(Players.playerWhite));
+        eatenPawn.get(Players.playerBlack).removeAll(eatenPawn.get(Players.playerBlack));
+        eatenPawn.get(Players.playerWhite).addAll(setp1);
+        eatenPawn.get(Players.playerBlack).addAll(setp2);
+    }
+    
+    /**
+     * check if a simple pawn is arrived in the limit of the chessboard
+     * @return true if a simple pawn is in the limit, false otherwise
+     */
+    private boolean isPawnOnLimit(){
+=====================================================================
+Found a 9 line (65 tokens) duplication in the following files: 
+Starting at line 28 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bacchilega-giulio-farneti-linda-maglieri-giulia-ravaglia/src/model/utilities/pawns/Bishop.java
+Starting at line 30 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bacchilega-giulio-farneti-linda-maglieri-giulia-ravaglia/src/model/utilities/pawns/Queen.java
+Starting at line 40 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bacchilega-giulio-farneti-linda-maglieri-giulia-ravaglia/src/model/utilities/pawns/Rook.java
+
+        super(type, p, actualPosition);
+    }
+
+    @Override
+    public Set<Pair<Integer, Integer>> getPossibleMoves() {
+        Set<Pair<Integer, Integer>> moves = new HashSet<>();
+        moves.addAll(Movement.getLog().getMoves(directions, Optional.empty(), this.getActualPosition()));
+        return moves;
+    }
+=====================================================================
+Found a 3 line (64 tokens) duplication in the following files: 
+Starting at line 199 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bacchilega-giulio-farneti-linda-maglieri-giulia-ravaglia/src/controller/ControllerImp.java
+Starting at line 302 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bacchilega-giulio-farneti-linda-maglieri-giulia-ravaglia/src/controller/ControllerImp.java
+
+        final Set<Pair<Pawn,Integer>> setp1 = new HashSet<>(eatenPawn.get(Players.playerWhite));
+        final Set<Pair<Pawn,Integer>> setp2 = new HashSet<>(eatenPawn.get(Players.playerBlack));
+        if(GL.getActualPlayer().equals(Players.playerWhite)){
+=====================================================================
+Found a 7 line (61 tokens) duplication in the following files: 
+Starting at line 27 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bacchilega-giulio-farneti-linda-maglieri-giulia-ravaglia/src/model/utilities/pawns/Bishop.java
+Starting at line 29 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bacchilega-giulio-farneti-linda-maglieri-giulia-ravaglia/src/model/utilities/pawns/Queen.java
+Starting at line 34 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bacchilega-giulio-farneti-linda-maglieri-giulia-ravaglia/src/model/utilities/pawns/SimplePawn.java
+
+    public Bishop(final PawnTypes type, final Players p, final Pair<Integer, Integer> actualPosition) {
+        super(type, p, actualPosition);
+    }
+
+    @Override
+    public Set<Pair<Integer, Integer>> getPossibleMoves() {
+        Set<Pair<Integer, Integer>> moves = new HashSet<>();
+=====================================================================
+Found a 7 line (56 tokens) duplication in the following files: 
+Starting at line 38 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bacchilega-giulio-farneti-linda-maglieri-giulia-ravaglia/src/model/utilities/pawns/King.java
+Starting at line 40 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bacchilega-giulio-farneti-linda-maglieri-giulia-ravaglia/src/model/utilities/pawns/Rook.java
+
+        this.castlingReference = Castling.getCastlingReference(this.getPlayer());
+    }
+
+    @Override
+    public Set<Pair<Integer, Integer>> getPossibleMoves() {
+        Set<Pair<Integer, Integer>> moves = new HashSet<>();
+        moves.addAll(Movement.getLog().getMoves(directions, Optional.of(1), this.getActualPosition()));
+=====================================================================
+Found a 7 line (51 tokens) duplication in the following files: 
+Starting at line 28 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bacchilega-giulio-farneti-linda-maglieri-giulia-ravaglia/src/model/utilities/pawns/Bishop.java
+Starting at line 38 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bacchilega-giulio-farneti-linda-maglieri-giulia-ravaglia/src/model/utilities/pawns/King.java
+Starting at line 30 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bacchilega-giulio-farneti-linda-maglieri-giulia-ravaglia/src/model/utilities/pawns/Queen.java
+
+        super(type, p, actualPosition);
+    }
+
+    @Override
+    public Set<Pair<Integer, Integer>> getPossibleMoves() {
+        Set<Pair<Integer, Integer>> moves = new HashSet<>();
+        moves.addAll(Movement.getLog().getMoves(directions, Optional.empty(), this.getActualPosition()));
+=====================================================================
+Found a 6 line (50 tokens) duplication in the following files: 
+Starting at line 66 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bacchilega-giulio-farneti-linda-maglieri-giulia-ravaglia/src/controller/ControllerImp.java
+Starting at line 409 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bacchilega-giulio-farneti-linda-maglieri-giulia-ravaglia/src/controller/ControllerImp.java
+
+        GL.setKingObservers();		
+        this.eatenPawn.put(GL.getActualPlayer(), new TreeSet<>(new PawnComparator()));
+        this.eatenPawn.put(Players.opposite() , new TreeSet<>(new PawnComparator()));
+    }
+
+    public void timeCheck() {
+=====================================================================
+Found a 11 line (50 tokens) duplication in the following files: 
+Starting at line 52 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bacchilega-giulio-farneti-linda-maglieri-giulia-ravaglia/src/view/Popup/ChessBox.java
+Starting at line 48 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bacchilega-giulio-farneti-linda-maglieri-giulia-ravaglia/src/view/Popup/TimeUp.java
+Starting at line 57 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bacchilega-giulio-farneti-linda-maglieri-giulia-ravaglia/src/view/Popup/VictoryPanel.java
+
+            PauseTransition pause = new PauseTransition(Duration.millis(Utilities.DURATION2));
+            pause.setOnFinished(e -> {
+                stage.hide();
+                });
+            pause.play();
+            stage.initStyle(StageStyle.UNDECORATED);
+            stage.setScene(scene);
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.showAndWait();
+    }
+}

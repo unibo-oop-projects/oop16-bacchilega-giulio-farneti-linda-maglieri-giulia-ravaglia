@@ -1,0 +1,72 @@
+Violated encapsulation: 0
+
+Poor design: 12
+src/controller/MainApplication.java:13:	All methods are static.  Consider using a utility class instead. Alternatively, you could add a private constructor or make the class abstract to silence this warning.
+src/view/RulesBook/RulesBookController.java:20:	Avoid unused private fields such as 'resources'.
+src/view/RulesBook/RulesBookController.java:23:	Avoid unused private fields such as 'location'.
+src/view/RulesBook/RulesBookController.java:38:	Avoid unused private methods such as 'initialize()'.
+src/view/RulesBook/RulesBookController.java:46:	Avoid unused method parameters such as 'event'.
+src/view/RulesBook/RulesBookController.java:46:	Avoid unused private methods such as 'doButtonNext(ActionEvent)'.
+src/view/RulesBook/RulesBookController.java:51:	Avoid unused method parameters such as 'event'.
+src/view/RulesBook/RulesBookController.java:51:	Avoid unused private methods such as 'doButtonPrevious(ActionEvent)'.
+src/view/RulesBook/RulesBookController.java:56:	Avoid unused method parameters such as 'event'.
+src/view/RulesBook/RulesBookController.java:56:	Avoid unused private methods such as 'openGame(ActionEvent)'.
+src/view/RulesBook/RulesBookController.java:61:	Avoid unused method parameters such as 'event'.
+src/view/RulesBook/RulesBookController.java:61:	Avoid unused private methods such as 'openIndex(ActionEvent)'.
+
+Very bad code practices and potential bugs: 0
+
+Bad exception handling: 1
+src/view/RulesBook/ChaptersInterface.java:19:	A method/constructor shouldnt explicitly throw java.lang.Exception
+
+Portability issues: 0
+
+Bad naming: 13
+src/controller/Controller.java:55:	A getX() method which returns a boolean should be named isX()
+src/controller/Controller.java:60:	A getX() method which returns a boolean should be named isX()
+src/controller/Controller.java:65:	A getX() method which returns a boolean should be named isX()
+src/controller/RulesBook/BookControl.java:1:	Package name contains upper case characters
+src/controller/RulesBook/BookControl.java:13:	It is somewhat confusing to have a field name matching the declaring class name
+src/controller/RulesBook/BookControlInterface.java:1:	Package name contains upper case characters
+src/view/Menu/MenuInterface.java:1:	Package name contains upper case characters
+src/view/Popup/Winner.java:1:	Package name contains upper case characters
+src/view/RulesBook/BookLoadingInterface.java:1:	Package name contains upper case characters
+src/view/RulesBook/ChaptersInterface.java:1:	Package name contains upper case characters
+src/view/RulesBook/RulesBookController.java:1:	Package name contains upper case characters
+src/view/Utilities/ScreenDimension.java:1:	Package name contains upper case characters
+src/view/Utilities/Utilities.java:1:	Package name contains upper case characters
+
+Bad code practices: 4
+src/controller/setting/Time.java:54:	When instantiating a SimpleDateFormat object, specify a Locale
+src/controller/setting/Time.java:80:	When instantiating a SimpleDateFormat object, specify a Locale
+src/utilities/Directions.java:21:	Non-static initializers are confusing
+src/utilities/StartingCoordinate.java:25:	Non-static initializers are confusing
+
+Magic numbers: 0
+
+Use modern Java: 0
+
+Performance and resource waste: 0
+
+Potentially dangerous side effects: 0
+
+Use final: 0
+
+Complex code: 0
+
+Concurrency issues: 0
+
+Testing issues: 0
+
+Android-specific issues: 0
+
+Javadoc issues: 0
+
+Bad indentation: 0
+
+Inconsistent spacing: 0
+
+Minor issues: 0
+
+Other errors: 0
+
